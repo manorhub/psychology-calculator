@@ -28,7 +28,9 @@ export const es = {
     assessments: 'Evaluaciones',
     categories: 'Categorías',
     pricing: 'Precios',
+    creditsPricing: 'Créditos y precios',
     about: 'Nosotros',
+    howItWorks: 'Cómo funciona',
     blog: 'Blog',
     contact: 'Contacto',
     dashboard: 'Panel',
@@ -117,6 +119,12 @@ export const es = {
     legal: 'Legal y Políticas',
     privacyPolicy: 'Política de Privacidad',
     termsOfService: 'Términos de Servicio',
-    disclaimer: 'Aviso Legal'
+    disclaimer: 'Aviso Legal',
+    company: 'Empresa',
+    legalEthics: 'Legal y ética',
+    allAssessments: 'Todas las evaluaciones',
+    personalityTests: 'Tests de personalidad',
+    relationshipTests: 'Tests de relaciones',
+    emotionalIntelligence: 'Inteligencia emocional',
   }
 };

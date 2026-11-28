@@ -28,7 +28,9 @@ export const hi = {
     assessments: 'परीक्षण',
     categories: 'श्रेणियां',
     pricing: 'मूल्य निर्धारण',
+    creditsPricing: 'क्रेडिट और मूल्य',
     about: 'हमारे बारे में',
+    howItWorks: 'यह कैसे काम करता है',
     blog: 'ब्लॉग',
     contact: 'संपर्क',
     dashboard: 'डैशबोर्ड',
@@ -117,6 +119,12 @@ export const hi = {
     legal: 'नीति और नियम',
     privacyPolicy: 'गोपनीयता नीति',
     termsOfService: 'सेवा की शर्तें',
-    disclaimer: 'अस्वीकरण'
+    disclaimer: 'अस्वीकरण',
+    company: 'कंपनी',
+    legalEthics: 'कानूनी और नैतिकता',
+    allAssessments: 'सभी परीक्षण',
+    personalityTests: 'व्यक्तित्व परीक्षण',
+    relationshipTests: 'रिश्ते परीक्षण',
+    emotionalIntelligence: 'भावनात्मक बुद्धिमत्ता',
   }
 };

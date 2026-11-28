@@ -32,6 +32,18 @@ if (user) {
 const publicNav = config.headerNavigation.filter(
   (item) => item.label.toLowerCase() !== 'admin' && item.href !== '/admin'
 );
+
+// Localize header nav labels: the config labels are English-only, so map each
+// known href to the translated nav string and fall back to the config label.
+const navLabelByHref: Record<string, string> = {
+  '/assessments': t.nav.assessments,
+  '/#how-it-works': t.nav.howItWorks,
+  '/pricing': t.nav.creditsPricing,
+  '/about': t.nav.about,
+  '/contact': t.nav.contact,
+};
+const localizeNavLabel = (item: { label: string; href: string }) =>
+  navLabelByHref[item.href] ?? item.label;
 ---
 
 <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
@@ -60,7 +72,7 @@ const publicNav = config.headerNavigation.filter(
               href={getLocalizedPath(item.href, currentLocale)}
               class="px-3.5 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition-colors"
             >
-              {item.label}
+              {localizeNavLabel(item)}
               {item.badge && (
                 <span class="ml-1.5 px-1.5 py-0.5 text-[10px] bg-teal-100 text-teal-800 rounded-full font-semibold">
                   {item.badge}
@@ -156,7 +168,7 @@ const publicNav = config.headerNavigation.filter(
           href={getLocalizedPath(item.href, currentLocale)}
           class="block px-3.5 py-2.5 text-base font-medium text-slate-700 hover:bg-teal-50 hover:text-teal-900 rounded-xl transition-colors"
         >
-          {item.label}
+          {localizeNavLabel(item)}
           {item.badge && (
             <span class="ml-2 px-1.5 py-0.5 text-[10px] bg-teal-100 text-teal-800 rounded-full font-semibold">
               {item.badge}

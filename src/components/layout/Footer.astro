@@ -11,6 +11,27 @@ const { config, locale: propLocale } = Astro.props;
 const currentLocale = normalizeLocale(propLocale || Astro.currentLocale || Astro.url.pathname.split('/')[1]);
 const { t } = useTranslations(currentLocale);
 const currentYear = new Date().getFullYear();
+
+// Localize footer titles/labels: the config strings are English-only, so map
+// each known title/href to the translated string and fall back to the config.
+const footerTitleByText: Record<string, string> = {
+  Assessments: t.nav.assessments,
+  Company: t.footer.company,
+  'Legal & Ethics': t.footer.legalEthics,
+};
+const footerLinkByHref: Record<string, string> = {
+  '/assessments': t.footer.allAssessments,
+  '/assessments/category/personality': t.footer.personalityTests,
+  '/assessments/category/relationships': t.footer.relationshipTests,
+  '/assessments/category/emotional-intelligence': t.footer.emotionalIntelligence,
+  '/pricing': t.nav.creditsPricing,
+  '/about': t.nav.about,
+  '/#how-it-works': t.nav.howItWorks,
+  '/contact': t.nav.contact,
+  '/privacy-policy': t.footer.privacyPolicy,
+  '/terms-of-service': t.footer.termsOfService,
+  '/disclaimer': t.footer.legalDisclaimerTitle,
+};
 ---
 
 <footer class="mt-auto border-t border-slate-200 bg-slate-50">
@@ -39,7 +60,7 @@ const currentYear = new Date().getFullYear();
         {config.footerSections.map((section) => (
           <div class="space-y-3">
             <h4 class="text-xs font-semibold text-slate-900 uppercase tracking-wider">
-              {section.title}
+              {footerTitleByText[section.title] ?? section.title}
             </h4>
             <ul class="space-y-2">
               {section.links.map((link) => (
@@ -50,7 +71,7 @@ const currentYear = new Date().getFullYear();
                     rel={link.isExternal ? 'noopener noreferrer' : undefined}
                     class="text-sm text-slate-600 hover:text-slate-900 transition-colors"
                   >
-                    {link.label}
+                    {footerLinkByHref[link.href] ?? link.label}
                   </a>
                 </li>
               ))}

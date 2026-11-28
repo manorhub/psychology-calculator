@@ -687,10 +687,14 @@ if (!initialAttemptId) {
 
           newSlide.classList.remove('hidden');
           newSlide.classList.add('slide-enter-right');
+          // Update the counter the moment the new question appears.
+          // Previously currentIndex was only set after the 260ms enter
+          // animation finished, so the header read one question behind
+          // (e.g. "49 of 50" while question 50 was already showing).
+          currentIndex = newIndex;
+          updateControls();
           setTimeout(() => {
             newSlide.classList.remove('slide-enter-right');
-            currentIndex = newIndex;
-            updateControls();
             isTransitioning = false;
           }, 260);
         }, 180);
@@ -702,10 +706,12 @@ if (!initialAttemptId) {
 
           newSlide.classList.remove('hidden');
           newSlide.classList.add('slide-enter-left');
+          // Same as forward: update the counter as soon as the new
+          // question is visible, not after the enter animation ends.
+          currentIndex = newIndex;
+          updateControls();
           setTimeout(() => {
             newSlide.classList.remove('slide-enter-left');
-            currentIndex = newIndex;
-            updateControls();
             isTransitioning = false;
           }, 260);
         }, 180);
