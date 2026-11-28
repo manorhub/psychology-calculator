@@ -123,197 +123,197 @@ export interface LandingTranslations {
 export const landingTranslations: Record<SupportedLocale, LandingTranslations> = {
   en: {
     hero: {
-      badge: 'Psychometrics & Self-Discovery',
-      title: 'Psychology Tests That Turn Your Answers Into',
-      titleHighlight: 'Useful Insights',
-      subtitle: 'Explore personality, relationships, emotional intelligence, career, and self-development assessments designed to help you understand your patterns, preferences, and tendencies.',
+      badge: 'Psychometrics, minus the jargon',
+      title: 'Personality tests that tell you',
+      titleHighlight: 'something useful about you',
+      subtitle: 'Most online quizzes hand you a label and leave you wondering what to do with it. These don\'t. Answer a short set of honest questions and you\'ll see your tendencies broken down properly — where you\'re strong, where you\'re stretched, and how the different parts fit together.',
       ctaPrimary: 'Take a Free Test',
       ctaSecondary: 'Explore Assessments',
-      trustItems: ['Free to start', 'No account required for basic results', 'Takes only a few minutes'],
+      trustItems: ['Free to start', 'No account needed for your basic result', 'About 5–7 minutes'],
       preview: {
-        tag: 'Assessment Preview',
-        title: 'Personality & Curiosity Profile',
-        alignment: '78% Alignment',
+        tag: 'See what a result looks like',
+        title: 'Your curiosity profile',
+        alignment: '78% overall',
         questionLabel: 'Question 7 of 25',
-        questionTopic: 'Intellectual Curiosity',
+        questionTopic: 'Intellectual curiosity',
         questionText: '"I enjoy exploring ideas and perspectives that challenge conventional thinking."',
         breakdownTitle: 'Dimensional Breakdown',
         dimensions: [
-          { name: 'Intellectual Curiosity', pct: 82 },
-          { name: 'Self-Awareness', pct: 74 },
-          { name: 'Adaptability & Novelty', pct: 69 }
+          { name: 'Intellectual curiosity', pct: 82 },
+          { name: 'Self-awareness', pct: 74 },
+          { name: 'Openness to new things', pct: 69 }
         ],
-        freeResult: 'Instant Free Result',
+        freeResult: 'See your instant free result →',
         explorePatterns: 'Explore Dimension Patterns →'
       }
     },
     trustStrip: {
-      title1: 'FREE TO START', desc1: 'Take assessments and see your basic results without creating an account.',
-      title2: 'CLEAR RESULTS', desc2: 'Understand what your scores may mean across distinct psychological dimensions.',
-      title3: 'PRIVATE BY DESIGN', desc3: 'Your personal responses and results are kept private and never published.',
-      title4: 'DETAILED REPORTS', desc4: 'Optional deeper AI-assisted synthesis with PDF reports when you want them.'
+      title1: 'Free to start.', desc1: 'Take any test and see your basic result without creating an account. No card, no sign-up wall.',
+      title2: 'Results you can actually read.', desc2: 'Not a single number and a vague paragraph — a clear breakdown of what each score means for you.',
+      title3: 'Private by design.', desc3: 'Your answers and results are yours. They\'re never published, never shared, never shown on a public page.',
+      title4: 'Go deeper only if you want to.', desc4: 'A longer AI-written report with a downloadable PDF is there when you want it — and only then.'
     },
     approach: {
       badge: 'A Thoughtful Approach',
-      title: 'A Better Way to Explore Your Personality',
-      subtitle: 'Many people take an online quiz, receive a rigid label, and have no idea what to do with it. We focus on nuanced dimensions so you can see your real tendencies in context.',
+      title: 'Most quizzes give you a label. We\'d rather give you the picture.',
+      subtitle: 'A four-letter type or a single score can be fun for five minutes, but it doesn\'t explain why you react the way you do at work, in a relationship, or under pressure. So instead of boxing you in, these tests look at the separate traits underneath — and how they work together.',
       steps: [
-        { num: '1', title: 'Take Assessment', desc: 'Answer focused questions at your own pace.' },
-        { num: '2', title: 'Understand Scores', desc: 'See your raw and normalized percentiles.' },
-        { num: '3', title: 'Explore Dimensions', desc: 'Examine specific traits, facets, and strengths.' },
-        { num: '4', title: 'Reflect on Patterns', desc: 'Notice how your tendencies shape decisions.' },
-        { num: '5', title: 'Optional AI Report', desc: 'Unlock deep synthesis whenever you choose.' }
+        { num: '1', title: 'Take the test', desc: 'Answer focused questions at your own pace. There are no trick questions and no wrong answers.' },
+        { num: '2', title: 'See your scores in context', desc: 'Your raw scores and percentiles, side by side, so you can tell what\'s genuinely high and what\'s just average for you.' },
+        { num: '3', title: 'Look at the separate traits', desc: 'Curiosity, focus, empathy, assertiveness — each one on its own, instead of mashed into one label.' },
+        { num: '4', title: 'Spot your patterns', desc: 'Notice how those traits show up in your decisions, your relationships, and the way you handle stress.' },
+        { num: '5', title: 'Get the deep report if you want it', desc: 'An AI-written synthesis of the whole picture, whenever you feel like going further.' }
       ]
     },
     categories: {
       badge: 'Browse By Topic',
-      title: 'Explore Psychology Tests by Topic',
-      subtitle: 'Find structured assessments across personality traits, relational styles, emotional awareness, and career preferences.',
+      title: 'Find the test that matches what\'s on your mind',
+      subtitle: 'Start with whatever you\'re curious about — or stuck on — right now.',
       personality: {
         tag: 'Core Traits',
-        title: 'Personality Tests',
-        desc: 'Explore core personality traits, behavioral tendencies, intellectual curiosity, and decision-making preferences.',
+        title: 'Personality tests',
+        desc: 'The big stuff: how open, organised, outgoing and steady you tend to be, and how you make decisions when it counts.',
         tests: ['Big Five Personality Test', 'Openness to Experience Test', 'Conscientiousness & Focus Test'],
-        cta: 'Explore Personality Tests'
+        cta: 'Explore personality tests'
       },
       relationships: {
         tag: 'Connection',
-        title: 'Relationship Tests',
-        desc: 'Explore communication patterns, adult attachment styles, emotional boundaries, and interpersonal compatibility.',
+        title: 'Relationship tests',
+        desc: 'How you bond, how you talk things through, and where your boundaries actually sit.',
         tests: ['Adult Attachment Style Test', 'Communication Style Assessment', 'Relational Boundaries Test'],
-        cta: 'Explore Relationship Tests'
+        cta: 'Explore relationship tests'
       },
       eq: {
         tag: 'Awareness',
-        title: 'Emotional Intelligence Tests',
-        desc: 'Examine emotional self-awareness, empathy, regulation during stress, and social perception.',
+        title: 'Emotional intelligence tests',
+        desc: 'How well you notice what you\'re feeling, read other people, and keep your cool when things get tense.',
         tests: ['Emotional Intelligence (EQ) Test', 'Empathy & Perspective Test', 'Self-Awareness Assessment'],
-        cta: 'Explore Emotional Intelligence'
+        cta: 'Explore emotional intelligence'
       },
       career: {
         tag: 'Professional',
-        title: 'Career & Work Style',
-        desc: 'Explore work motivation, leadership tendencies, collaboration styles, and task focus.',
+        title: 'Career & work style',
+        desc: 'What drives you at work, how you lead, and how you like to work with other people.',
         tests: ['Career Personality Assessment', 'Leadership Style Exploration', 'Collaboration & Work Preferences'],
-        cta: 'Explore Career Tests'
+        cta: 'Explore career tests'
       },
       growth: {
         tag: 'Growth & Resilience',
-        title: 'Self-Development & Resilience',
-        desc: 'Reflect on resilience, assertiveness, motivation, cognitive flexibility, and personal boundaries.',
+        title: 'Self-development & resilience',
+        desc: 'Bouncing back, speaking up, staying motivated, and thinking flexibly when plans fall apart.',
         tests: ['Resilience & Adaptability Test', 'Constructive Mindset Exploration', 'Stress Response & Recovery', 'Assertiveness & Communication'],
-        cta: 'Explore Self-Development Tests'
+        cta: 'Explore self-development tests'
       }
     },
     popular: {
       badge: 'Featured Tests',
-      title: 'Popular Assessments',
-      subtitle: 'Real, structured self-assessments designed for thoughtful self-reflection.',
-      viewAll: 'View All Assessments',
+      title: 'The tests people come back to',
+      subtitle: 'Proper structured assessments — not five-question quizzes — built for honest self-reflection.',
+      viewAll: 'View all assessments',
       takeTest: 'Take Test',
       questionsCount: 'questions',
       minEstimated: 'min'
     },
     howItWorks: {
       badge: 'Simple Process',
-      title: 'How It Works',
+      title: 'From first question to real insight, in four steps',
       subtitle: 'From first question to dimensional insight in four simple steps.',
       steps: [
-        { num: '01', title: 'Choose an assessment', desc: 'Select a topic in personality, relationships, career, or emotional intelligence that you are curious about.' },
-        { num: '02', title: 'Answer honestly', desc: 'Respond to clear, focused statements on a simple 5-point scale at your own comfortable pace.' },
-        { num: '03', title: 'See your results', desc: 'Instantly view your overall score and multi-dimensional breakdown for free without needing an account.' },
-        { num: '04', title: 'Go deeper if you want', desc: 'Optionally unlock in-depth AI psychological narrative synthesis and vector PDF reports using one-time credits.' }
+        { num: '01', title: 'Pick a test', desc: 'Choose the topic you\'re curious about: personality, relationships, career, emotional intelligence.' },
+        { num: '02', title: 'Answer honestly', desc: 'Rate clear, straightforward statements on a simple 5-point scale. Go with your gut — your first instinct is usually the honest one.' },
+        { num: '03', title: 'See your results straight away', desc: 'Your overall score and trait-by-trait breakdown appear instantly, free, with no account.' },
+        { num: '04', title: 'Go deeper if you like', desc: 'If you want the full story, unlock a detailed AI report and a PDF you can keep.' }
       ]
     },
     freeFirst: {
       badge: 'Free-First Experience',
-      title: 'Start Free. Decide Later.',
-      desc: 'You don\'t have to pay to take a test. You don\'t have to create an account before starting. Take an assessment, view your free basic result, and decide for yourself whether you want a deeper report.',
+      title: 'Start free. Decide later.',
+      desc: 'You don\'t pay to take a test, and you don\'t need an account to start one. Finish it, look at your basic result, and then decide for yourself whether the deeper report is worth it.',
       cta: 'Take Your First Test Free',
-      boxTitle: 'What\'s Included Free',
+      boxTitle: 'What\'s free:',
       items: [
-        '100% Free assessment completion',
-        'Instant score calculation & percentiles',
-        'Dimensional breakdown visualization',
-        'Basic psychological summary',
-        'Optional: In-depth AI Dossier (5 credits)'
+        'Taking any assessment, start to finish — free',
+        'Instant scores and percentiles',
+        'A visual breakdown of your traits',
+        'A short written summary of your result',
+        'Optional: the in-depth AI dossier (5 credits)'
       ]
     },
     reports: {
       badge: 'Optional In-Depth Layer',
-      title: 'Want to Go Beyond the Score?',
-      subtitle: 'Your free basic result gives you the essential foundation. A detailed report looks closer at your dimensions, cross-pattern synthesis, strengths, blind spots, and communication style.',
-      starter: { name: 'Starter', price: '$4 USD', credits: '20 Credits • Up to 4 reports', desc: 'One-time payment. Credits never expire.' },
-      growth: { popularBadge: 'Most Popular', name: 'Growth', price: '$9 USD', credits: '50 Credits • Up to 10 reports', desc: 'One-time payment. Credits never expire.' },
-      pro: { name: 'Pro', price: '$19 USD', credits: '120 Credits • Up to 24 reports', desc: 'One-time payment. Credits never expire.' },
+      title: 'Want more than just the score?',
+      subtitle: 'Your free result gives you the essentials. The detailed report goes further — it looks at how your traits combine, where your blind spots might be, and how you tend to communicate. Then it puts it all together in one readable story.',
+      starter: { name: 'Starter', price: '$4', credits: '20 credits · Up to 4 reports', desc: 'One-time payment. Credits never expire.' },
+      growth: { popularBadge: 'Most popular', name: 'Growth', price: '$9', credits: '50 credits · Up to 10 reports', desc: 'One-time payment. Credits never expire.' },
+      pro: { name: 'Pro', price: '$19', credits: '120 credits · Up to 24 reports', desc: 'One-time payment. Credits never expire.' },
       viewPricing: 'See How Detailed Reports Work & View All Packages'
     },
     dimensionalDepth: {
       badge: 'Dimensional Depth',
-      title: 'Your Score Is Only the Starting Point',
-      desc: 'A single number rarely captures how human personality works. PsychologyCalculator.com breaks assessments down into their constituent dimensions so you can see where your tendencies are stronger, balanced, or less prominent.',
+      title: 'One number never tells the whole story',
+      desc: 'Personality doesn\'t fit in a single score. That\'s why every result is split into its separate dimensions — so you can see clearly where you\'re strong, where you\'re balanced, and where you\'re still growing.',
       points: [
-        { bold: 'Nuance over labels:', text: 'Understand specific traits rather than fitting into a rigid four-letter box.' },
-        { bold: 'Cross-dimension patterns:', text: 'Observe how high curiosity combined with balanced focus shapes creative problem solving.' },
-        { bold: 'Constructive language:', text: 'Thoughtful, non-diagnostic observations designed to encourage self-reflection.' }
+        { bold: 'Nuance over labels.', text: 'Understand the specific traits behind the score, instead of squeezing yourself into a neat little box.' },
+        { bold: 'Patterns across traits.', text: 'High curiosity plus steady focus, for example, often shows up as creative problem-solving. The report shows you connections like that.' },
+        { bold: 'Language that helps, not judges.', text: 'Every observation is written to encourage reflection — never to diagnose or label you.' }
       ],
-      exampleTag: 'EXAMPLE RESULT',
-      exampleType: 'Profile Synthesis',
-      alignmentLabel: 'Overall Alignment',
+      exampleTag: 'Example result',
+      exampleType: 'Profile summary',
+      alignmentLabel: 'Overall:',
       alignmentValue: '78%',
-      topBadge: 'High Intellectual Curiosity',
-      dim1: 'Curiosity', dim2: 'Creativity & Ideas', dim3: 'Novelty Seeking', dim4: 'Perspective Flexibility',
-      suggestTitle: 'What this may suggest:',
-      suggestText: 'Your responses indicate an active preference for exploring unfamiliar concepts, conceptual thinking, and open-minded inquiry when evaluating everyday challenges.'
+      topBadge: 'High intellectual curiosity',
+      dim1: 'Curiosity', dim2: 'Creativity & ideas', dim3: 'Novelty-seeking', dim4: 'Flexible thinking',
+      suggestTitle: 'What this might mean:',
+      suggestText: 'Your answers point to a real appetite for unfamiliar ideas — you like turning concepts over in your head and looking at everyday problems from a fresh angle.'
     },
     privacy: {
       badge: 'Privacy & Security',
-      title: 'Your Results Are Personal',
-      subtitle: 'We treat assessment answers with the respect and boundaries personal reflection deserves.',
+      title: 'Your results are personal. We treat them that way.',
+      subtitle: 'A personality test asks honest questions. The answers deserve the same respect you\'d give a private conversation.',
       items: [
-        { title: 'You own your data', desc: 'Your results belong to you. Personal dossiers require user authorization to view.' },
-        { title: 'No public exposure', desc: 'Public assessment catalog pages never expose user responses or private result data.' },
-        { title: 'Never indexed', desc: 'Personal result and report pages contain strict noindex tags for search engines.' },
-        { title: 'Encrypted billing', desc: 'Payments are processed securely via Lemon Squeezy Merchant of Record.' }
+        { title: 'You own your data.', desc: 'Your results belong to you. Nobody else can view your personal report without your say-so.' },
+        { title: 'Nothing public, ever.', desc: 'Public pages never show anyone\'s answers or private results.' },
+        { title: 'Never indexed.', desc: 'Personal result and report pages carry strict noindex tags, so search engines don\'t pick them up.' },
+        { title: 'Payments are encrypted.', desc: 'Checkout is handled securely through Lemon Squeezy, our merchant of record.' }
       ]
     },
     whoFor: {
       badge: 'Community',
-      title: 'Who Uses PsychologyCalculator.com?',
+      title: 'Made for anyone who wants to understand themselves a bit better',
       subtitle: 'Designed for anyone seeking structured, grounded self-reflection.',
       groups: [
-        { icon: '🧭', title: 'Curious Individuals', desc: 'People who want to understand their personality traits, tendencies, and natural motivations.' },
-        { icon: '💬', title: 'Partners & Couples', desc: 'Couples exploring adult attachment styles, communication tendencies, and emotional boundaries.' },
-        { icon: '📚', title: 'Students & Learners', desc: 'Learners studying psychometric frameworks and cognitive styles for academic or personal interest.' },
-        { icon: '💼', title: 'Professionals & Leaders', desc: 'Professionals reflecting on leadership styles, workplace communication, and collaboration patterns.' },
-        { icon: '🌱', title: 'Self-Development Seekers', desc: 'Individuals working on emotional intelligence, stress resilience, and self-awareness.' },
-        { icon: '💡', title: 'Reflective Thinkers', desc: 'Anyone who appreciates structured questions that prompt meaningful self-examination.' }
+        { icon: '🧭', title: 'The curious', desc: 'You just want to know how you tick: your traits, your habits, what motivates you.' },
+        { icon: '💬', title: 'Couples', desc: 'You\'re figuring out attachment styles, communication habits and boundaries together.' },
+        { icon: '📚', title: 'Students & learners', desc: 'You\'re studying how personality works, or just want a sharper picture of your own mind.' },
+        { icon: '💼', title: 'Professionals & leaders', desc: 'You\'re reflecting on how you lead, communicate and work with a team.' },
+        { icon: '🌱', title: 'People working on themselves', desc: 'Emotional intelligence, resilience, self-awareness: the slow, useful work.' },
+        { icon: '💡', title: 'Deep thinkers', desc: 'You like questions that actually make you stop and think.' }
       ]
     },
     faqs: {
       badge: 'Questions & Answers',
-      title: 'Frequently Asked Questions',
+      title: 'Questions people usually ask',
       subtitle: 'Everything you need to know about taking tests, viewing results, and detailed reports.',
       items: [
-        { q: 'What is a psychology test?', a: 'A psychology test on PsychologyCalculator.com is a structured self-assessment questionnaire with standardized statements. It helps you reflect on specific behavioral traits, emotional tendencies, or relational patterns across multiple dimensions.' },
-        { q: 'Are the personality tests free?', a: 'Yes. All assessments on PsychologyCalculator.com are 100% free to take. You will receive an immediate dimensional score breakdown and basic interpretation without paying anything.' },
-        { q: 'Can I take a personality test without creating an account?', a: 'Yes. You can start and complete any assessment as a guest without creating an account or providing a credit card. Your basic result is generated immediately.' },
-        { q: 'How long do the assessments take?', a: 'Most assessments consist of 20 to 25 focused questions and take approximately 5 to 7 minutes to complete at a comfortable pace.' },
-        { q: 'What can I learn from a personality test?', a: 'You can discover your relative tendencies across specific dimensions—such as intellectual curiosity, emotional regulation, conscientiousness, or communication style—and understand how these patterns interact in everyday situations.' },
-        { q: 'What is a personality assessment?', a: 'A personality assessment is a structured psychological tool that evaluates different facets of your behavioral style, decision-making preferences, and natural strengths rather than reducing you to a simplistic label.' },
-        { q: 'Are these tests a clinical diagnosis?', a: 'No. Assessments on PsychologyCalculator.com are provided strictly for educational and personal self-reflection purposes. They are not clinical diagnoses and are not a substitute for professional mental health care.' },
-        { q: 'How do detailed AI reports work?', a: 'If you want deeper narrative interpretation beyond your free basic score, you can optionally unlock a comprehensive AI report. It synthesizes cross-dimension patterns, strengths, blind spots, and communication tendencies, and includes a downloadable vector PDF.' },
-        { q: 'Do I need a monthly subscription?', a: 'No. PsychologyCalculator.com uses a simple pay-as-you-go credit system with no recurring billing. You only purchase one-time credits when you want a detailed report.' },
-        { q: 'Do credits expire?', a: 'No. Purchased credits never expire. A credit package bought today can be used whenever you choose.' }
+        { q: 'What is a psychology test, exactly?', a: 'A structured questionnaire with standardised statements. It helps you reflect on specific traits, emotional tendencies or relationship patterns — trait by trait, not as one vague label.' },
+        { q: 'Are the personality tests really free?', a: 'Yes. Every test is free to take, and you get your score and trait breakdown straight away, without paying anything.' },
+        { q: 'Do I need an account?', a: 'No. You can start and finish any test as a guest — no sign-up, no card details. Your basic result appears immediately.' },
+        { q: 'How long does a test take?', a: 'Most have 20–25 questions and take about 5–7 minutes at a comfortable pace.' },
+        { q: 'What will I actually learn?', a: 'Where you sit on specific traits — curiosity, emotional regulation, conscientiousness, communication style — and how those patterns play out in everyday life.' },
+        { q: 'Is this a clinical diagnosis?', a: 'No. These are educational tools for self-reflection. They are not a diagnosis and they don\'t replace a qualified mental health professional.' },
+        { q: 'How do the detailed AI reports work?', a: 'If you want more than the free score, you can unlock a full narrative report: it pulls your traits together, looks at strengths and blind spots, and comes as a downloadable PDF.' },
+        { q: 'Is there a monthly subscription?', a: 'No. It\'s pay-as-you-go credits — a one-time purchase, no recurring billing.' },
+        { q: 'Do credits expire?', a: 'No. Credits you buy never expire. Use them whenever you like.' },
+        { q: 'What is a personality assessment?', a: 'A personality assessment is a structured psychological tool that evaluates different facets of your behavioral style, decision-making preferences, and natural strengths rather than reducing you to a simplistic label.' }
       ]
     },
     disclaimer: {
-      prefix: 'Educational & Self-Reflection Notice:',
-      text: 'PsychologyCalculator.com provides self-assessments for educational and personal reflection purposes. Results are not a clinical psychological or psychiatric diagnosis and should not replace advice from a qualified mental health professional.'
+      prefix: 'Important note:',
+      text: 'PsychologyCalculator.com offers self-assessments for education and personal reflection. The results are not a clinical, psychological or psychiatric diagnosis, and they are no substitute for advice from a qualified mental health professional.'
     },
     finalCta: {
-      title: 'Ready to Explore Your Results?',
-      subtitle: 'Choose an assessment, answer at your own pace, and see what your responses reveal about your patterns, strengths, and preferences.',
+      title: 'Ready to see what your answers say?',
+      subtitle: 'Pick a test, answer at your own pace, and find out what your patterns, strengths and preferences look like laid out clearly.',
       ctaPrimary: 'Take a Free Test →',
       ctaSecondary: 'Browse All Assessments'
     }
@@ -321,197 +321,197 @@ export const landingTranslations: Record<SupportedLocale, LandingTranslations> =
 
   es: {
     hero: {
-      badge: 'Psicometría y Autodescubrimiento',
-      title: 'Tests Psicológicos que Transforman tus Respuestas en',
-      titleHighlight: 'Perspectivas Útiles',
-      subtitle: 'Explora evaluaciones de personalidad, relaciones, inteligencia emocional, carrera y desarrollo personal diseñadas para comprender tus patrones y tendencias.',
+      badge: 'Psicometría, sin tanto tecnicismo',
+      title: 'Tests de personalidad que te dicen',
+      titleHighlight: 'algo útil sobre ti',
+      subtitle: 'La mayoría de los tests en internet te ponen una etiqueta y te dejan preguntándote qué hacer con ella. Aquí no. Respondes unas preguntas cortas y con sinceridad, y ves tus tendencias bien desglosadas: en qué eres fuerte, en qué te cuesta más y cómo encajan las piezas.',
       ctaPrimary: 'Hacer un Test Gratis',
       ctaSecondary: 'Explorar Evaluaciones',
-      trustItems: ['Gratis para empezar', 'Sin registro previo para resultados básicos', 'Solo toma unos minutos'],
+      trustItems: ['Gratis para empezar', 'Sin cuenta para ver tu resultado básico', 'Unos 5–7 minutos'],
       preview: {
-        tag: 'Vista Previa del Test',
-        title: 'Perfil de Personalidad y Curiosidad',
-        alignment: '78% Alineación',
+        tag: 'Así se ve un resultado',
+        title: 'Tu perfil de curiosidad',
+        alignment: '78% en general',
         questionLabel: 'Pregunta 7 de 25',
-        questionTopic: 'Curiosidad Intelectual',
-        questionText: '"Disfruto explorando ideas y perspectivas que desafían el pensamiento convencional."',
+        questionTopic: 'Curiosidad intelectual',
+        questionText: '"Disfruto explorando ideas y puntos de vista que desafían el pensamiento convencional."',
         breakdownTitle: 'Desglose Dimensional',
         dimensions: [
-          { name: 'Curiosidad Intelectual', pct: 82 },
+          { name: 'Curiosidad intelectual', pct: 82 },
           { name: 'Autoconocimiento', pct: 74 },
-          { name: 'Adaptabilidad y Novedad', pct: 69 }
+          { name: 'Apertura a lo nuevo', pct: 69 }
         ],
-        freeResult: 'Resultado Inmediato Gratis',
+        freeResult: 'Ver mi resultado gratis al instante →',
         explorePatterns: 'Explorar Patrones Dimensionales →'
       }
     },
     trustStrip: {
-      title1: 'GRATIS PARA EMPEZAR', desc1: 'Realiza evaluaciones y obtén resultados básicos sin necesidad de crear una cuenta.',
-      title2: 'RESULTADOS CLAROS', desc2: 'Comprende el significado de tus puntuaciones a través de dimensiones psicológicas claras.',
-      title3: 'MÁXIMA PRIVACIDAD', desc3: 'Tus respuestas y resultados se mantienen estrictamente privados y nunca se publican.',
-      title4: 'INFORMES DETALLADOS', desc4: 'Síntesis profunda asistida por IA e informes descargables en PDF cuando los necesites.'
+      title1: 'Gratis para empezar.', desc1: 'Haz cualquier test y ve tu resultado básico sin crear una cuenta. Sin tarjeta, sin registro obligatorio.',
+      title2: 'Resultados que se entienden.', desc2: 'No un número suelto y un párrafo vago: un desglose claro de lo que significa cada puntuación para ti.',
+      title3: 'Privado por diseño.', desc3: 'Tus respuestas y tus resultados son tuyos. Nunca se publican, nunca se comparten, nunca aparecen en una página pública.',
+      title4: 'Profundiza solo si quieres.', desc4: 'El informe largo, escrito con ayuda de IA y descargable en PDF, está ahí para cuando te apetezca — y solo entonces.'
     },
     approach: {
       badge: 'Un Enfoque Reflexivo',
-      title: 'Una Mejor Forma de Explorar tu Personalidad',
-      subtitle: 'En lugar de encasillarte en etiquetas rígidas, nos centramos en dimensiones matizadas para que comprendas tus tendencias reales en su contexto.',
+      title: 'La mayoría de los tests te ponen una etiqueta. Aquí preferimos darte el panorama completo.',
+      subtitle: 'Un tipo de cuatro letras o una puntuación única pueden ser divertidos cinco minutos, pero no explican por qué reaccionas como reaccionas en el trabajo, en pareja o bajo presión. Por eso, en vez de encasillarte, estos tests miran los rasgos que hay debajo — y cómo se combinan entre sí.',
       steps: [
-        { num: '1', title: 'Realiza el Test', desc: 'Responde a preguntas claras a tu propio ritmo.' },
-        { num: '2', title: 'Comprende tu Puntuación', desc: 'Consulta tus percentiles brutos y normalizados.' },
-        { num: '3', title: 'Explora Dimensiones', desc: 'Examina rasgos específicos, facetas y fortalezas.' },
-        { num: '4', title: 'Reflexiona sobre Patrones', desc: 'Descubre cómo tus tendencias influyen en tus decisiones.' },
-        { num: '5', title: 'Informe IA Opcional', desc: 'Desbloquea análisis profundos cuando lo desees.' }
+        { num: '1', title: 'Haz el test', desc: 'Responde preguntas claras a tu ritmo. No hay preguntas con trampa ni respuestas incorrectas.' },
+        { num: '2', title: 'Mira tus puntuaciones en contexto', desc: 'Tus puntuaciones y percentiles, lado a lado, para que veas qué es realmente alto y qué es normal en ti.' },
+        { num: '3', title: 'Revisa cada rasgo por separado', desc: 'Curiosidad, concentración, empatía, asertividad: cada uno por su cuenta, en vez de todo mezclado en una etiqueta.' },
+        { num: '4', title: 'Detecta tus patrones', desc: 'Fíjate en cómo esos rasgos aparecen en tus decisiones, en tus relaciones y en tu forma de manejar el estrés.' },
+        { num: '5', title: 'Pide el informe completo si quieres', desc: 'Una síntesis escrita con IA de todo el panorama, cuando te apetezca ir más a fondo.' }
       ]
     },
     categories: {
       badge: 'Explorar por Tema',
-      title: 'Tests Psicológicos por Categoría',
-      subtitle: 'Evaluaciones estructuradas sobre rasgos de personalidad, estilos relacionales, conciencia emocional y preferencias profesionales.',
+      title: 'Encuentra el test que encaje con lo que tienes en la cabeza',
+      subtitle: 'Empieza por lo que te dé curiosidad — o por lo que te tenga atascado — ahora mismo.',
       personality: {
         tag: 'Rasgos Clave',
-        title: 'Tests de Personalidad',
-        desc: 'Explora rasgos fundamentales, tendencias conductuales, curiosidad y toma de decisiones.',
-        tests: ['Test Big Five (OCEAN)', 'Test de Apertura a la Experiencia', 'Test de Responsabilidad y Enfoque'],
-        cta: 'Explorar Tests de Personalidad'
+        title: 'Tests de personalidad',
+        desc: 'Lo esencial: qué tan abierto, organizado, sociable y estable sueles ser, y cómo tomas decisiones cuando importa.',
+        tests: ['Test Big Five', 'Test de apertura a la experiencia', 'Test de responsabilidad y enfoque'],
+        cta: 'Explorar tests de personalidad'
       },
       relationships: {
         tag: 'Vínculos',
-        title: 'Tests de Pareja y Relaciones',
-        desc: 'Descubre patrones de comunicación, apego adulto, límites emocionales y compatibilidad.',
-        tests: ['Test de Estilos de Apego Adulto', 'Evaluación de Comunicación', 'Test de Límites en Relaciones'],
-        cta: 'Explorar Tests de Relaciones'
+        title: 'Tests de pareja y relaciones',
+        desc: 'Cómo te vinculas, cómo hablas las cosas y dónde están tus límites en realidad.',
+        tests: ['Test de estilos de apego adulto', 'Evaluación de comunicación', 'Test de límites en las relaciones'],
+        cta: 'Explorar tests de relaciones'
       },
       eq: {
         tag: 'Conciencia',
-        title: 'Inteligencia Emocional',
-        desc: 'Evalúa la autoconciencia emocional, empatía, autorregulación y percepción social.',
-        tests: ['Test de Inteligencia Emocional (EQ)', 'Test de Empatía y Perspectiva', 'Evaluación de Autoconocimiento'],
-        cta: 'Explorar Inteligencia Emocional'
+        title: 'Inteligencia emocional',
+        desc: 'Qué tan bien notas lo que sientes, lees a los demás y mantienes la calma cuando las cosas se ponen tensas.',
+        tests: ['Test de inteligencia emocional (EQ)', 'Test de empatía y perspectiva', 'Evaluación de autoconocimiento'],
+        cta: 'Explorar inteligencia emocional'
       },
       career: {
         tag: 'Profesional',
-        title: 'Carrera y Trabajo',
-        desc: 'Analiza motivación laboral, liderazgo, trabajo en equipo y enfoque en metas.',
-        tests: ['Personalidad Profesional', 'Estilo de Liderazgo', 'Preferencias de Colaboración'],
-        cta: 'Explorar Tests de Carrera'
+        title: 'Carrera y trabajo',
+        desc: 'Qué te mueve en el trabajo, cómo lideras y cómo te gusta trabajar con otros.',
+        tests: ['Evaluación de personalidad profesional', 'Estilo de liderazgo', 'Preferencias de colaboración'],
+        cta: 'Explorar tests de carrera'
       },
       growth: {
         tag: 'Crecimiento',
-        title: 'Desarrollo y Resiliencia',
-        desc: 'Reflexiona sobre resiliencia, asertividad, motivación y flexibilidad cognitiva.',
-        tests: ['Test de Resiliencia y Adaptabilidad', 'Mentalidad Constructiva', 'Respuesta al Estrés', 'Asertividad y Comunicación'],
-        cta: 'Explorar Desarrollo Personal'
+        title: 'Desarrollo personal y resiliencia',
+        desc: 'Levantarte después de un golpe, decir lo que piensas, mantener la motivación y pensar con flexibilidad cuando los planes se caen.',
+        tests: ['Test de resiliencia y adaptabilidad', 'Mentalidad constructiva', 'Respuesta al estrés', 'Asertividad y comunicación'],
+        cta: 'Explorar desarrollo personal'
       }
     },
     popular: {
       badge: 'Tests Destacados',
-      title: 'Evaluaciones Populares',
-      subtitle: 'Autoevaluaciones estructuradas diseñadas para la autorreflexión constructiva.',
-      viewAll: 'Ver Todas las Evaluaciones',
+      title: 'Los tests a los que la gente vuelve',
+      subtitle: 'Evaluaciones estructuradas de verdad — no cuestionarios de cinco preguntas — pensadas para reflexionar con honestidad.',
+      viewAll: 'Ver todas las evaluaciones',
       takeTest: 'Hacer Test',
       questionsCount: 'preguntas',
       minEstimated: 'min'
     },
     howItWorks: {
       badge: 'Proceso Sencillo',
-      title: 'Cómo Funciona',
+      title: 'De la primera pregunta a una idea clara, en cuatro pasos',
       subtitle: 'De la primera pregunta a perspectivas dimensionales en cuatro pasos sencillos.',
       steps: [
-        { num: '01', title: 'Elige una evaluación', desc: 'Selecciona el tema de personalidad, relaciones o carrera que te interese.' },
-        { num: '02', title: 'Responde con honestidad', desc: 'Evalúa afirmaciones claras en una escala de 5 puntos a tu propio ritmo.' },
-        { num: '03', title: 'Consulta tus resultados', desc: 'Visualiza de forma gratuita e instantánea tu puntuación y desglose dimensional.' },
-        { num: '04', title: 'Profundiza si lo deseas', desc: 'Opcionalmente genera informes narrativos con IA y descarga tu dossier en PDF.' }
+        { num: '01', title: 'Elige un test', desc: 'Escoge el tema que te dé curiosidad: personalidad, relaciones, carrera, inteligencia emocional.' },
+        { num: '02', title: 'Responde con honestidad', desc: 'Valora afirmaciones claras en una escala sencilla de 5 puntos. Hazle caso a tu primer instinto: suele ser el más sincero.' },
+        { num: '03', title: 'Ve tus resultados al momento', desc: 'Tu puntuación general y el desglose por rasgos aparecen al instante, gratis y sin cuenta.' },
+        { num: '04', title: 'Profundiza si te apetece', desc: 'Si quieres la historia completa, desbloquea el informe detallado con IA y un PDF para guardar.' }
       ]
     },
     freeFirst: {
       badge: 'Experiencia Gratuita',
-      title: 'Comienza Gratis. Decide Después.',
-      desc: 'No necesitas pagar ni crear una cuenta para realizar una prueba. Completa el test, consulta tu resultado básico y decide si deseas un informe ampliado.',
+      title: 'Empieza gratis. Decide después.',
+      desc: 'No pagas por hacer un test ni necesitas una cuenta para empezarlo. Termínalo, mira tu resultado básico y decide tú si el informe completo vale la pena.',
       cta: 'Haz tu Primer Test Gratis',
-      boxTitle: 'Incluido Gratis',
+      boxTitle: 'Incluido gratis:',
       items: [
-        'Completar test 100% gratis',
-        'Cálculo inmediato de puntuación y percentiles',
-        'Visualización de desglose dimensional',
-        'Resumen psicológico inicial',
-        'Opcional: Informe en profundidad con IA (5 créditos)'
+        'Hacer cualquier test, de principio a fin — gratis',
+        'Puntuaciones y percentiles al instante',
+        'Un desglose visual de tus rasgos',
+        'Un resumen corto y escrito de tu resultado',
+        'Opcional: el informe completo con IA (5 créditos)'
       ]
     },
     reports: {
       badge: 'Profundidad Opcional',
-      title: '¿Deseas Ir Más Allá de la Puntuación?',
-      subtitle: 'Tu resultado básico gratuito te brinda la base. Un informe detallado analiza a fondo sinergias, fortalezas, puntos ciegos y patrones de comunicación.',
-      starter: { name: 'Inicial', price: '$4 USD', credits: '20 Créditos • Hasta 4 informes', desc: 'Pago único. Los créditos nunca caducan.' },
-      growth: { popularBadge: 'Más Popular', name: 'Crecimiento', price: '$9 USD', credits: '50 Créditos • Hasta 10 informes', desc: 'Pago único. Los créditos nunca caducan.' },
-      pro: { name: 'Profesional', price: '$19 USD', credits: '120 Créditos • Hasta 24 informes', desc: 'Pago único. Los créditos nunca caducan.' },
+      title: '¿Quieres algo más que la puntuación?',
+      subtitle: 'Tu resultado gratis te da lo esencial. El informe detallado va más allá: mira cómo se combinan tus rasgos, dónde podrían estar tus puntos ciegos y cómo sueles comunicarte. Y lo junta todo en una historia que se lee fácil.',
+      starter: { name: 'Inicial', price: '$4 USD', credits: '20 créditos · Hasta 4 informes', desc: 'Pago único. Los créditos nunca caducan.' },
+      growth: { popularBadge: 'Más popular', name: 'Crecimiento', price: '$9 USD', credits: '50 créditos · Hasta 10 informes', desc: 'Pago único. Los créditos nunca caducan.' },
+      pro: { name: 'Profesional', price: '$19 USD', credits: '120 créditos · Hasta 24 informes', desc: 'Pago único. Los créditos nunca caducan.' },
       viewPricing: 'Conoce los Informes Detallados y Ver Paquetes'
     },
     dimensionalDepth: {
       badge: 'Profundidad Dimensional',
-      title: 'Tu Puntuación es Solo el Comienzo',
-      desc: 'Un solo número no refleja la complejidad humana. Desglosamos las evaluaciones en dimensiones específicas para que aprecies dónde destacan tus fortalezas y tendencias.',
+      title: 'Un solo número nunca cuenta toda la historia',
+      desc: 'La personalidad no cabe en una puntuación. Por eso cada resultado se divide en sus dimensiones: para que veas con claridad dónde eres fuerte, dónde estás equilibrado y dónde sigues creciendo.',
       points: [
-        { bold: 'Matices sobre etiquetas:', text: 'Comprende rasgos concretos en lugar de limitarte a una casilla rígida.' },
-        { bold: 'Patrones multidimensionales:', text: 'Descubre cómo interactúan tu curiosidad y enfoque en la resolución de problemas.' },
-        { bold: 'Lenguaje constructivo:', text: 'Observaciones respetuosas orientadas al crecimiento y la autorreflexión.' }
+        { bold: 'Matices, no etiquetas.', text: 'Entiende los rasgos concretos detrás de la puntuación, en vez de meterte en una cajita.' },
+        { bold: 'Patrones entre rasgos.', text: 'Mucha curiosidad más buena concentración, por ejemplo, suele aparecer como resolución creativa de problemas. El informe te muestra conexiones así.' },
+        { bold: 'Un lenguaje que ayuda, no que juzga.', text: 'Cada observación está escrita para invitarte a reflexionar — nunca para diagnosticarte ni etiquetarte.' }
       ],
-      exampleTag: 'EJEMPLO DE RESULTADO',
-      exampleType: 'Síntesis de Perfil',
-      alignmentLabel: 'Alineación Global',
+      exampleTag: 'Ejemplo de resultado',
+      exampleType: 'Síntesis de perfil',
+      alignmentLabel: 'En general:',
       alignmentValue: '78%',
-      topBadge: 'Alta Curiosidad Intelectual',
-      dim1: 'Curiosidad', dim2: 'Creatividad e Ideas', dim3: 'Búsqueda de Novedad', dim4: 'Flexibilidad de Perspectiva',
-      suggestTitle: 'Lo que esto sugiere:',
-      suggestText: 'Tus respuestas reflejan una inclinación activa hacia la exploración de conceptos novedosos, pensamiento conceptual y apertura mental ante nuevos desafíos.'
+      topBadge: 'Alta curiosidad intelectual',
+      dim1: 'Curiosidad', dim2: 'Creatividad e ideas', dim3: 'Búsqueda de novedad', dim4: 'Flexibilidad de pensamiento',
+      suggestTitle: 'Qué podría significar:',
+      suggestText: 'Tus respuestas muestran un gusto real por las ideas nuevas: te gusta darle vueltas a los conceptos y mirar los problemas de todos los días desde otro ángulo.'
     },
     privacy: {
       badge: 'Privacidad y Seguridad',
-      title: 'Tus Resultados Son Personales',
-      subtitle: 'Tratamos tus respuestas con el máximo respeto y confidencialidad que mereces.',
+      title: 'Tus resultados son personales. Los tratamos como tales.',
+      subtitle: 'Un test de personalidad hace preguntas sinceras. Las respuestas merecen el mismo respeto que una conversación privada.',
       items: [
-        { title: 'Tú controlas tus datos', desc: 'Tus resultados te pertenecen y solo tú puedes autorizar su acceso.' },
-        { title: 'Sin exposición pública', desc: 'Las páginas públicas de catálogo jamás muestran datos personales o respuestas.' },
-        { title: 'Nunca indexados', desc: 'Las páginas privadas de resultados cuentan con directivas estrictas de noindex.' },
-        { title: 'Pagos seguros', desc: 'Transacciones procesadas de forma segura y encriptada vía Lemon Squeezy.' }
+        { title: 'Tú controlas tus datos.', desc: 'Tus resultados son tuyos. Nadie más puede ver tu informe personal sin tu permiso.' },
+        { title: 'Nada público, jamás.', desc: 'Las páginas públicas nunca muestran las respuestas ni los resultados privados de nadie.' },
+        { title: 'Nunca indexados.', desc: 'Las páginas personales de resultados llevan etiquetas noindex estrictas, así que los buscadores no las recogen.' },
+        { title: 'Pagos cifrados.', desc: 'El pago se procesa de forma segura a través de Lemon Squeezy, nuestro comerciante oficial.' }
       ]
     },
     whoFor: {
       badge: 'Comunidad',
-      title: '¿Para Quién es Psychology Calculator?',
+      title: 'Hecho para cualquiera que quiera conocerse un poco mejor',
       subtitle: 'Diseñado para cualquier persona interesada en una autorreflexión fundamentada y constructiva.',
       groups: [
-        { icon: '🧭', title: 'Personas Curiosas', desc: 'Quienes buscan comprender mejor sus motivaciones, rasgos y patrones naturales.' },
-        { icon: '💬', title: 'Parejas y Vínculos', desc: 'Parejas que desean profundizar en sus estilos de apego y comunicación.' },
-        { icon: '📚', title: 'Estudiantes y Aprendices', desc: 'Interesados en modelos psicométricos y estilos cognitivos.' },
-        { icon: '💼', title: 'Profesionales y Líderes', desc: 'Líderes que reflexionan sobre dinámicas de trabajo, liderazgo y colaboración.' },
-        { icon: '🌱', title: 'Buscadores de Crecimiento', desc: 'Personas trabajando en inteligencia emocional, resiliencia y autocuidado.' },
-        { icon: '💡', title: 'Mentes Reflexivas', desc: 'Cualquiera que valore preguntas profundas que fomenten la claridad personal.' }
+        { icon: '🧭', title: 'Personas curiosas', desc: 'Solo quieres saber cómo funcionas: tus rasgos, tus hábitos, qué te motiva.' },
+        { icon: '💬', title: 'Parejas', desc: 'Están descubriendo juntos sus estilos de apego, su comunicación y sus límites.' },
+        { icon: '📚', title: 'Estudiantes', desc: 'Estás estudiando cómo funciona la personalidad, o simplemente quieres una imagen más clara de tu propia mente.' },
+        { icon: '💼', title: 'Profesionales y líderes', desc: 'Estás reflexionando sobre cómo lideras, cómo te comunicas y cómo trabajas en equipo.' },
+        { icon: '🌱', title: 'Gente trabajando en sí misma', desc: 'Inteligencia emocional, resiliencia, autoconocimiento: el trabajo lento y útil.' },
+        { icon: '💡', title: 'Mentes reflexivas', desc: 'Te gustan las preguntas que de verdad te hacen parar a pensar.' }
       ]
     },
     faqs: {
       badge: 'Preguntas y Respuestas',
-      title: 'Preguntas Frecuentes',
+      title: 'Preguntas que nos hacen a menudo',
       subtitle: 'Todo lo que necesitas saber sobre cómo realizar pruebas y consultar informes.',
       items: [
-        { q: '¿Qué es un test psicológico?', a: 'Es un cuestionario estructurado con ítems estandarizados que te ayuda a reflexionar sobre rasgos de personalidad, emociones o patrones relacionales.' },
-        { q: '¿Las evaluaciones son gratuitas?', a: 'Sí. Todas las evaluaciones son 100% gratuitas para responder, con desglose dimensional y puntuación inmediata sin coste.' },
-        { q: '¿Puedo hacer un test sin crear una cuenta?', a: 'Sí. Puedes completar cualquier prueba como invitado sin registrarte ni proporcionar datos de pago.' },
-        { q: '¿Cuánto tiempo dura una evaluación?', a: 'La mayoría consta de 20 a 25 preguntas y se completa en unos 5 a 7 minutos a un ritmo cómodo.' },
-        { q: '¿Qué aprenderé de un test de personalidad?', a: 'Conocerás tus tendencias relativas en dimensiones como curiosidad, empatía, asertividad o regulación emocional.' },
-        { q: '¿Estas pruebas constituyen un diagnóstico clínico?', a: 'No. Son herramientas de autorreflexión y educación personal, y no sustituyen la atención de un profesional de la salud mental.' },
-        { q: '¿Cómo funcionan los informes con IA?', a: 'Si deseas una interpretación narrativa profunda, puedes desbloquear un informe exhaustivo con síntesis de patrones y PDF descargable.' },
-        { q: '¿Hay suscripción mensual recurrente?', a: 'No. Operamos con un sistema de créditos prepagados sin cobros automáticos ni renovaciones ocultas.' },
-        { q: '¿Los créditos comprados caducan?', a: 'No. Los créditos nunca caducan y puedes utilizarlos cuando lo desees.' },
+        { q: '¿Qué es exactamente un test psicológico?', a: 'Un cuestionario estructurado con afirmaciones estandarizadas. Te ayuda a reflexionar sobre rasgos concretos, tendencias emocionales o patrones de relación — rasgo por rasgo, no como una etiqueta vaga.' },
+        { q: '¿Los tests de personalidad son de verdad gratis?', a: 'Sí. Todos los tests son gratis, y recibes tu puntuación y tu desglose por rasgos al momento, sin pagar nada.' },
+        { q: '¿Necesito una cuenta?', a: 'No. Puedes empezar y terminar cualquier test como invitado: sin registro y sin datos de tarjeta. Tu resultado básico aparece de inmediato.' },
+        { q: '¿Cuánto dura un test?', a: 'La mayoría tiene entre 20 y 25 preguntas y se completa en unos 5 a 7 minutos, a un ritmo cómodo.' },
+        { q: '¿Qué voy a aprender en realidad?', a: 'Dónde estás en rasgos concretos — curiosidad, control emocional, responsabilidad, estilo de comunicación — y cómo esos patrones se notan en tu vida diaria.' },
+        { q: '¿Esto es un diagnóstico clínico?', a: 'No. Son herramientas educativas para la autorreflexión. No son un diagnóstico ni sustituyen a un profesional de la salud mental.' },
+        { q: '¿Cómo funcionan los informes detallados con IA?', a: 'Si quieres más que la puntuación gratis, puedes desbloquear un informe narrativo completo: junta tus rasgos, mira tus fortalezas y puntos ciegos, y llega como PDF descargable.' },
+        { q: '¿Hay suscripción mensual?', a: 'No. Son créditos de pago único: compras una vez y no hay cobros recurrentes.' },
+        { q: '¿Los créditos caducan?', a: 'No. Los créditos que compras no caducan nunca. Úsalos cuando quieras.' },
         { q: '¿Mis resultados son confidenciales?', a: 'Sí. Tus resultados y respuestas son privados y nunca se comparten públicamente.' }
       ]
     },
     disclaimer: {
-      prefix: 'Aviso Educativo y de Autorreflexión:',
-      text: 'PsychologyCalculator.com ofrece autoevaluaciones con fines educativos y de autorreflexión. Los resultados no constituyen un diagnóstico médico o psiquiátrico ni sustituyen el asesoramiento profesional.'
+      prefix: 'Aviso importante:',
+      text: 'PsychologyCalculator.com ofrece autoevaluaciones con fines educativos y de autorreflexión. Los resultados no constituyen un diagnóstico clínico, psicológico ni psiquiátrico, y no sustituyen el consejo de un profesional de la salud mental.'
     },
     finalCta: {
-      title: '¿Listo para Explorar tus Resultados?',
-      subtitle: 'Elige un test, responde a tu propio ritmo y descubre lo que tus respuestas revelan sobre tus fortalezas y patrones.',
+      title: '¿Listo para ver lo que dicen tus respuestas?',
+      subtitle: 'Elige un test, responde a tu ritmo y descubre cómo se ven tus patrones, tus fortalezas y tus preferencias cuando están bien ordenados.',
       ctaPrimary: 'Hacer un Test Gratis →',
       ctaSecondary: 'Ver Todas las Evaluaciones'
     }
@@ -519,92 +519,92 @@ export const landingTranslations: Record<SupportedLocale, LandingTranslations> =
 
   hi: {
     hero: {
-      badge: 'मनोविज्ञान एवं आत्म-खोज',
-      title: 'मनोवैज्ञानिक परीक्षण जो आपके उत्तरों को बदलते हैं',
-      titleHighlight: 'सटीक अंतर्दृष्टि में',
-      subtitle: 'व्यक्तित्व, रिश्ते, भावनात्मक बुद्धिमत्ता, करियर और आत्म-विकास परीक्षणों के माध्यम से अपने स्वभाव, प्राथमिकताओं और प्रवृत्तियों को गहराई से समझें।',
+      badge: 'साइकोमेट्रिक्स — बिना भारी-भरकम शब्दों के',
+      title: 'व्यक्तित्व परीक्षण जो आपके बारे में',
+      titleHighlight: 'सच में कुछ काम का बताते हैं',
+      subtitle: 'ज़्यादातर ऑनलाइन क्विज़ आपको एक लेबल थमा देते हैं, और फिर आप सोचते रह जाते हैं कि इसका करें क्या। यहाँ ऐसा नहीं है। कुछ छोटे-से ईमानदार सवालों के जवाब दीजिए, और अपनी प्रवृत्तियों को ठीक से बँटा हुआ देखिए — कहाँ आप मज़बूत हैं, कहाँ अटकते हैं, और ये सब आपस में कैसे जुड़ता है।',
       ctaPrimary: 'मुफ़्त परीक्षण दें',
       ctaSecondary: 'सभी परीक्षण देखें',
-      trustItems: ['मुफ़्त में शुरू करें', 'बुनियादी परिणाम के लिए खाते की आवश्यकता नहीं', 'केवल कुछ मिनट लगते हैं'],
+      trustItems: ['मुफ़्त में शुरू करें', 'बुनियादी परिणाम के लिए खाता ज़रूरी नहीं', 'लगभग 5–7 मिनट'],
       preview: {
-        tag: 'परीक्षण पूर्वावलोकन',
-        title: 'व्यक्तित्व एवं जिज्ञासा प्रोफ़ाइल',
-        alignment: '78% अनुकूलता',
+        tag: 'परिणाम कैसा दिखता है, देखिए',
+        title: 'आपकी जिज्ञासा प्रोफ़ाइल',
+        alignment: 'कुल 78%',
         questionLabel: 'प्रश्न 7 of 25',
         questionTopic: 'बौद्धिक जिज्ञासा',
-        questionText: '"मुझे ऐसे विचारों और दृष्टिकोणों का पता लगाना पसंद है जो पारंपरिक सोच को चुनौती देते हैं।"',
+        questionText: '"मुझे ऐसे विचारों और नज़रियों को तलाशना अच्छा लगता है जो पारंपरिक सोच को चुनौती देते हैं।"',
         breakdownTitle: 'आयामीय विश्लेषण',
         dimensions: [
           { name: 'बौद्धिक जिज्ञासा', pct: 82 },
           { name: 'आत्म-जागरूकता', pct: 74 },
-          { name: 'अनुकूलनशीलता एवं नवीनता', pct: 69 }
+          { name: 'नई चीज़ों के प्रति खुलापन', pct: 69 }
         ],
-        freeResult: 'तत्काल निःशुल्क परिणाम',
+        freeResult: 'अपना मुफ़्त परिणाम तुरंत देखें →',
         explorePatterns: 'आयाम पैटर्न देखें →'
       }
     },
     trustStrip: {
-      title1: 'शुरुआत मुफ़्त', desc1: 'बिना खाता बनाए टेस्ट पूरा करें और बुनियादी स्कोर तुरंत देखें।',
-      title2: 'स्पष्ट विश्लेषण', desc2: 'विभिन्न मनोवैज्ञानिक आयामों पर अपने स्कोर का अर्थ समझें।',
-      title3: 'पूर्ण गोपनीयता', desc3: 'आपके उत्तर और व्यक्तिगत परिणाम हमेशा सुरक्षित और निजी रहते हैं।',
-      title4: 'विस्तृत रिपोर्ट', desc4: 'आवश्यकता होने पर AI विश्लेषण एवं डाउनलोड करने योग्य PDF रिपोर्ट।'
+      title1: 'मुफ़्त में शुरू करें।', desc1: 'कोई भी टेस्ट दीजिए और बुनियादी परिणाम बिना खाता बनाए देखिए। न कार्ड, न साइन-अप की दीवार।',
+      title2: 'परिणाम जो सच में समझ आएँ।', desc2: 'सिर्फ़ एक नंबर और एक अस्पष्ट पैराग्राफ़ नहीं — हर स्कोर का आपके लिए क्या मतलब है, इसका साफ़ विश्लेषण।',
+      title3: 'गोपनीयता, शुरू से ही।', desc3: 'आपके जवाब और परिणाम सिर्फ़ आपके हैं। ये कभी पब्लिक नहीं होते, कभी शेयर नहीं किए जाते, किसी पब्लिक पेज पर नहीं दिखते।',
+      title4: 'गहराई में जाइए, सिर्फ़ तब जब आप चाहें।', desc4: 'AI से लिखी लंबी रिपोर्ट और डाउनलोड करने वाला PDF तभी, जब आपको चाहिए — और सिर्फ़ तभी।'
     },
     approach: {
       badge: 'एक वैज्ञानिक दृष्टिकोण',
-      title: 'अपने व्यक्तित्व को समझने का बेहतर तरीका',
-      subtitle: 'रूढ़िवादी लेबलों के बजाय, हम सूक्ष्म आयामों पर ध्यान केंद्रित करते हैं ताकि आप अपने वास्तविक स्वभाव को संदर्भ सहित समझ सकें।',
+      title: 'ज़्यादातर क्विज़ आपको एक लेबल देते हैं। हम आपको पूरी तस्वीर देना पसंद करते हैं।',
+      subtitle: 'चार अक्षरों वाला टाइप या एक अकेला स्कोर पाँच मिनट के लिए मज़ेदार हो सकता है, पर ये नहीं बताता कि काम पर, रिश्ते में या दबाव में आप वैसा ही क्यों करते हैं जैसा करते हैं। इसलिए ये टेस्ट आपको किसी खाने में बंद करने के बजाय उन अलग-अलग गुणों को देखते हैं जो उसके नीचे हैं — और वे आपस में कैसे काम करते हैं।',
       steps: [
-        { num: '1', title: 'परीक्षण दें', desc: 'अपनी गति से केंद्रित प्रश्नों के उत्तर दें।' },
-        { num: '2', title: 'स्कोर समझें', desc: 'अपने बुनियादी और मानकीकृत प्रतिशतक देखें।' },
-        { num: '3', title: 'आयाम देखें', desc: 'विशिष्ट लक्षणों, खूबियों और शक्तियों को जानें।' },
-        { num: '4', title: 'पैटर्न पर विचार करें', desc: 'देखें कि आपका स्वभाव आपके निर्णयों को कैसे प्रभावित करता है।' },
-        { num: '5', title: 'वैकल्पिक AI रिपोर्ट', desc: 'गहन मनोवैज्ञानिक विश्लेषण कभी भी अनलॉक करें।' }
+        { num: '1', title: 'टेस्ट दीजिए', desc: 'अपनी गति से साफ़ सवालों के जवाब दीजिए। न कोई चालाक सवाल, न कोई गलत जवाब।' },
+        { num: '2', title: 'स्कोर को संदर्भ में समझिए', desc: 'आपके कच्चे स्कोर और पर्सेंटाइल साथ-साथ, ताकि पता चले कि आपके लिए सच में क्या ऊँचा है और क्या बस औसत है।' },
+        { num: '3', title: 'हर गुण को अलग से देखिए', desc: 'जिज्ञासा, फोकस, सहानुभूति, मुखरता — हर एक अलग से, न कि एक ही लेबल में मिला-जुला।' },
+        { num: '4', title: 'अपने पैटर्न पहचानिए', desc: 'देखिए कि ये गुण आपके फैसलों, आपके रिश्तों और तनाव से निपटने के तरीके में कैसे दिखते हैं।' },
+        { num: '5', title: 'गहरी रिपोर्ट लीजिए, अगर चाहें', desc: 'पूरी तस्वीर का AI से लिखा विश्लेषण, जब भी आप और गहराई में जाना चाहें।' }
       ]
     },
     categories: {
       badge: 'विषय अनुसार खोजें',
-      title: 'विषय अनुसार मनोविज्ञान परीक्षण',
-      subtitle: 'व्यक्तित्व, रिश्ते, भावनात्मक समझ और करियर से जुड़े संरचित मनोवैज्ञानिक परीक्षण।',
+      title: 'वो टेस्ट चुनिए जो अभी आपके मन में चल रहा है, उससे मेल खाता हो',
+      subtitle: 'उसी से शुरू कीजिए जिसके बारे में आप जानना चाहते हैं — या जहाँ आप अटके हुए हैं।',
       personality: {
         tag: 'मूल प्रवृत्तियाँ',
         title: 'व्यक्तित्व परीक्षण',
-        desc: 'व्यक्तित्व के मूल लक्षण, व्यवहारिक प्रवृत्तियाँ, बौद्धिक जिज्ञासा और निर्णय लेने की क्षमता।',
+        desc: 'बड़ी बातें: आप कितने खुले, व्यवस्थित, मिलनसार और स्थिर रहते हैं, और जब मायने रखता है तब फैसले कैसे लेते हैं।',
         tests: ['Big Five व्यक्तित्व परीक्षण', 'अनुभव के प्रति खुलापन टेस्ट', 'कर्तव्यनिष्ठा एवं फोकस टेस्ट'],
         cta: 'व्यक्तित्व परीक्षण देखें'
       },
       relationships: {
         tag: 'संबंध',
-        title: 'संबंध एवं रिश्ते परीक्षण',
-        desc: 'संवाद शैली, वयस्क लगाव शैली, भावनात्मक सीमाएं और आपसी अनुकूलता।',
+        title: 'रिश्ते परीक्षण',
+        desc: 'आप कैसे जुड़ते हैं, बातचीत कैसे करते हैं, और आपकी सीमाएँ असल में कहाँ हैं।',
         tests: ['वयस्क लगाव शैली टेस्ट', 'संचार शैली मूल्यांकन', 'संबंध सीमा टेस्ट'],
         cta: 'रिश्ते परीक्षण देखें'
       },
       eq: {
         tag: 'जागरूकता',
         title: 'भावनात्मक बुद्धिमत्ता (EQ)',
-        desc: 'भावनात्मक आत्म-जागरूकता, सहानुभूति, तनाव प्रबंधन और सामाजिक समझ।',
+        desc: 'आप अपनी भावनाओं को कितनी अच्छी तरह पहचानते हैं, दूसरों को कितना समझते हैं, और तनाव में शांत कैसे रहते हैं।',
         tests: ['भावनात्मक बुद्धिमत्ता (EQ) टेस्ट', 'सहानुभूति एवं दृष्टिकोण टेस्ट', 'आत्म-जागरूकता मूल्यांकन'],
-        cta: 'भावनात्मक बुद्धिमत्ता परीक्षण देखें'
+        cta: 'भावनात्मक बुद्धिमत्ता देखें'
       },
       career: {
         tag: 'व्यावसायिक',
         title: 'करियर एवं कार्यशैली',
-        desc: 'कार्य प्रेरणा, नेतृत्व प्रवृत्तियाँ, टीमवर्क और पेशेवर प्राथमिकताएं।',
-        tests: ['करियर व्यक्तित्व मूल्यांकन', 'नेतृत्व शैली परीक्षण', 'सहयोग एवं कार्य प्राथमिकताएं'],
+        desc: 'काम में आपको क्या प्रेरित करता है, आप कैसे नेतृत्व करते हैं, और दूसरों के साथ काम करना आपको कैसा लगता है।',
+        tests: ['करियर व्यक्तित्व मूल्यांकन', 'नेतृत्व शैली परीक्षण', 'सहयोग एवं कार्य प्राथमिकताएँ'],
         cta: 'करियर परीक्षण देखें'
       },
       growth: {
         tag: 'विकास एवं लचीलापन',
         title: 'आत्म-विकास एवं सहनशीलता',
-        desc: 'तनाव से उबरने की क्षमता, मुखरता, प्रेरणा और व्यक्तिगत सीमाएं।',
+        desc: 'मुश्किल के बाद फिर खड़े होना, अपनी बात कहना, प्रेरणा बनाए रखना, और जब योजनाएँ बिगड़ जाएँ तो लचीले ढंग से सोचना।',
         tests: ['लचीलापन एवं अनुकूलनशीलता टेस्ट', 'सकारात्मक मानसिकता अन्वेषण', 'तनाव प्रतिक्रिया', 'मुखरता एवं संवाद'],
         cta: 'आत्म-विकास परीक्षण देखें'
       }
     },
     popular: {
       badge: 'प्रमुख परीक्षण',
-      title: 'लोकप्रिय आत्म-मूल्यांकन',
-      subtitle: 'सार्थक आत्म-चिंतन के लिए वैज्ञानिक रूप से तैयार किए गए वास्तविक परीक्षण।',
+      title: 'वे परीक्षण जिन पर लोग बार-बार लौटते हैं',
+      subtitle: 'ठीक से बने हुए, संरचित आत्म-मूल्यांकन — पाँच सवाल वाले क्विज़ नहीं — जो ईमानदार आत्म-चिंतन के लिए बनाए गए हैं।',
       viewAll: 'सभी परीक्षण देखें',
       takeTest: 'परीक्षण दें',
       questionsCount: 'प्रश्न',
@@ -612,104 +612,104 @@ export const landingTranslations: Record<SupportedLocale, LandingTranslations> =
     },
     howItWorks: {
       badge: 'सरल प्रक्रिया',
-      title: 'यह कैसे काम करता है',
+      title: 'पहले सवाल से सच्ची समझ तक, चार आसान चरणों में',
       subtitle: 'पहले प्रश्न से लेकर विस्तृत परिणाम तक चार सरल चरणों में।',
       steps: [
-        { num: '01', title: 'परीक्षण चुनें', desc: 'व्यक्तित्व, रिश्ते या करियर से जुड़ा अपना पसंदीदा परीक्षण चुनें।' },
-        { num: '02', title: 'ईमानदारी से उत्तर दें', desc: '5-पॉइंट स्केल पर अपनी गति से प्रश्नों का उत्तर दें।' },
-        { num: '03', title: 'परिणाम तुरंत देखें', desc: 'बिना किसी शुल्क या खाते के तुरंत अपना स्कोर और आयाम विश्लेषण देखें।' },
-        { num: '04', title: 'गहराई से समझें', desc: 'यदि चाहें तो एकमुश्त क्रेडिट से विस्तृत AI रिपोर्ट और PDF प्राप्त करें।' }
+        { num: '01', title: 'परीक्षण चुनें', desc: 'वह विषय चुनिए जिसके बारे में आप जानना चाहते हैं: व्यक्तित्व, रिश्ते, करियर, भावनात्मक बुद्धिमत्ता।' },
+        { num: '02', title: 'ईमानदारी से उत्तर दें', desc: 'साफ़ कथनों को 5-पॉइंट स्केल पर रेट कीजिए। पहली सहज प्रतिक्रिया पर भरोसा कीजिए — वही सबसे ईमानदार होती है।' },
+        { num: '03', title: 'परिणाम तुरंत देखें', desc: 'आपका कुल स्कोर और गुण-दर-गुण विश्लेषण तुरंत, मुफ़्त में, बिना खाते के।' },
+        { num: '04', title: 'गहराई में जाइए, अगर चाहें', desc: 'पूरी कहानी चाहिए तो विस्तृत AI रिपोर्ट अनलॉक कीजिए और PDF सहेजकर रखिए।' }
       ]
     },
     freeFirst: {
       badge: 'निःशुल्क अनुभव',
-      title: 'शुरुआत मुफ़्त करें। निर्णय बाद में लें।',
-      desc: 'टेस्ट देने के लिए कोई भुगतान या खाता बनाने की आवश्यकता नहीं है। अपना परीक्षण पूरा करें, बुनियादी स्कोर देखें और स्वयं तय करें कि क्या आपको विस्तृत रिपोर्ट चाहिए।',
+      title: 'मुफ़्त में शुरू करें। फ़ैसला बाद में कीजिए।',
+      desc: 'टेस्ट देने के लिए पैसे नहीं देने पड़ते, और शुरू करने के लिए खाता भी नहीं चाहिए। टेस्ट पूरा कीजिए, बुनियादी परिणाम देखिए, और फिर खुद तय कीजिए कि गहरी रिपोर्ट लेना सही रहेगा या नहीं।',
       cta: 'पहला टेस्ट मुफ़्त दें',
-      boxTitle: 'मुफ़्त में क्या शामिल है',
+      boxTitle: 'मुफ़्त में क्या शामिल है:',
       items: [
-        '100% मुफ़्त परीक्षण समाप्ति',
-        'तत्काल स्कोर एवं प्रतिशतक गणना',
-        'आयामीय विश्लेषण चार्ट',
-        'बुनियादी मनोवैज्ञानिक सारांश',
+        'कोई भी टेस्ट, शुरू से अंत तक — मुफ़्त',
+        'तुरंत स्कोर एवं पर्सेंटाइल',
+        'आपके गुणों का साफ़-सुथरा विश्लेषण',
+        'आपके परिणाम का छोटा-सा लिखित सारांश',
         'वैकल्पिक: विस्तृत AI रिपोर्ट (5 क्रेडिट)'
       ]
     },
     reports: {
       badge: 'विस्तृत रिपोर्ट विकल्प',
-      title: 'स्कोर से आगे समझना चाहते हैं?',
-      subtitle: 'मुफ़्त बुनियादी परिणाम आपको आधार देता है। विस्तृत रिपोर्ट आपकी शक्तियों, कमजोरियों, संचार शैली और व्यवहारिक तालमेल का गहरा विश्लेषण करती है।',
-      starter: { name: 'शुरुआती', price: '$4 USD', credits: '20 क्रेडिट • 4 रिपोर्ट तक', desc: 'एकमुश्त भुगतान। क्रेडिट कभी समाप्त नहीं होते।' },
-      growth: { popularBadge: 'सबसे लोकप्रिय', name: 'ग्रोथ', price: '$9 USD', credits: '50 क्रेडिट • 10 रिपोर्ट तक', desc: 'एकमुश्त भुगतान। क्रेडिट कभी समाप्त नहीं होते।' },
-      pro: { name: 'प्रो', price: '$19 USD', credits: '120 क्रेडिट • 24 रिपोर्ट तक', desc: 'एकमुश्त भुगतान। क्रेडिट कभी समाप्त नहीं होते।' },
+      title: 'सिर्फ़ स्कोर से आगे जानना चाहते हैं?',
+      subtitle: 'मुफ़्त परिणाम आपको ज़रूरी बातें देता है। विस्तृत रिपोर्ट और आगे जाती है — यह देखती है कि आपके गुण आपस में कैसे जुड़ते हैं, आपकी कमज़ोर कड़ियाँ कहाँ हो सकती हैं, और आप कैसे संवाद करते हैं। फिर यह सब एक पढ़ने लायक कहानी में जोड़ देती है।',
+      starter: { name: 'शुरुआती', price: '$4 USD', credits: '20 क्रेडिट · 4 रिपोर्ट तक', desc: 'एकमुश्त भुगतान। क्रेडिट कभी समाप्त नहीं होते।' },
+      growth: { popularBadge: 'सबसे लोकप्रिय', name: 'ग्रोथ', price: '$9 USD', credits: '50 क्रेडिट · 10 रिपोर्ट तक', desc: 'एकमुश्त भुगतान। क्रेडिट कभी समाप्त नहीं होते।' },
+      pro: { name: 'प्रो', price: '$19 USD', credits: '120 क्रेडिट · 24 रिपोर्ट तक', desc: 'एकमुश्त भुगतान। क्रेडिट कभी समाप्त नहीं होते।' },
       viewPricing: 'विस्तृत रिपोर्ट के बारे में जानें एवं पैकेज देखें'
     },
     dimensionalDepth: {
       badge: 'आयामीय गहराई',
-      title: 'आपका स्कोर केवल एक शुरुआत है',
-      desc: 'मानव व्यक्तित्व को एक संख्या में नहीं बांधा जा सकता। हम परीक्षणों को उनके मुख्य आयामों में विभाजित करते हैं ताकि आप अपनी सभी प्रवृत्तियों को देख सकें।',
+      title: 'एक अकेला नंबर पूरी कहानी कभी नहीं बताता',
+      desc: 'व्यक्तित्व एक ही नंबर में नहीं समाता। इसलिए हर परिणाम को उसके अलग-अलग आयामों में बाँटा जाता है — ताकि आप साफ़ देख सकें कि आप कहाँ मज़बूत हैं, कहाँ संतुलित हैं, और कहाँ अभी बढ़ रहे हैं।',
       points: [
-        { bold: 'लेबल के बजाय सूक्ष्मता:', text: 'कठोर लेबलों में कैद होने के बजाय अपने वास्तविक लक्षणों को समझें।' },
-        { bold: 'बहुआयामी संबंध:', text: 'देखें कि कैसे आपकी जिज्ञासा और ध्यान मिलकर रचनात्मक सोच बनाते हैं।' },
-        { bold: 'सकारात्मक भाषा:', text: 'आत्म-चिंतन और व्यक्तिगत विकास को प्रेरित करने वाली विचारशील टिप्पणियां।' }
+        { bold: 'लेबल के बजाय बारीकियाँ।', text: 'स्कोर के पीछे के खास गुणों को समझिए, बजाय खुद को किसी साफ़-सुथरी खाने में ठूँसने के।' },
+        { bold: 'गुणों के बीच पैटर्न।', text: 'मिसाल के तौर पर, ज़्यादा जिज्ञासा और पक्का फोकस मिलकर अक्सर रचनात्मक समस्या-समाधान के रूप में दिखते हैं। रिपोर्ट आपको ऐसे जुड़ाव दिखाती है।' },
+        { bold: 'ऐसी भाषा जो मदद करे, जज न करे।', text: 'हर टिप्पणी आत्म-चिंतन के लिए लिखी गई है — न कि आपको निदान देने या लेबल लगाने के लिए।' }
       ],
       exampleTag: 'उदाहरण परिणाम',
-      exampleType: 'प्रोफ़ाइल विश्लेषण',
-      alignmentLabel: 'समग्र स्कोर',
+      exampleType: 'प्रोफ़ाइल सारांश',
+      alignmentLabel: 'कुल:',
       alignmentValue: '78%',
       topBadge: 'उच्च बौद्धिक जिज्ञासा',
       dim1: 'जिज्ञासा', dim2: 'रचनात्मकता एवं विचार', dim3: 'नवीनता की खोज', dim4: 'दृष्टिकोण में लचीलापन',
-      suggestTitle: 'यह क्या दर्शाता है:',
-      suggestText: 'आपके उत्तर नए विचारों को तलाशने, वैचारिक सोच और रोजमर्रा की चुनौतियों का समाधान करने में आपकी खुली मानसिकता को दर्शाते हैं।'
+      suggestTitle: 'इसका क्या मतलब हो सकता है:',
+      suggestText: 'आपके उत्तर नए विचारों के प्रति सच्ची रुचि दिखाते हैं — आपको मन में विचारों को उलटना-पलटना और रोज़मर्रा की मुश्किलों को नए नज़रिए से देखना पसंद है।'
     },
     privacy: {
       badge: 'गोपनीयता एवं सुरक्षा',
-      title: 'आपके परिणाम व्यक्तिगत हैं',
-      subtitle: 'हम आपकी गोपनीयता और व्यक्तिगत विचारों का पूरा सम्मान करते हैं।',
+      title: 'आपके परिणाम व्यक्तिगत हैं। हम उन्हें वैसे ही मानते हैं।',
+      subtitle: 'व्यक्तित्व परीक्षण ईमानदार सवाल पूछता है। जवाबों को भी उतना ही सम्मान मिलना चाहिए जितना किसी निजी बातचीत को मिलता है।',
       items: [
-        { title: 'डेटा पर आपका अधिकार', desc: 'आपके परिणाम केवल आपके हैं। व्यक्तिगत रिपोर्ट देखने के लिए आपकी अनुमति आवश्यक है।' },
-        { title: 'कोई सार्वजनिक प्रदर्शन नहीं', desc: 'सार्वजनिक पेजों पर कभी भी किसी उपयोगकर्ता का व्यक्तिगत डेटा या उत्तर नहीं दिखाया जाता।' },
-        { title: 'सर्च इंजन से सुरक्षित', desc: 'व्यक्तिगत परिणाम पेजों पर सख्त नो-इंडेक्स टैग लगे होते हैं।' },
-        { title: 'सुरक्षित भुगतान', desc: 'लेन-देन Lemon Squeezy द्वारा सुरक्षित रूप से संसाधित किए जाते हैं।' }
+        { title: 'डेटा पर आपका अधिकार।', desc: 'आपके परिणाम सिर्फ़ आपके हैं। आपकी अनुमति के बिना कोई और आपकी व्यक्तिगत रिपोर्ट नहीं देख सकता।' },
+        { title: 'कभी कुछ सार्वजनिक नहीं।', desc: 'पब्लिक पेजों पर कभी किसी के जवाब या निजी परिणाम नहीं दिखाए जाते।' },
+        { title: 'सर्च इंजन से सुरक्षित।', desc: 'व्यक्तिगत परिणाम पेजों पर सख्त नो-इंडेक्स टैग लगे होते हैं, ताकि सर्च इंजन उन्हें न उठाएँ।' },
+        { title: 'सुरक्षित भुगतान।', desc: 'भुगतान Lemon Squeezy के ज़रिए सुरक्षित रूप से होता है।' }
       ]
     },
     whoFor: {
       badge: 'समुदाय',
-      title: 'Psychology Calculator किसके लिए है?',
+      title: 'हर उस व्यक्ति के लिए जो खुद को थोड़ा बेहतर समझना चाहता है',
       subtitle: 'हर उस व्यक्ति के लिए जो संरचित और वास्तविक आत्म-चिंतन करना चाहता है।',
       groups: [
-        { icon: '🧭', title: 'जिज्ञासु व्यक्ति', desc: 'जो अपने व्यक्तित्व, स्वभाव और स्वाभाविक प्रेरणाओं को समझना चाहते हैं।' },
-        { icon: '💬', title: 'जोड़े एवं साथी', desc: 'जो अपने लगाव शैली, संचार और भावनात्मक सीमाओं को समझना चाहते हैं।' },
-        { icon: '📚', title: 'छात्र एवं शिक्षार्थी', desc: 'जो मनोवैज्ञानिक मॉडल और संज्ञानात्मक शैलियों का अध्ययन कर रहे हैं।' },
-        { icon: '💼', title: 'पेशेवर एवं लीडर्स', desc: 'जो नेतृत्व शैली, कार्यस्थल संचार और टीम सहयोग पर विचार करते हैं।' },
-        { icon: '🌱', title: 'आत्म-विकास के खोजी', desc: 'जो भावनात्मक समझ, तनाव प्रबंधन और आत्म-जागरूकता पर काम कर रहे हैं।' },
-        { icon: '💡', title: 'विचारशील चिंतक', desc: 'जो गहरे और विचारोत्तेजक प्रश्नों के माध्यम से खुद को परखना पसंद करते हैं।' }
+        { icon: '🧭', title: 'जिज्ञासु लोग', desc: 'आप बस जानना चाहते हैं कि आप कैसे काम करते हैं: आपके गुण, आपकी आदतें, आपको क्या प्रेरित करता है।' },
+        { icon: '💬', title: 'जोड़े', desc: 'आप साथ मिलकर अपनी लगाव शैली, संवाद और सीमाओं को समझ रहे हैं।' },
+        { icon: '📚', title: 'छात्र', desc: 'आप पढ़ रहे हैं कि व्यक्तित्व कैसे काम करता है, या बस अपने मन की साफ़ तस्वीर चाहते हैं।' },
+        { icon: '💼', title: 'पेशेवर एवं लीडर्स', desc: 'आप सोच रहे हैं कि आप कैसे नेतृत्व करते हैं, कैसे बात करते हैं और टीम के साथ कैसे काम करते हैं।' },
+        { icon: '🌱', title: 'खुद पर काम करने वाले लोग', desc: 'भावनात्मक समझ, सहनशीलता, आत्म-जागरूकता: धीमा पर काम का काम।' },
+        { icon: '💡', title: 'गहराई से सोचने वाले', desc: 'आपको वे सवाल पसंद हैं जो सच में रुककर सोचने पर मजबूर कर दें।' }
       ]
     },
     faqs: {
       badge: 'प्रश्न एवं उत्तर',
-      title: 'अक्सर पूछे जाने वाले प्रश्न',
+      title: 'लोग अक्सर ये सवाल पूछते हैं',
       subtitle: 'परीक्षण देने, परिणाम देखने और विस्तृत रिपोर्ट से जुड़े सभी आवश्यक उत्तर।',
       items: [
-        { q: 'मनोविज्ञान परीक्षण क्या है?', a: 'यह मानकीकृत कथनों पर आधारित एक संरचित आत्म-मूल्यांकन है जो विभिन्न आयामों पर आपके व्यवहार और भावनाओं को समझने में मदद करता है।' },
-        { q: 'क्या ये परीक्षण मुफ़्त हैं?', a: 'हाँ, वेबसाइट पर सभी परीक्षण 100% मुफ़्त हैं। आपको बिना किसी शुल्क के तुरंत स्कोर और आयामीय विवरण प्राप्त होता है।' },
-        { q: 'क्या बिना खाता बनाए टेस्ट दिया जा सकता है?', a: 'हाँ, आप बिना किसी रजिस्ट्रेशन या कार्ड विवरण के अतिथि के रूप में टेस्ट पूरा कर सकते हैं।' },
-        { q: 'परीक्षण में कितना समय लगता है?', a: 'अधिकांश परीक्षणों में 20 से 25 प्रश्न होते हैं और इन्हें पूरा करने में 5 से 7 मिनट का समय लगता है।' },
-        { q: 'मैं व्यक्तित्व परीक्षण से क्या सीख सकता हूँ?', a: 'आप जिज्ञासा, भावनात्मक नियंत्रण, संचार शैली और कर्तव्यनिष्ठा जैसे विभिन्न आयामों पर अपनी वास्तविक प्रवृत्तियों को जान सकते हैं।' },
-        { q: 'क्या यह कोई नैदानिक (क्लिनिकल) निदान है?', a: 'नहीं, ये परीक्षण केवल शैक्षणिक और व्यक्तिगत आत्म-चिंतन के लिए हैं और किसी मानसिक स्वास्थ्य विशेषज्ञ की सलाह का विकल्प नहीं हैं।' },
-        { q: 'AI रिपोर्ट कैसे काम करती है?', a: 'यदि आप अधिक गहराई से समझना चाहते हैं, तो आप वैकल्पिक रूप से AI रिपोर्ट अनलॉक कर सकते हैं जिसमें विस्तृत विश्लेषण और PDF रिपोर्ट मिलती है।' },
-        { q: 'क्या कोई मासिक सदस्यता शुल्क है?', a: 'नहीं, यह केवल एकमुश्त क्रेडिट प्रणाली है, कोई आवर्ती या ऑटो-कट बिलिंग नहीं है।' },
-        { q: 'क्या खरीदे गए क्रेडिट समाप्त होते हैं?', a: 'नहीं, आपके खरीदे गए क्रेडिट की कोई समय सीमा नहीं होती, आप जब चाहें तब उपयोग कर सकते हैं।' },
+        { q: 'मनोविज्ञान परीक्षण असल में क्या होता है?', a: 'यह मानकीकृत कथनों पर आधारित एक संरचित प्रश्नावली है। यह खास गुणों, भावनात्मक प्रवृत्तियों या रिश्तों के पैटर्न पर सोचने में मदद करती है — गुण-दर-गुण, न कि एक अस्पष्ट लेबल के तौर पर।' },
+        { q: 'क्या व्यक्तित्व परीक्षण सच में मुफ़्त हैं?', a: 'हाँ। हर टेस्ट मुफ़्त है, और आपको स्कोर और गुण-दर-गुण विश्लेषण तुरंत मिलता है, बिना कुछ दिए।' },
+        { q: 'क्या खाता बनाना ज़रूरी है?', a: 'नहीं। आप अतिथि के रूप में कोई भी टेस्ट शुरू करके पूरा कर सकते हैं — बिना रजिस्ट्रेशन, बिना कार्ड के। बुनियादी परिणाम तुरंत दिखता है।' },
+        { q: 'परीक्षण में कितना समय लगता है?', a: 'ज़्यादातर परीक्षणों में 20 से 25 प्रश्न होते हैं और इन्हें पूरा करने में लगभग 5 से 7 मिनट लगते हैं।' },
+        { q: 'मैं इससे असल में क्या सीखूँगा?', a: 'आप जिज्ञासा, भावनात्मक नियंत्रण, कर्तव्यनिष्ठा, संचार शैली जैसे खास गुणों पर अपनी स्थिति जानेंगे — और यह भी कि ये पैटर्न रोज़मर्रा की ज़िंदगी में कैसे दिखते हैं।' },
+        { q: 'क्या यह कोई क्लिनिकल निदान है?', a: 'नहीं। ये सिर्फ़ शिक्षा और आत्म-चिंतन के लिए बने साधन हैं। ये निदान नहीं हैं, और किसी योग्य मानसिक स्वास्थ्य विशेषज्ञ की जगह नहीं ले सकते।' },
+        { q: 'विस्तृत AI रिपोर्ट कैसे काम करती है?', a: 'अगर मुफ़्त स्कोर से आगे जानना है, तो आप पूरी कहानी वाली रिपोर्ट अनलॉक कर सकते हैं: यह आपके गुणों को जोड़ती है, आपकी शक्तियों और कमज़ोरियों को देखती है, और डाउनलोड करने वाले PDF के रूप में मिलती है।' },
+        { q: 'क्या कोई मासिक सदस्यता है?', a: 'नहीं। यह एकमुश्त क्रेडिट प्रणाली है — एक बार खरीदिए, कोई बार-बार कटने वाला बिल नहीं।' },
+        { q: 'क्या खरीदे गए क्रेडिट समाप्त होते हैं?', a: 'नहीं। खरीदे गए क्रेडिट कभी समाप्त नहीं होते। जब चाहें, तब इस्तेमाल कीजिए।' },
         { q: 'क्या मेरे परिणाम निजी रहते हैं?', a: 'हाँ, आपके उत्तर और परिणाम पूरी तरह गोपनीय और सुरक्षित रहते हैं।' }
       ]
     },
     disclaimer: {
-      prefix: 'शैक्षणिक एवं आत्म-चिंतन सूचना:',
-      text: 'PsychologyCalculator.com आत्म-चिंतन और व्यक्तिगत शिक्षा के उद्देश्य से परीक्षण प्रदान करता है। परिणाम किसी चिकित्सीय या मानसिक विकार का निदान नहीं हैं।'
+      prefix: 'महत्वपूर्ण सूचना:',
+      text: 'PsychologyCalculator.com आत्म-चिंतन और शिक्षा के उद्देश्य से परीक्षण देता है। परिणाम किसी क्लिनिकल, मनोवैज्ञानिक या मानसिक निदान के बराबर नहीं हैं, और ये किसी योग्य मानसिक स्वास्थ्य विशेषज्ञ की सलाह की जगह नहीं ले सकते।'
     },
     finalCta: {
-      title: 'क्या आप अपने परिणाम जानने के लिए तैयार हैं?',
-      subtitle: 'एक परीक्षण चुनें, अपनी गति से उत्तर दें और देखें कि आपके उत्तर आपके स्वभाव और क्षमताओं के बारे में क्या बताते हैं।',
+      title: 'क्या आप जानने के लिए तैयार हैं कि आपके उत्तर क्या कहते हैं?',
+      subtitle: 'एक परीक्षण चुनिए, अपनी गति से उत्तर दीजिए, और देखिए कि आपके पैटर्न, आपकी शक्तियाँ और आपकी प्राथमिकताएँ साफ़-साफ़ सामने रखी हुई कैसी लगती हैं।',
       ctaPrimary: 'मुफ़्त परीक्षण दें →',
       ctaSecondary: 'सभी परीक्षण ब्राउज़ करें'
     }
@@ -717,195 +717,196 @@ export const landingTranslations: Record<SupportedLocale, LandingTranslations> =
 
   fr: {
     hero: {
-      badge: 'Psychométrie et Découverte de Soi',
-      title: 'Des Tests Psychologiques qui Transforment vos Réponses en',
-      titleHighlight: 'Perspectives Utiles',
-      subtitle: 'Explorez des évaluations de personnalité, relations, intelligence émotionnelle, carrière et développement personnel conçues pour éclairer vos tendances naturelles.',
+      badge: 'La psychométrie, sans le jargon',
+      title: 'Des tests de personnalité qui vous apprennent',
+      titleHighlight: 'quelque chose d\'utile sur vous',
+      subtitle: 'La plupart des quiz en ligne vous collent une étiquette et vous laissent vous demander quoi en faire. Pas ici. Vous répondez à une courte série de questions, honnêtement, et vous voyez vos tendances décortiquées proprement : vos points forts, vos zones de tension, et la façon dont tout s\'articule.',
       ctaPrimary: 'Passer un Test Gratuit',
       ctaSecondary: 'Explorer les Tests',
-      trustItems: ['Gratuit pour commencer', 'Sans inscription préalable', 'Prend seulement quelques minutes'],
+      trustItems: ['Gratuit pour commencer', 'Aucun compte nécessaire pour votre résultat de base', 'Environ 5 à 7 minutes'],
       preview: {
-        tag: 'Aperçu du Test',
-        title: 'Profil de Personnalité et Curiosité',
-        alignment: '78% Alignement',
+        tag: 'À quoi ressemble un résultat',
+        title: 'Votre profil de curiosité',
+        alignment: '78 % au total',
         questionLabel: 'Question 7 sur 25',
-        questionTopic: 'Curiosité Intellectuelle',
-        questionText: '"J\'aime explorer des idées et des perspectives qui remettent en question la pensée conventionnelle."',
+        questionTopic: 'Curiosité intellectuelle',
+        questionText: '"J\'aime explorer des idées et des points de vue qui remettent en question la pensée conventionnelle."',
         breakdownTitle: 'Ventilation Dimensionnelle',
         dimensions: [
-          { name: 'Curiosité Intellectuelle', pct: 82 },
-          { name: 'Conscience de Soi', pct: 74 },
-          { name: 'Adaptabilité et Nouveauté', pct: 69 }
+          { name: 'Curiosité intellectuelle', pct: 82 },
+          { name: 'Conscience de soi', pct: 74 },
+          { name: 'Ouverture à la nouveauté', pct: 69 }
         ],
-        freeResult: 'Résultat Immédiat Gratuit',
+        freeResult: 'Voir mon résultat gratuit immédiatement →',
         explorePatterns: 'Explorer les Tendances →'
       }
     },
     trustStrip: {
-      title1: 'GRATUIT POUR DÉBUTER', desc1: 'Complétez les tests et consultez vos scores de base sans avoir à créer de compte.',
-      title2: 'RÉSULTATS CLAIRS', desc2: 'Comprenez ce que signifient vos scores à travers des dimensions psychologiques précises.',
-      title3: 'CONFIDENTIALITÉ TOTALE', desc3: 'Vos réponses et résultats restent strictement privés et ne sont jamais diffusés.',
-      title4: 'RAPPORTS DÉTAILLÉS', desc4: 'Analyses approfondies par IA et dossiers PDF téléchargeables lorsque vous le souhaitez.'
+      title1: 'Gratuit pour commencer.', desc1: 'Passez n\'importe quel test et consultez votre résultat de base sans créer de compte. Pas de carte bancaire, pas de mur d\'inscription.',
+      title2: 'Des résultats qu\'on comprend vraiment.', desc2: 'Pas un simple chiffre et un paragraphe vague : une explication claire de ce que chaque score signifie pour vous.',
+      title3: 'Privé par nature.', desc3: 'Vos réponses et vos résultats vous appartiennent. Ils ne sont jamais publiés, jamais partagés, jamais affichés sur une page publique.',
+      title4: 'Allez plus loin seulement si vous en avez envie.', desc4: 'Le rapport long, rédigé avec l\'aide de l\'IA et téléchargeable en PDF, est là quand vous le souhaitez — et seulement à ce moment-là.'
     },
     approach: {
       badge: 'Une Approche Réfléchie',
-      title: 'Une Meilleure Façon d\'Explorer Votre Personnalité',
-      subtitle: 'Plutôt que de vous enfermer dans des étiquettes rigides, nous analysons des dimensions nuancées pour situer vos tendances dans leur contexte réel.',
+      title: 'La plupart des quiz vous donnent une étiquette. Nous, on préfère vous donner le tableau complet.',
+      subtitle: 'Un type en quatre lettres ou un score unique, c\'est amusant cinq minutes, mais ça n\'explique pas pourquoi vous réagissez comme vous réagissez au travail, en couple ou sous pression. Alors au lieu de vous mettre dans une case, ces tests regardent les traits qui se cachent dessous — et la façon dont ils se combinent.',
       steps: [
-        { num: '1', title: 'Passez le Test', desc: 'Répondez à des questions ciblées à votre propre rythme.' },
-        { num: '2', title: 'Comprenez vos Scores', desc: 'Visualisez vos percentiles bruts et normalisés.' },
-        { num: '3', title: 'Explorez les Dimensions', desc: 'Analysez vos traits spécifiques et vos atouts.' },
-        { num: '4', title: 'Réfléchissez à vos Schémas', desc: 'Observez comment vos tendances guident vos choix.' },
-        { num: '5', title: 'Rapport IA Optionnel', desc: 'Débloquez une synthèse approfondie quand vous le désirez.' }
+        { num: '1', title: 'Passez le test', desc: 'Répondez à des questions ciblées, à votre rythme. Pas de questions pièges, pas de mauvaises réponses.' },
+        { num: '2', title: 'Lisez vos scores en contexte', desc: 'Vos scores bruts et vos percentiles, côte à côte, pour voir ce qui est vraiment élevé chez vous et ce qui est simplement dans votre moyenne.' },
+        { num: '3', title: 'Regardez chaque trait séparément', desc: 'Curiosité, concentration, empathie, affirmation de soi : chacun pour soi, au lieu d\'être mélangés dans une seule étiquette.' },
+        { num: '4', title: 'Repérez vos schémas', desc: 'Observez comment ces traits se manifestent dans vos décisions, vos relations et votre façon de gérer le stress.' },
+        { num: '5', title: 'Demandez le rapport complet si vous voulez', desc: 'Une synthèse rédigée par IA de l\'ensemble du tableau, quand vous avez envie d\'aller plus loin.' }
       ]
     },
     categories: {
       badge: 'Parcourir par Thème',
-      title: 'Tests Psychologiques par Thématique',
-      subtitle: 'Évaluations structurées sur les traits de personnalité, dynamiques relationnelles, intelligence émotionnelle et aspirations professionnelles.',
+      title: 'Trouvez le test qui correspond à ce qui vous trotte dans la tête',
+      subtitle: 'Commencez par ce qui vous intrigue — ou ce qui vous bloque — en ce moment.',
       personality: {
         tag: 'Traits Fondamentaux',
-        title: 'Tests de Personnalité',
-        desc: 'Découvrez vos traits de personnalité, curiosité intellectuelle et processus décisionnels.',
-        tests: ['Test Big Five (OCEAN)', 'Test d\'Ouverture à l\'Expérience', 'Test de Conscienciosité et Focus'],
-        cta: 'Explorer les Tests de Personnalité'
+        title: 'Tests de personnalité',
+        desc: 'L\'essentiel : votre ouverture, votre organisation, votre sociabilité, votre stabilité, et votre façon de décider quand ça compte.',
+        tests: ['Test Big Five', 'Test d\'ouverture à l\'expérience', 'Test de conscience et de concentration'],
+        cta: 'Explorer les tests de personnalité'
       },
       relationships: {
         tag: 'Relations',
-        title: 'Tests Relationnels et Couple',
-        desc: 'Analysez vos styles d\'attachement adulte, communication et limites relationnelles.',
-        tests: ['Test des Styles d\'Attachement', 'Évaluation de la Communication', 'Test des Limites Relationnelles'],
-        cta: 'Explorer les Tests Relationnels'
+        title: 'Tests relationnels et de couple',
+        desc: 'Comment vous vous attachez, comment vous parlez des choses, et où se situent vraiment vos limites.',
+        tests: ['Test des styles d\'attachement adulte', 'Évaluation de la communication', 'Test des limites relationnelles'],
+        cta: 'Explorer les tests relationnels'
       },
       eq: {
         tag: 'Conscience',
-        title: 'Intelligence Émotionnelle',
-        desc: 'Évaluez votre conscience émotionnelle, empathie et régulation face au stress.',
-        tests: ['Test d\'Intelligence Émotionnelle (EQ)', 'Test d\'Empathie et Perspective', 'Évaluation de Conscience de Soi'],
-        cta: 'Explorer l\'Intelligence Émotionnelle'
+        title: 'Intelligence émotionnelle',
+        desc: 'À quel point vous remarquez ce que vous ressentez, vous lisez les autres et vous gardez votre calme quand la tension monte.',
+        tests: ['Test d\'intelligence émotionnelle (QE)', 'Test d\'empathie et de perspective', 'Évaluation de la conscience de soi'],
+        cta: 'Explorer l\'intelligence émotionnelle'
       },
       career: {
         tag: 'Professionnel',
-        title: 'Carrière et Travail',
-        desc: 'Identifiez vos moteurs professionnels, style de leadership et dynamiques d\'équipe.',
-        tests: ['Personnalité Professionnelle', 'Style de Leadership', 'Préférences de Collaboration'],
-        cta: 'Explorer les Tests Carrière'
+        title: 'Carrière et travail',
+        desc: 'Ce qui vous motive au travail, votre façon de mener une équipe et votre manière de collaborer.',
+        tests: ['Évaluation de la personnalité professionnelle', 'Style de leadership', 'Préférences de collaboration'],
+        cta: 'Explorer les tests de carrière'
       },
       growth: {
         tag: 'Évolution',
-        title: 'Développement et Résilience',
-        desc: 'Mesurez votre résilience face aux défis, assertivité et flexibilité mentale.',
-        tests: ['Test de Résilience et Adaptabilité', 'État d\'Esprit Constructif', 'Gestion du Stress', 'Assertivité'],
-        cta: 'Explorer le Développement Personnel'
+        title: 'Développement personnel et résilience',
+        desc: 'Rebondir après un coup dur, oser dire ce qu\'on pense, rester motivé et réfléchir avec souplesse quand les plans tombent à l\'eau.',
+        tests: ['Test de résilience et d\'adaptabilité', 'État d\'esprit constructif', 'Réaction au stress', 'Assertivité et communication'],
+        cta: 'Explorer le développement personnel'
       }
     },
     popular: {
       badge: 'Tests Populaires',
-      title: 'Évaluations Populaires',
-      subtitle: 'Des autoevaluations rigoureuses conçues pour une introspection éclairée.',
-      viewAll: 'Voir Tous les Tests',
+      title: 'Les tests auxquels on revient',
+      subtitle: 'De vraies évaluations structurées — pas des quiz de cinq questions — conçues pour une introspection honnête.',
+      viewAll: 'Voir tous les tests',
       takeTest: 'Commencer',
       questionsCount: 'questions',
       minEstimated: 'min'
     },
     howItWorks: {
       badge: 'Processus Simple',
-      title: 'Comment Ça Marche',
+      title: 'De la première question à une vraie piste de réflexion, en quatre étapes',
       subtitle: 'De la première question à vos résultats dimensionnels en quatre étapes simples.',
       steps: [
-        { num: '01', title: 'Choisissez un test', desc: 'Sélectionnez le sujet de personnalité, relations ou carrière qui vous intéresse.' },
-        { num: '02', title: 'Répondez sincèrement', desc: 'Évaluez des propositions sur une échelle de 1 à 5 à votre propre rythme.' },
-        { num: '03', title: 'Découvrez vos résultats', desc: 'Consultez gratuitement et immédiatement votre score et votre profil dimensionnel.' },
-        { num: '04', title: 'Allez plus loin', desc: 'Générez si vous le souhaitez un rapport approfondi rédigé par IA avec dossier PDF.' }
+        { num: '01', title: 'Choisissez un test', desc: 'Sélectionnez le sujet qui vous intrigue : personnalité, relations, carrière, intelligence émotionnelle.' },
+        { num: '02', title: 'Répondez sincèrement', desc: 'Notez des affirmations claires sur une échelle simple de 1 à 5. Faites confiance à votre première impression : c\'est souvent la plus honnête.' },
+        { num: '03', title: 'Découvrez vos résultats tout de suite', desc: 'Votre score global et votre profil trait par trait apparaissent immédiatement, gratuitement, sans compte.' },
+        { num: '04', title: 'Allez plus loin si ça vous dit', desc: 'Si vous voulez toute l\'histoire, débloquez le rapport détaillé rédigé par IA et un PDF à conserver.' }
       ]
     },
     freeFirst: {
       badge: 'Accès Gratuit',
-      title: 'Commencez Gratuitement. Décidez Ensuite.',
-      desc: 'Aucun paiement ni création de compte n\'est exigé pour passer un test. Répondez aux questions, consultez votre résultat de base et décidez ensuite si vous souhaitez un rapport complet.',
+      title: 'Commencez gratuitement. Décidez ensuite.',
+      desc: 'Vous ne payez pas pour passer un test, et vous n\'avez pas besoin de compte pour commencer. Terminez-le, regardez votre résultat de base, puis décidez vous-même si le rapport complet en vaut la peine.',
       cta: 'Passer Votre Premier Test Gratuit',
-      boxTitle: 'Inclus Gratuitement',
+      boxTitle: 'Inclus gratuitement :',
       items: [
-        'Passation de test 100% gratuite',
-        'Calcul instantané des scores et percentiles',
-        'Visualisation du profil dimensionnel',
-        'Synthèse psychologique initiale',
-        'Optionnel: Dossier complet avec IA (5 crédits)'
+        'Passer n\'importe quel test, du début à la fin — gratuit',
+        'Scores et percentiles instantanés',
+        'Une visualisation de votre profil par traits',
+        'Un court résumé écrit de votre résultat',
+        'En option : le dossier complet avec IA (5 crédits)'
       ]
     },
     reports: {
       badge: 'Niveau Approfondi',
-      title: 'Envie d\'Aller Plus Loin que le Score ?',
-      subtitle: 'Votre résultat gratuit fournit l\'essentiel. Un rapport détaillé explore vos synergies de traits, vos forces, vos angles morts et votre style de communication.',
-      starter: { name: 'Découverte', price: '4 $ USD', credits: '20 Crédits • Jusqu\'à 4 rapports', desc: 'Paiement unique. Les crédits n\'expirent jamais.' },
-      growth: { popularBadge: 'Plus Populaire', name: 'Évolution', price: '9 $ USD', credits: '50 Crédits • Jusqu\'à 10 rapports', desc: 'Paiement unique. Les crédits n\'expirent jamais.' },
-      pro: { name: 'Expert', price: '19 $ USD', credits: '120 Crédits • Jusqu\'à 24 rapports', desc: 'Paiement unique. Les crédits n\'expirent jamais.' },
+      title: 'Envie d\'aller plus loin que le score ?',
+      subtitle: 'Votre résultat gratuit vous donne l\'essentiel. Le rapport détaillé va plus loin : il regarde comment vos traits se combinent, où pourraient se situer vos angles morts et comment vous avez tendance à communiquer. Puis il rassemble tout ça en un récit lisible.',
+      starter: { name: 'Découverte', price: '4 $ USD', credits: '20 crédits · Jusqu\'à 4 rapports', desc: 'Paiement unique. Les crédits n\'expirent jamais.' },
+      growth: { popularBadge: 'Le plus populaire', name: 'Évolution', price: '9 $ USD', credits: '50 crédits · Jusqu\'à 10 rapports', desc: 'Paiement unique. Les crédits n\'expirent jamais.' },
+      pro: { name: 'Expert', price: '19 $ USD', credits: '120 crédits · Jusqu\'à 24 rapports', desc: 'Paiement unique. Les crédits n\'expirent jamais.' },
       viewPricing: 'Découvrir les Rapports Détaillés et Tarifs'
     },
     dimensionalDepth: {
       badge: 'Profondeur Dimensionnelle',
-      title: 'Votre Score n\'est qu\'un Point de Départ',
-      desc: 'Un simple chiffre ne peut résumer la personnalité humaine. Nous décomposons chaque test en dimensions distinctes pour faire ressortir vos nuances et équilibres.',
+      title: 'Un seul chiffre ne raconte jamais toute l\'histoire',
+      desc: 'La personnalité ne tient pas dans un seul score. C\'est pourquoi chaque résultat est découpé en dimensions distinctes — pour que vous voyiez clairement où vous êtes fort, où vous êtes équilibré, et où vous êtes encore en train de grandir.',
       points: [
-        { bold: 'Nuances plutôt qu\'étiquettes :', text: 'Comprenez des traits précis au lieu de vous enfermer dans une case.' },
-        { bold: 'Schémas multidimensionnels :', text: 'Observez comment votre curiosité et votre rigueur s\'associent pour résoudre des problèmes.' },
-        { bold: 'Langage constructif :', text: 'Des observations bienveillantes conçues pour nourrir votre réflexion personnelle.' }
+        { bold: 'Des nuances, pas des étiquettes.', text: 'Comprenez les traits précis derrière le score, au lieu de vous enfermer dans une petite case bien rangée.' },
+        { bold: 'Des schémas entre les traits.', text: 'Une forte curiosité associée à une bonne concentration, par exemple, se traduit souvent par une résolution créative des problèmes. Le rapport vous montre ce genre de liens.' },
+        { bold: 'Un langage qui aide, pas qui juge.', text: 'Chaque observation est écrite pour nourrir la réflexion — jamais pour vous diagnostiquer ou vous étiqueter.' }
       ],
-      exampleTag: 'EXEMPLE DE RÉSULTAT',
-      exampleType: 'Synthèse de Profil',
-      alignmentLabel: 'Alignement Global',
+      exampleTag: 'Exemple de résultat',
+      exampleType: 'Synthèse de profil',
+      alignmentLabel: 'Au total :',
       alignmentValue: '78%',
-      topBadge: 'Haute Curiosité Intellectuelle',
-      dim1: 'Curiosité', dim2: 'Créativité & Idées', dim3: 'Recherche de Nouveauté', dim4: 'Flexibilité d\'Esprit',
+      topBadge: 'Forte curiosité intellectuelle',
+      dim1: 'Curiosité', dim2: 'Créativité et idées', dim3: 'Recherche de nouveauté', dim4: 'Flexibilité d\'esprit',
       suggestTitle: 'Ce que cela suggère :',
-      suggestText: 'Vos réponses indiquent une nette préférence pour l\'exploration de concepts novateurs, la pensée conceptuelle et l\'ouverture d\'esprit face aux défis quotidiens.'
+      suggestText: 'Vos réponses montrent un vrai goût pour les idées nouvelles — vous aimez retourner les concepts dans votre tête et regarder les problèmes du quotidien sous un angle neuf.'
     },
     privacy: {
       badge: 'Confidentialité et Sécurité',
-      title: 'Vos Résultats Vous Appartiennent',
-      subtitle: 'Nous accordons à vos réponses le respect et la confidentialité qu\'exige toute démarche personnelle.',
+      title: 'Vos résultats sont personnels. Nous les traitons comme tels.',
+      subtitle: 'Un test de personnalité pose des questions sincères. Les réponses méritent le même respect qu\'une conversation privée.',
       items: [
-        { title: 'Maîtrise de vos données', desc: 'Vos résultats vous appartiennent exclusivement.' },
-        { title: 'Aucune exposition publique', desc: 'Les pages publiques ne révèlent jamais de données personnelles.' },
-        { title: 'Non indexé par les moteurs', desc: 'Les résultats privés portent des balises noindex strictes.' },
-        { title: 'Paiements sécurisés', desc: 'Transactions cryptées et traitées en toute sécurité via Lemon Squeezy.' }
+        { title: 'Vous maîtrisez vos données.', desc: 'Vos résultats vous appartiennent. Personne d\'autre ne peut consulter votre rapport personnel sans votre accord.' },
+        { title: 'Rien de public, jamais.', desc: 'Les pages publiques ne montrent jamais les réponses ni les résultats privés de qui que ce soit.' },
+        { title: 'Jamais indexés.', desc: 'Les pages personnelles de résultats portent des balises noindex strictes, pour que les moteurs de recherche ne les reprennent pas.' },
+        { title: 'Paiements chiffrés.', desc: 'Le paiement est traité en toute sécurité via Lemon Squeezy, notre marchand officiel.' }
       ]
     },
     whoFor: {
       badge: 'Communauté',
-      title: 'À Qui S\'Adresse Psychology Calculator ?',
+      title: 'Fait pour toutes celles et ceux qui veulent un peu mieux se comprendre',
       subtitle: 'À toute personne en quête d\'une introspection structurée et éclairante.',
       groups: [
-        { icon: '🧭', title: 'Individus Curieux', desc: 'Ceux qui souhaitent mieux cerner leurs traits de caractère et leurs motivations profondes.' },
-        { icon: '💬', title: 'Couples et Partenaires', desc: 'Couples explorant leurs styles d\'attachement et leurs dynamiques relationnelles.' },
-        { icon: '📚', title: 'Étudiants et Passionnés', desc: 'Personnes étudiant les modèles psychométriques et les styles cognitifs.' },
-        { icon: '💼', title: 'Professionnels et Leaders', desc: 'Professionnels réfléchissant à leur style de leadership et à la collaboration en équipe.' },
-        { icon: '🌱', title: 'En Quête d\'Évolution', desc: 'Ceux qui développent leur intelligence émotionnelle et leur résilience au stress.' },
-        { icon: '💡', title: 'Esprits Réflexifs', desc: 'Toute personne appréciant des questions structurées qui invitent à la clarté.' }
+        { icon: '🧭', title: 'Les curieux', desc: 'Vous voulez simplement savoir comment vous fonctionnez : vos traits, vos habitudes, ce qui vous motive.' },
+        { icon: '💬', title: 'Les couples', desc: 'Vous explorez ensemble vos styles d\'attachement, votre communication et vos limites.' },
+        { icon: '📚', title: 'Étudiants et passionnés', desc: 'Vous étudiez le fonctionnement de la personnalité, ou vous voulez simplement une image plus nette de votre propre esprit.' },
+        { icon: '💼', title: 'Professionnels et leaders', desc: 'Vous réfléchissez à votre façon de mener, de communiquer et de travailler en équipe.' },
+        { icon: '🌱', title: 'Celles et ceux qui travaillent sur eux-mêmes', desc: 'Intelligence émotionnelle, résilience, conscience de soi : le travail lent et utile.' },
+        { icon: '💡', title: 'Les esprits réflexifs', desc: 'Vous aimez les questions qui vous font vraiment marquer une pause et réfléchir.' }
       ]
     },
     faqs: {
       badge: 'Questions & Réponses',
-      title: 'Foire Aux Questions',
+      title: 'Les questions qu\'on nous pose souvent',
       subtitle: 'Tout ce que vous devez savoir sur la passation des tests et les rapports.',
       items: [
-        { q: 'Qu\'est-ce qu\'un test psychologique ?', a: 'Il s\'agit d\'un questionnaire structuré basé sur des énoncés standardisés permettant d\'éclairer des traits comportementaux et émotionnels.' },
-        { q: 'Les tests sont-ils gratuits ?', a: 'Oui. Tous les tests sont 100% gratuits avec affichage immédiat de votre score et profil dimensionnel sans frais.' },
-        { q: 'Puis-je passer un test sans créer de compte ?', a: 'Oui. Vous pouvez compléter n\'importe quel test en mode invité sans inscription ni carte bancaire.' },
-        { q: 'Combien de temps prend un test ?', a: 'La majorité compte 20 à 25 questions et se complète en 5 à 7 minutes à votre rythme.' },
-        { q: 'Ce test constitue-t-il un diagnostic clinique ?', a: 'Non. Il s\'agit d\'outils d\'autoréflexion éducatifs qui ne remplacent en aucun cas l\'avis d\'un professionnel de santé mentale.' },
-        { q: 'Comment fonctionnent les rapports avec IA ?', a: 'Si vous souhaitez une analyse narrative approfondie, vous pouvez débloquer un rapport complet avec PDF téléchargeable.' },
-        { q: 'Y a-t-il un abonnement mensuel récurrent ?', a: 'Non. Nous fonctionnons par crédits prépayés à l\'acte, sans aucun prélèvement automatique.' },
-        { q: 'Les crédits achetés expirent-ils ?', a: 'Non. Vos crédits restent valables indéfiniment.' }
+        { q: 'Qu\'est-ce qu\'un test psychologique, exactement ?', a: 'Un questionnaire structuré, fait d\'affirmations standardisées. Il vous aide à réfléchir à des traits précis, à des tendances émotionnelles ou à des schémas relationnels — trait par trait, et non sous une étiquette vague.' },
+        { q: 'Les tests de personnalité sont-ils vraiment gratuits ?', a: 'Oui. Tous les tests sont gratuits, et vous recevez votre score et votre profil par traits immédiatement, sans rien payer.' },
+        { q: 'Faut-il créer un compte ?', a: 'Non. Vous pouvez commencer et terminer n\'importe quel test en invité — sans inscription, sans coordonnées bancaires. Votre résultat de base apparaît aussitôt.' },
+        { q: 'Combien de temps dure un test ?', a: 'La plupart comptent 20 à 25 questions et se terminent en 5 à 7 minutes, à un rythme tranquille.' },
+        { q: 'Qu\'est-ce que je vais vraiment apprendre ?', a: 'Où vous vous situez sur des traits précis — curiosité, régulation émotionnelle, conscience, style de communication — et comment ces schémas se manifestent dans la vie de tous les jours.' },
+        { q: 'Est-ce un diagnostic clinique ?', a: 'Non. Ce sont des outils pédagogiques d\'autoréflexion. Ils ne constituent pas un diagnostic et ne remplacent pas un professionnel de santé mentale qualifié.' },
+        { q: 'Comment fonctionnent les rapports détaillés avec IA ?', a: 'Si vous voulez plus que le score gratuit, vous pouvez débloquer un rapport narratif complet : il rassemble vos traits, examine vos forces et vos angles morts, et arrive en PDF téléchargeable.' },
+        { q: 'Y a-t-il un abonnement mensuel ?', a: 'Non. Ce sont des crédits à l\'acte — un achat unique, sans prélèvement récurrent.' },
+        { q: 'Les crédits expirent-ils ?', a: 'Non. Les crédits achetés n\'expirent jamais. Utilisez-les quand vous voulez.' }
       ]
     },
     disclaimer: {
-      prefix: 'Avertissement Éducatif et Introspectif :',
-      text: 'PsychologyCalculator.com propose des autoevaluations à des fins d\'autoréflexion et de découverte personnelle. Les résultats ne constituent pas un diagnostic médical ou psychiatrique.'
+      prefix: 'Avertissement important :',
+      text: 'PsychologyCalculator.com propose des autoévaluations à des fins d\'éducation et de réflexion personnelle. Les résultats ne constituent pas un diagnostic clinique, psychologique ou psychiatrique, et ne remplacent pas l\'avis d\'un professionnel de santé mentale qualifié.'
     },
     finalCta: {
-      title: 'Prêt à Découvrir vos Résultats ?',
-      subtitle: 'Choisissez une évaluation, répondez à votre rythme et découvrez ce que révèlent vos réponses sur vos forces et tendances.',
+      title: 'Prêt à découvrir ce que disent vos réponses ?',
+      subtitle: 'Choisissez un test, répondez à votre rythme, et voyez ce que vos schémas, vos forces et vos préférences donnent une fois mis noir sur blanc.',
       ctaPrimary: 'Passer un Test Gratuit →',
       ctaSecondary: 'Parcourir Tous les Tests'
     }
@@ -913,194 +914,196 @@ export const landingTranslations: Record<SupportedLocale, LandingTranslations> =
 
   de: {
     hero: {
-      badge: 'Psychometrie & Selbsterkenntnis',
-      title: 'Psychologische Tests, die Ihre Antworten in',
-      titleHighlight: 'Wertvolle Einsichten Verwandeln',
-      subtitle: 'Entdecken Sie wissenschaftlich fundierte Tests zu Persönlichkeit, Beziehungen, emotionaler Intelligenz und Karriere, um Ihre Muster und Stärken zu verstehen.',
+      badge: 'Psychometrie — ohne Fachchinesisch',
+      title: 'Persönlichkeitstests, die Ihnen wirklich etwas',
+      titleHighlight: 'über Sie sagen',
+      subtitle: 'Die meisten Online-Quiz geben Ihnen ein Etikett und lassen Sie dann damit allein. Diese hier nicht. Sie beantworten eine kurze Reihe ehrlicher Fragen und sehen Ihre Tendenzen sauber aufgeschlüsselt: wo Ihre Stärken liegen, wo es bei Ihnen hakt — und wie die Teile zusammenpassen.',
       ctaPrimary: 'Kostenlosen Test Starten',
       ctaSecondary: 'Alle Tests Entdecken',
-      trustItems: ['Kostenlos starten', 'Kein Konto für Basisergebnisse nötig', 'Dauert nur wenige Minuten'],
+      trustItems: ['Kostenlos starten', 'Kein Konto nötig für Ihr Basisergebnis', 'Etwa 5–7 Minuten'],
       preview: {
-        tag: 'Test-Vorschau',
-        title: 'Persönlichkeits- & Neugier-Profil',
-        alignment: '78% Übereinstimmung',
+        tag: 'So sieht ein Ergebnis aus',
+        title: 'Ihr Neugier-Profil',
+        alignment: '78 % insgesamt',
         questionLabel: 'Frage 7 von 25',
         questionTopic: 'Intellektuelle Neugier',
-        questionText: '"Ich beschäftige mich gerne mit Ideen, die traditionelle Denkweisen herausfordern."',
+        questionText: '"Ich beschäftige mich gern mit Ideen, die herkömmliches Denken infrage stellen."',
         breakdownTitle: 'Dimensionale Auswertung',
         dimensions: [
           { name: 'Intellektuelle Neugier', pct: 82 },
           { name: 'Selbstwahrnehmung', pct: 74 },
-          { name: 'Anpassungsfähigkeit', pct: 69 }
+          { name: 'Offenheit für Neues', pct: 69 }
         ],
-        freeResult: 'Sofortiges Gratis-Ergebnis',
+        freeResult: 'Mein kostenloses Ergebnis sofort ansehen →',
         explorePatterns: 'Muster Erkunden →'
       }
     },
     trustStrip: {
-      title1: 'KOSTENLOS STARTEN', desc1: 'Führen Sie Tests durch und sehen Sie Ihre Basisergebnisse ohne Registrierung.',
-      title2: 'KLARE ERGEBNISSE', desc2: 'Verstehen Sie Ihre Punktzahlen anhand differenzierter psychologischer Dimensionen.',
-      title3: 'VOLLE PRIVATSPHÄRE', desc3: 'Ihre Antworten und Ergebnisse bleiben streng vertraulich und werden nie veröffentlicht.',
-      title4: 'AUSFÜHRLICHE BERICHTE', desc4: 'Tiefgehende KI-gestützte Analysen und PDF-Berichte jederzeit auf Wunsch.'
+      title1: 'Kostenlos starten.', desc1: 'Machen Sie jeden Test und sehen Sie Ihr Basisergebnis — ohne Konto, ohne Karte, ohne Anmeldewand.',
+      title2: 'Ergebnisse, die man wirklich versteht.', desc2: 'Keine einzelne Zahl und ein vager Absatz, sondern eine klare Aufschlüsselung dessen, was jeder Wert für Sie bedeutet.',
+      title3: 'Privatsphäre von Anfang an.', desc3: 'Ihre Antworten und Ergebnisse gehören Ihnen. Sie werden nie veröffentlicht, nie geteilt, nie auf einer öffentlichen Seite gezeigt.',
+      title4: 'Tiefe nur, wenn Sie sie wollen.', desc4: 'Der ausführliche KI-Bericht mit PDF zum Herunterladen ist da, wenn Sie ihn möchten — und nur dann.'
     },
     approach: {
       badge: 'Ein Fundierter Ansatz',
-      title: 'Ein Besserer Weg zur Persönlichkeitsanalyse',
-      subtitle: 'Statt starren Schubladen konzentrieren wir uns auf differenzierte Dimensionen, damit Sie Ihre echten Tendenzen im Kontext verstehen.',
+      title: 'Die meisten Quiz geben Ihnen ein Etikett. Wir zeigen Ihnen lieber das ganze Bild.',
+      subtitle: 'Ein Vier-Buchstaben-Typ oder eine einzige Zahl kann fünf Minuten lang Spaß machen — erklärt aber nicht, warum Sie im Job, in einer Beziehung oder unter Druck so reagieren, wie Sie reagieren. Deshalb schauen diese Tests nicht auf eine Schublade, sondern auf die einzelnen Eigenschaften darunter — und darauf, wie sie zusammenspielen.',
       steps: [
-        { num: '1', title: 'Test Durchführen', desc: 'Beantworten Sie klare Fragen in Ihrem eigenen Tempo.' },
-        { num: '2', title: 'Punkte Verstehen', desc: 'Sehen Sie Ihre rohen und standardisierten Perzentile.' },
-        { num: '3', title: 'Dimensionen Erkunden', desc: 'Untersuchen Sie spezifische Facetten und Stärken.' },
-        { num: '4', title: 'Muster Reflektieren', desc: 'Erkennen Sie, wie Ihre Tendenzen Entscheidungen prägen.' },
-        { num: '5', title: 'Optionaler KI-Bericht', desc: 'Schalten Sie bei Bedarf tiefgehende Berichte frei.' }
+        { num: '1', title: 'Test machen', desc: 'Beantworten Sie klare Fragen in Ihrem eigenen Tempo. Es gibt keine Fangfragen und keine falschen Antworten.' },
+        { num: '2', title: 'Werte im Zusammenhang sehen', desc: 'Rohwerte und Perzentile nebeneinander, damit Sie erkennen, was bei Ihnen wirklich hoch ist — und was einfach Ihr Durchschnitt ist.' },
+        { num: '3', title: 'Jede Eigenschaft für sich betrachten', desc: 'Neugier, Fokus, Empathie, Durchsetzungsvermögen: einzeln statt zu einem Etikett vermischt.' },
+        { num: '4', title: 'Ihre Muster erkennen', desc: 'Sehen Sie, wie sich diese Eigenschaften in Ihren Entscheidungen, Ihren Beziehungen und Ihrem Umgang mit Stress zeigen.' },
+        { num: '5', title: 'Auf Wunsch den ausführlichen Bericht holen', desc: 'Eine KI-geschriebene Zusammenschau des Gesamtbildes, wann immer Sie tiefer einsteigen möchten.' }
       ]
     },
     categories: {
       badge: 'Nach Thema Erkunden',
-      title: 'Psychologische Tests nach Themen',
-      subtitle: 'Strukturierte Tests zu Persönlichkeitsmerkmalen, Beziehungsstilen, emotionaler Wahrnehmung und Berufspräferenzen.',
+      title: 'Finden Sie den Test, der zu dem passt, was Sie gerade beschäftigt',
+      subtitle: 'Fangen Sie mit dem an, was Sie neugierig macht — oder womit Sie gerade feststecken.',
       personality: {
         tag: 'Kernmerkmale',
         title: 'Persönlichkeitstests',
-        desc: 'Erkunden Sie Persönlichkeitsmerkmale, Verhaltenstendenzen und Entscheidungsstile.',
-        tests: ['Big Five Persönlichkeitstest', 'Offenheit für Erfahrungen', 'Gewissenhaftigkeit & Fokus'],
-        cta: 'Persönlichkeitstests Entdecken'
+        desc: 'Die großen Fragen: Wie offen, organisiert, kontaktfreudig und ausgeglichen sind Sie — und wie entscheiden Sie, wenn es darauf ankommt?',
+        tests: ['Big-Five-Persönlichkeitstest', 'Offenheit für Erfahrungen', 'Gewissenhaftigkeit & Fokus'],
+        cta: 'Persönlichkeitstests entdecken'
       },
       relationships: {
         tag: 'Verbindung',
         title: 'Beziehungstests',
-        desc: 'Analysieren Sie Bindungsstile, Kommunikationsmuster und zwischenmenschliche Grenzen.',
+        desc: 'Wie Sie sich binden, wie Sie Dinge ansprechen und wo Ihre Grenzen wirklich verlaufen.',
         tests: ['Bindungsstil-Test für Erwachsene', 'Kommunikationsstil-Analyse', 'Beziehungsgrenzen-Test'],
-        cta: 'Beziehungstests Entdecken'
+        cta: 'Beziehungstests entdecken'
       },
       eq: {
         tag: 'Wahrnehmung',
         title: 'Emotionale Intelligenz',
-        desc: 'Untersuchen Sie emotionale Selbstwahrnehmung, Empathie und Stressregulation.',
-        tests: ['Emotionaler Intelligenz (EQ) Test', 'Empathie & Perspektivenwechsel', 'Selbstwahrnehmungs-Test'],
-        cta: 'Emotionale Intelligenz Entdecken'
+        desc: 'Wie gut Sie wahrnehmen, was Sie fühlen, andere Menschen lesen und ruhig bleiben, wenn es brenzlig wird.',
+        tests: ['Test zur emotionalen Intelligenz (EQ)', 'Empathie & Perspektivwechsel', 'Selbstwahrnehmungs-Test'],
+        cta: 'Emotionale Intelligenz entdecken'
       },
       career: {
         tag: 'Beruflich',
         title: 'Karriere & Arbeitsstil',
-        desc: 'Erkunden Sie Arbeitsmotivation, Führungsqualitäten und Teampräferenzen.',
+        desc: 'Was Sie im Job antreibt, wie Sie führen und wie Sie gern mit anderen zusammenarbeiten.',
         tests: ['Berufliche Persönlichkeitsanalyse', 'Führungsstil-Test', 'Zusammenarbeitspräferenzen'],
-        cta: 'Karrieretests Entdecken'
+        cta: 'Karrieretests entdecken'
       },
       growth: {
         tag: 'Entwicklung',
         title: 'Selbstentwicklung & Resilienz',
-        desc: 'Reflektieren Sie über Resilienz, Selbstbehauptung und kognitive Flexibilität.',
+        desc: 'Nach Rückschlägen wieder aufstehen, die eigene Meinung sagen, motiviert bleiben und flexibel denken, wenn Pläne platzen.',
         tests: ['Resilienz & Anpassungsfähigkeit', 'Konstruktive Denkweise', 'Stressbewältigung', 'Selbstbehauptung'],
-        cta: 'Selbstentwicklung Entdecken'
+        cta: 'Selbstentwicklung entdecken'
       }
     },
     popular: {
       badge: 'Beliebte Tests',
-      title: 'Häufig Gewählte Tests',
-      subtitle: 'Wissenschaftlich fundierte Selbsttests für echte Selbstreflexion.',
-      viewAll: 'Alle Tests Anzeigen',
+      title: 'Die Tests, zu denen die Leute zurückkommen',
+      subtitle: 'Echte, strukturierte Selbsttests — keine Fünf-Fragen-Quiz — gemacht für ehrliche Selbstreflexion.',
+      viewAll: 'Alle Tests ansehen',
       takeTest: 'Test Starten',
       questionsCount: 'Fragen',
       minEstimated: 'Min.'
     },
     howItWorks: {
       badge: 'Einfacher Ablauf',
-      title: 'So Funktioniert Es',
+      title: 'Von der ersten Frage zur echten Erkenntnis — in vier Schritten',
       subtitle: 'Von der ersten Frage bis zu dimensionalen Erkenntnissen in vier Schritten.',
       steps: [
-        { num: '01', title: 'Test auswählen', desc: 'Wählen Sie das Persönlichkeits- oder Beziehungsthema, das Sie interessiert.' },
-        { num: '02', title: 'Ehrlich antworten', desc: 'Bewerten Sie Aussagen auf einer 5-Punkte-Skala in Ihrem eigenen Tempo.' },
-        { num: '03', title: 'Ergebnisse sehen', desc: 'Sehen Sie sofort und kostenlos Ihr Gesamtergebnis und dimensionales Profil.' },
-        { num: '04', title: 'Vertiefen auf Wunsch', desc: 'Erhalten Sie optional vertiefende KI-Synthesen und PDF-Berichte mit Einmalguthaben.' }
+        { num: '01', title: 'Test auswählen', desc: 'Wählen Sie das Thema, das Sie interessiert: Persönlichkeit, Beziehungen, Karriere, emotionale Intelligenz.' },
+        { num: '02', title: 'Ehrlich antworten', desc: 'Bewerten Sie klare Aussagen auf einer einfachen 5-Punkte-Skala. Vertrauen Sie Ihrem ersten Impuls — er ist meist der ehrlichste.' },
+        { num: '03', title: 'Ergebnisse sofort sehen', desc: 'Ihr Gesamtergebnis und das Profil nach Eigenschaften erscheinen sofort, kostenlos und ohne Konto.' },
+        { num: '04', title: 'Auf Wunsch vertiefen', desc: 'Wenn Sie die ganze Geschichte wollen, schalten Sie den ausführlichen KI-Bericht und ein PDF zum Aufbewahren frei.' }
       ]
     },
     freeFirst: {
       badge: 'Kostenloses Erlebnis',
-      title: 'Kostenlos Starten. Später Entscheiden.',
-      desc: 'Sie müssen weder bezahlen noch vorab ein Konto erstellen. Machen Sie den Test, sehen Sie Ihr Basisergebnis und entscheiden Sie selbst, ob Sie einen vertieften Bericht wünschen.',
+      title: 'Kostenlos starten. Später entscheiden.',
+      desc: 'Sie zahlen nichts für einen Test und brauchen kein Konto, um anzufangen. Machen Sie ihn fertig, schauen Sie sich Ihr Basisergebnis an — und entscheiden Sie dann selbst, ob sich der ausführliche Bericht für Sie lohnt.',
       cta: 'Ersten Test Kostenlos Starten',
-      boxTitle: 'Kostenlos Enthalten',
+      boxTitle: 'Kostenlos enthalten:',
       items: [
-        '100% kostenlose Testdurchführung',
-        'Sofortige Punkte- und Perzentilberechnung',
-        'Visualisierung des dimensionalen Profils',
-        'Grundlegende psychologische Zusammenfassung',
-        'Optional: Umfassender KI-Dossierbericht (5 Credits)'
+        'Jeden Test von Anfang bis Ende durchführen — kostenlos',
+        'Sofortige Werte und Perzentile',
+        'Eine anschauliche Aufschlüsselung Ihrer Eigenschaften',
+        'Eine kurze schriftliche Zusammenfassung Ihres Ergebnisses',
+        'Optional: das ausführliche KI-Dossier (5 Credits)'
       ]
     },
     reports: {
       badge: 'Optionale Vertiefung',
-      title: 'Möchten Sie Mehr als Nur den Score?',
-      subtitle: 'Ihr kostenloses Basisergebnis liefert das Fundament. Ein ausführlicher Bericht beleuchtet Facetten, Stärken, blinde Flecken und Kommunikationsstile.',
-      starter: { name: 'Starter', price: '4 $ USD', credits: '20 Credits • Bis zu 4 Berichte', desc: 'Einmalzahlung. Credits verfallen nie.' },
-      growth: { popularBadge: 'Beliebteste Wahl', name: 'Growth', price: '9 $ USD', credits: '50 Credits • Bis zu 10 Berichte', desc: 'Einmalzahlung. Credits verfallen nie.' },
-      pro: { name: 'Pro', price: '19 $ USD', credits: '120 Credits • Bis zu 24 Berichte', desc: 'Einmalzahlung. Credits verfallen nie.' },
+      title: 'Wollen Sie mehr als nur den Wert?',
+      subtitle: 'Ihr kostenloses Ergebnis liefert die Grundlage. Der ausführliche Bericht geht weiter: Er schaut sich an, wie Ihre Eigenschaften zusammenspielen, wo mögliche blinde Flecken liegen und wie Sie üblicherweise kommunizieren. Und er fügt alles zu einer gut lesbaren Geschichte zusammen.',
+      starter: { name: 'Starter', price: '$4 USD', credits: '20 Credits · Bis zu 4 Berichte', desc: 'Einmalzahlung. Credits verfallen nie.' },
+      growth: { popularBadge: 'Am beliebtesten', name: 'Growth', price: '$9 USD', credits: '50 Credits · Bis zu 10 Berichte', desc: 'Einmalzahlung. Credits verfallen nie.' },
+      pro: { name: 'Pro', price: '$19 USD', credits: '120 Credits · Bis zu 24 Berichte', desc: 'Einmalzahlung. Credits verfallen nie.' },
       viewPricing: 'Berichte Kennenlernen & Pakete Ansehen'
     },
     dimensionalDepth: {
       badge: 'Dimensionale Tiefe',
-      title: 'Ihre Punktzahl ist Nur der Anfang',
-      desc: 'Eine einzige Zahl kann die menschliche Persönlichkeit nicht erfassen. Wir schlüsseln Tests in Dimensionen auf, damit Sie Ihre Stärken differenziert sehen.',
+      title: 'Eine einzige Zahl erzählt nie die ganze Geschichte',
+      desc: 'Persönlichkeit passt nicht in einen einzigen Wert. Darum wird jedes Ergebnis in seine einzelnen Dimensionen zerlegt — damit Sie klar sehen, wo Sie stark sind, wo Sie ausgeglichen sind und wo Sie noch wachsen.',
       points: [
-        { bold: 'Nuancen statt Etiketten:', text: 'Verstehen Sie spezifische Eigenschaften statt starrer Typologien.' },
-        { bold: 'Mustererkennung:', text: 'Erleben Sie, wie Neugier und Gewissenhaftigkeit Ihr Problemlösungsverhalten prägen.' },
-        { bold: 'Konstruktive Sprache:', text: 'Wertschätzende Beobachtungen für Ihre persönliche Weiterentwicklung.' }
+        { bold: 'Nuancen statt Etiketten.', text: 'Verstehen Sie die konkreten Eigenschaften hinter dem Wert, statt sich in eine saubere kleine Schublade zu zwängen.' },
+        { bold: 'Muster zwischen den Eigenschaften.', text: 'Hohe Neugier plus verlässlicher Fokus zeigt sich zum Beispiel oft als kreatives Problemlösen. Der Bericht zeigt Ihnen solche Zusammenhänge.' },
+        { bold: 'Sprache, die hilft — nicht urteilt.', text: 'Jede Beobachtung ist so geschrieben, dass sie zum Nachdenken anregt — nie, um Sie zu diagnostizieren oder abzustempeln.' }
       ],
-      exampleTag: 'BEISPIEL-ERGEBNIS',
-      exampleType: 'Profil-Synthese',
-      alignmentLabel: 'Gesamt-Übereinstimmung',
+      exampleTag: 'Beispiel-Ergebnis',
+      exampleType: 'Profil-Zusammenfassung',
+      alignmentLabel: 'Insgesamt:',
       alignmentValue: '78%',
-      topBadge: 'Hohe Intellektuelle Neugier',
-      dim1: 'Neugier', dim2: 'Kreativität & Ideen', dim3: 'Offenheit für Neues', dim4: 'Perspektivenwechsel',
-      suggestTitle: 'Was dies nahelegt:',
-      suggestText: 'Ihre Antworten spiegeln eine ausgeprägte Freude an neuen Konzepten, konzeptionellem Denken und unvoreingenommener Problemlösung wider.'
+      topBadge: 'Hohe intellektuelle Neugier',
+      dim1: 'Neugier', dim2: 'Kreativität & Ideen', dim3: 'Offenheit für Neues', dim4: 'Flexibles Denken',
+      suggestTitle: 'Was das bedeuten könnte:',
+      suggestText: 'Ihre Antworten zeigen eine echte Freude an neuen Konzepten — Sie drehen Ideen gern im Kopf hin und her und schauen alltägliche Probleme aus einem frischen Blickwinkel an.'
     },
     privacy: {
       badge: 'Datenschutz & Sicherheit',
-      title: 'Ihre Ergebnisse Gehören Ihnen',
-      subtitle: 'Wir behandeln Ihre Antworten mit dem Respekt und Schutz, den persönliche Reflexion verlangt.',
+      title: 'Ihre Ergebnisse sind persönlich. Wir behandeln sie auch so.',
+      subtitle: 'Ein Persönlichkeitstest stellt ehrliche Fragen. Die Antworten verdienen denselben Respekt wie ein privates Gespräch.',
       items: [
-        { title: 'Volle Datenkontrolle', desc: 'Ihre Ergebnisse gehören allein Ihnen.' },
-        { title: 'Keine öffentliche Einsicht', desc: 'Öffentliche Seiten zeigen niemals persönliche Daten oder Antworten.' },
-        { title: 'Keine Suchmaschinen-Indexierung', desc: 'Ergebnisseiten sind mit strengen Noindex-Tags geschützt.' },
-        { title: 'Sichere Zahlung', desc: 'Verschlüsselte Abwicklung über Lemon Squeezy.' }
+        { title: 'Sie haben die Kontrolle über Ihre Daten.', desc: 'Ihre Ergebnisse gehören Ihnen. Niemand sonst kann Ihren persönlichen Bericht ohne Ihr Einverständnis einsehen.' },
+        { title: 'Nichts Öffentliches, niemals.', desc: 'Öffentliche Seiten zeigen niemals Antworten oder private Ergebnisse von irgendjemandem.' },
+        { title: 'Niemals indexiert.', desc: 'Persönliche Ergebnis- und Berichtsseiten tragen strenge Noindex-Tags, damit Suchmaschinen sie nicht erfassen.' },
+        { title: 'Sichere Zahlung.', desc: 'Die Zahlung läuft verschlüsselt über Lemon Squeezy, unseren Merchant of Record.' }
       ]
     },
     whoFor: {
       badge: 'Community',
-      title: 'Für Wen ist Psychology Calculator?',
+      title: 'Gemacht für alle, die sich selbst ein bisschen besser verstehen wollen',
       subtitle: 'Für alle, die fundierte und konstruktive Selbsterkenntnis schätzen.',
       groups: [
-        { icon: '🧭', title: 'Neugierige Menschen', desc: 'Die ihre Persönlichkeitsmerkmale und Verhaltensmuster verstehen möchten.' },
-        { icon: '💬', title: 'Paare & Partner', desc: 'Die ihre Bindungsmuster und Kommunikation vertiefen wollen.' },
-        { icon: '📚', title: 'Lernende & Studenten', desc: 'Die sich für psychometrische Modelle und kognitive Stile interessieren.' },
-        { icon: '💼', title: 'Fach- & Führungskräfte', desc: 'Die über Führungsstil und Teamzusammenarbeit reflektieren.' },
-        { icon: '🌱', title: 'Selbstentwickler', desc: 'Die an emotionaler Intelligenz und mentaler Resilienz arbeiten.' },
-        { icon: '💡', title: 'Reflektierte Denker', desc: 'Die strukturierte Fragen zur Selbsterkenntnis schätzen.' }
+        { icon: '🧭', title: 'Neugierige Menschen', desc: 'Sie wollen einfach wissen, wie Sie ticken: Ihre Eigenschaften, Ihre Gewohnheiten, was Sie antreibt.' },
+        { icon: '💬', title: 'Paare', desc: 'Sie erkunden gemeinsam Bindungsstile, Kommunikation und Grenzen.' },
+        { icon: '📚', title: 'Lernende & Studierende', desc: 'Sie beschäftigen sich damit, wie Persönlichkeit funktioniert — oder wollen einfach ein schärferes Bild vom eigenen Denken.' },
+        { icon: '💼', title: 'Fach- & Führungskräfte', desc: 'Sie reflektieren darüber, wie Sie führen, kommunizieren und im Team arbeiten.' },
+        { icon: '🌱', title: 'Menschen, die an sich arbeiten', desc: 'Emotionale Intelligenz, Resilienz, Selbstwahrnehmung: die langsame, lohnende Arbeit.' },
+        { icon: '💡', title: 'Reflektierte Denker', desc: 'Sie mögen Fragen, bei denen man wirklich einmal innehält und nachdenkt.' }
       ]
     },
     faqs: {
       badge: 'Fragen & Antworten',
-      title: 'Häufig Gestellte Fragen',
+      title: 'Fragen, die uns oft gestellt werden',
       subtitle: 'Alles, was Sie über Tests, Ergebnisse und Berichte wissen müssen.',
       items: [
-        { q: 'Was ist ein psychologischer Test?', a: 'Ein strukturierter Selbsttest mit standardisierten Aussagen zur Reflexion über Persönlichkeit, Gefühle oder Beziehungsstile.' },
-        { q: 'Sind die Tests kostenlos?', a: 'Ja. Alle Tests sind zu 100% kostenlos durchführbar, inklusive sofortiger dimensionaler Auswertung.' },
-        { q: 'Kann ich ohne Registrierung teilnehmen?', a: 'Ja. Sie können jeden Test als Gast durchführen, ohne ein Konto anzulegen.' },
-        { q: 'Wie lange dauert ein Test?', a: 'Die meisten Tests umfassen 20 bis 25 Fragen und dauern ca. 5 bis 7 Minuten.' },
-        { q: 'Handelt es sich um eine klinische Diagnose?', a: 'Nein. Es handelt sich um pädagogische Selbsttests, die keine fachärztliche Beratung ersetzen.' },
-        { q: 'Gibt es ein monatliches Abonnement?', a: 'Nein. Wir arbeiten mit Einmal-Guthaben ohne automatische Verlängerung oder versteckte Kosten.' },
-        { q: 'Verfallen gekaufte Credits?', a: 'Nein. Gekaufte Credits behalten unbegrenzt ihre Gültigkeit.' }
+        { q: 'Was ist ein psychologischer Test genau?', a: 'Ein strukturierter Fragebogen mit standardisierten Aussagen. Er hilft Ihnen, über konkrete Eigenschaften, emotionale Tendenzen oder Beziehungsmuster nachzudenken — Eigenschaft für Eigenschaft, nicht als ein vages Etikett.' },
+        { q: 'Sind die Persönlichkeitstests wirklich kostenlos?', a: 'Ja. Jeder Test ist kostenlos, und Sie erhalten Ihren Wert und Ihr Eigenschaften-Profil sofort — ohne etwas zu zahlen.' },
+        { q: 'Brauche ich ein Konto?', a: 'Nein. Sie können jeden Test als Gast starten und beenden — ohne Anmeldung, ohne Kartendaten. Ihr Basisergebnis erscheint sofort.' },
+        { q: 'Wie lange dauert ein Test?', a: 'Die meisten haben 20 bis 25 Fragen und dauern etwa 5 bis 7 Minuten, in ruhigem Tempo.' },
+        { q: 'Was werde ich wirklich lernen?', a: 'Wo Sie bei konkreten Eigenschaften stehen — Neugier, emotionale Regulation, Gewissenhaftigkeit, Kommunikationsstil — und wie sich diese Muster im Alltag zeigen.' },
+        { q: 'Ist das eine klinische Diagnose?', a: 'Nein. Es sind pädagogische Werkzeuge zur Selbstreflexion. Sie sind keine Diagnose und ersetzen keine qualifizierte Fachkraft im Bereich psychische Gesundheit.' },
+        { q: 'Wie funktionieren die ausführlichen KI-Berichte?', a: 'Wenn Sie mehr wollen als den kostenlosen Wert, können Sie einen vollständigen narrativen Bericht freischalten: Er führt Ihre Eigenschaften zusammen, schaut auf Stärken und blinde Flecken — und kommt als PDF zum Herunterladen.' },
+        { q: 'Gibt es ein monatliches Abo?', a: 'Nein. Es sind Credits zum Einmalkauf — einmal zahlen, keine wiederkehrende Abrechnung.' },
+        { q: 'Verfallen gekaufte Credits?', a: 'Nein. Gekaufte Credits verfallen nie. Nutzen Sie sie, wann Sie möchten.' }
       ]
     },
     disclaimer: {
-      prefix: 'Hinweis zu Bildung & Selbstreflexion:',
-      text: 'PsychologyCalculator.com bietet Tests zu Bildungs- und Reflexionszwecken an. Die Ergebnisse stellen keine medizinische oder psychiatrische Diagnose dar.'
+      prefix: 'Wichtiger Hinweis:',
+      text: 'PsychologyCalculator.com bietet Selbsttests zu Bildungs- und Reflexionszwecken an. Die Ergebnisse sind keine klinische, psychologische oder psychiatrische Diagnose und ersetzen keinen Rat einer qualifizierten Fachkraft für psychische Gesundheit.'
     },
     finalCta: {
-      title: 'Bereit für Ihre Persönlichen Einsichten?',
-      subtitle: 'Wählen Sie einen Test, antworten Sie in Ihrem Tempo und entdecken Sie Ihre Stärken und Tendenzen.',
+      title: 'Bereit zu sehen, was Ihre Antworten sagen?',
+      subtitle: 'Wählen Sie einen Test, antworten Sie in Ihrem Tempo — und sehen Sie, wie Ihre Muster, Stärken und Vorlieben aussehen, wenn sie einmal klar vor Ihnen liegen.',
       ctaPrimary: 'Kostenlosen Test Starten →',
       ctaSecondary: 'Alle Tests Durchsuchen'
     }
@@ -1108,197 +1111,200 @@ export const landingTranslations: Record<SupportedLocale, LandingTranslations> =
 
   pt: {
     hero: {
-      badge: 'Psicometria e Autodescoberta',
-      title: 'Testes Psicológicos que Transformam suas Respostas em',
-      titleHighlight: 'Percepções Úteis',
-      subtitle: 'Explore testes de personalidade, relacionamentos, inteligência emocional e carreira desenhados para compreender suas tendências e padrões reais.',
+      badge: 'Psicometria, sem tanto jargão',
+      title: 'Testes de personalidade que dizem',
+      titleHighlight: 'algo útil sobre você',
+      subtitle: 'A maioria dos testes na internet te coloca um rótulo e te deixa sem saber o que fazer com ele. Aqui não. Você responde uma série curta de perguntas, com sinceridade, e vê suas tendências bem destrinchadas: onde você é forte, onde você tropeça mais — e como as peças se encaixam.',
       ctaPrimary: 'Fazer Teste Grátis',
       ctaSecondary: 'Explorar Todos os Testes',
-      trustItems: ['Gratuito para começar', 'Sem cadastro para resultados básicos', 'Leva apenas alguns minutos'],
+      trustItems: ['Grátis para começar', 'Sem conta para ver seu resultado básico', 'Uns 5 a 7 minutos'],
       preview: {
-        tag: 'Prévia do Teste',
-        title: 'Perfil de Personalidade e Curiosidade',
-        alignment: '78% Alinhamento',
+        tag: 'É assim que fica um resultado',
+        title: 'Seu perfil de curiosidade',
+        alignment: '78% no geral',
         questionLabel: 'Questão 7 de 25',
-        questionTopic: 'Curiosidade Intelectual',
+        questionTopic: 'Curiosidade intelectual',
         questionText: '"Gosto de explorar ideias e perspectivas que desafiam o pensamento convencional."',
         breakdownTitle: 'Detalhamento Dimensional',
         dimensions: [
-          { name: 'Curiosidade Intelectual', pct: 82 },
+          { name: 'Curiosidade intelectual', pct: 82 },
           { name: 'Autoconsciência', pct: 74 },
-          { name: 'Adaptabilidade e Novidade', pct: 69 }
+          { name: 'Abertura ao novo', pct: 69 }
         ],
-        freeResult: 'Resultado Imediato Grátis',
+        freeResult: 'Ver meu resultado grátis na hora →',
         explorePatterns: 'Explorar Padrões →'
       }
     },
     trustStrip: {
-      title1: 'GRÁTIS PARA COMEÇAR', desc1: 'Faça os testes e veja seus resultados básicos sem precisar criar conta.',
-      title2: 'RESULTADOS CLAROS', desc2: 'Entenda suas pontuações através de dimensões psicológicas detalhadas.',
-      title3: 'TOTAL PRIVACIDADE', desc3: 'Suas respostas são mantidas estritamente confidenciais e nunca são expostas.',
-      title4: 'RELATÓRIOS COMPLETOS', desc4: 'Análises aprofundadas com IA e relatórios em PDF para download quando desejar.'
+      title1: 'Grátis para começar.', desc1: 'Faça qualquer teste e veja seu resultado básico sem criar conta. Sem cartão, sem cadastro obrigatório.',
+      title2: 'Resultados que dá para entender.', desc2: 'Não um número solto e um parágrafo vago: um detalhamento claro do que cada pontuação significa para você.',
+      title3: 'Privado por princípio.', desc3: 'Suas respostas e seus resultados são seus. Nunca são publicados, nunca são compartilhados, nunca aparecem numa página pública.',
+      title4: 'Aprofunde só se quiser.', desc4: 'O relatório longo, escrito com ajuda de IA e baixável em PDF, está aí para quando der vontade — e só nessa hora.'
     },
     approach: {
       badge: 'Uma Abordagem Cuidadosa',
-      title: 'Uma Forma Melhor de Conhecer sua Personalidade',
-      subtitle: 'Em vez de rótulos simplistas, focamos em dimensões sutis para situar suas tendências no contexto real.',
+      title: 'A maioria dos testes te dá um rótulo. Aqui a gente prefere te mostrar o quadro inteiro.',
+      subtitle: 'Um tipo de quatro letras ou uma pontuação única podem ser divertidos por cinco minutos, mas não explicam por que você reage como reage no trabalho, num relacionamento ou sob pressão. Por isso, em vez de te encaixar numa caixa, esses testes olham os traços que estão por baixo — e como eles se combinam.',
       steps: [
-        { num: '1', title: 'Faça o Teste', desc: 'Responda a perguntas claras no seu próprio ritmo.' },
-        { num: '2', title: 'Entenda sua Pontuação', desc: 'Veja seus percentis brutos e normalizados.' },
-        { num: '3', title: 'Explore Dimensões', desc: 'Examine traços específicos e pontos fortes.' },
-        { num: '4', title: 'Reflita sobre Padrões', desc: 'Descubra como suas inclinações moldam suas escolhas.' },
-        { num: '5', title: 'Relatório IA Opcional', desc: 'Desbloqueie sínteses profundas quando quiser.' }
+        { num: '1', title: 'Faça o teste', desc: 'Responda perguntas claras no seu ritmo. Não tem pergunta pegadinha nem resposta errada.' },
+        { num: '2', title: 'Veja suas pontuações em contexto', desc: 'Suas pontuações e percentis, lado a lado, para você perceber o que é realmente alto em você e o que é só a sua média.' },
+        { num: '3', title: 'Olhe cada traço separadamente', desc: 'Curiosidade, foco, empatia, assertividade: um de cada vez, em vez de tudo misturado num rótulo só.' },
+        { num: '4', title: 'Perceba seus padrões', desc: 'Repare como esses traços aparecem nas suas decisões, nos seus relacionamentos e no seu jeito de lidar com o estresse.' },
+        { num: '5', title: 'Peça o relatório completo se quiser', desc: 'Uma síntese escrita com IA do quadro inteiro, quando der vontade de ir mais fundo.' }
       ]
     },
     categories: {
       badge: 'Navegar por Tema',
-      title: 'Testes Psicológicos por Categoria',
-      subtitle: 'Avaliações estruturadas sobre traços de personalidade, estilos de relacionamento, emoções e carreira.',
+      title: 'Ache o teste que combina com o que está na sua cabeça',
+      subtitle: 'Comece pelo que te deixa curioso — ou pelo que está te travando — agora mesmo.',
       personality: {
         tag: 'Traços Centrais',
-        title: 'Testes de Personalidade',
-        desc: 'Explore traços fundamentais, curiosidade intelectual e processos de tomada de decisão.',
-        tests: ['Teste Big Five (OCEAN)', 'Abertura a Experiências', 'Conscienciosidade e Foco'],
-        cta: 'Explorar Testes de Personalidade'
+        title: 'Testes de personalidade',
+        desc: 'O essencial: o quanto você é aberto, organizado, sociável e estável, e como você decide quando a coisa é séria.',
+        tests: ['Teste Big Five', 'Teste de abertura a experiências', 'Teste de conscienciosidade e foco'],
+        cta: 'Explorar testes de personalidade'
       },
       relationships: {
         tag: 'Conexão',
-        title: 'Testes de Relacionamento',
-        desc: 'Descubra estilos de apego adulto, padrões de comunicação e limites interpessoais.',
-        tests: ['Teste de Estilos de Apego Adulto', 'Avaliação de Comunicação', 'Teste de Limites no Relacionamento'],
-        cta: 'Explorar Testes de Relacionamento'
+        title: 'Testes de relacionamento',
+        desc: 'Como você se vincula, como você conversa as coisas e onde ficam seus limites de verdade.',
+        tests: ['Teste de estilos de apego adulto', 'Avaliação de comunicação', 'Teste de limites no relacionamento'],
+        cta: 'Explorar testes de relacionamento'
       },
       eq: {
         tag: 'Consciência',
-        title: 'Inteligência Emocional',
-        desc: 'Avalie autoconsciência emocional, empatia e regulação diante do estresse.',
-        tests: ['Teste de Inteligência Emocional (EQ)', 'Teste de Empatia e Perspectiva', 'Avaliação de Autoconhecimento'],
-        cta: 'Explorar Inteligência Emocional'
+        title: 'Inteligência emocional',
+        desc: 'O quanto você percebe o que sente, lê as outras pessoas e mantém a calma quando a tensão aperta.',
+        tests: ['Teste de inteligência emocional (QE)', 'Teste de empatia e perspectiva', 'Avaliação de autoconhecimento'],
+        cta: 'Explorar inteligência emocional'
       },
       career: {
         tag: 'Profissional',
-        title: 'Carreira e Trabalho',
-        desc: 'Identifique motivação profissional, liderança e preferências de colaboração.',
-        tests: ['Personalidade Profissional', 'Estilo de Liderança', 'Preferências de Colaboração'],
-        cta: 'Explorar Testes de Carreira'
+        title: 'Carreira e trabalho',
+        desc: 'O que te move no trabalho, como você lidera e como gosta de trabalhar com os outros.',
+        tests: ['Avaliação de personalidade profissional', 'Estilo de liderança', 'Preferências de colaboração'],
+        cta: 'Explorar testes de carreira'
       },
       growth: {
         tag: 'Evolução',
-        title: 'Autodesenvolvimento e Resiliência',
-        desc: 'Reflita sobre resiliência, assertividade, motivação e flexibilidade mental.',
-        tests: ['Teste de Resiliência e Adaptabilidade', 'Mentalidade Construtiva', 'Resposta ao Estresse', 'Assertividade'],
-        cta: 'Explorar Autodesenvolvimento'
+        title: 'Autodesenvolvimento e resiliência',
+        desc: 'Se levantar depois de um tombo, dizer o que pensa, manter a motivação e pensar com flexibilidade quando os planos desandam.',
+        tests: ['Teste de resiliência e adaptabilidade', 'Mentalidade construtiva', 'Resposta ao estresse', 'Assertividade e comunicação'],
+        cta: 'Explorar autodesenvolvimento'
       }
     },
     popular: {
       badge: 'Destaques',
-      title: 'Testes Populares',
-      subtitle: 'Autoavaliações estruturadas criadas para autorreflexão consciente.',
-      viewAll: 'Ver Todos os Testes',
+      title: 'Os testes aos quais as pessoas sempre voltam',
+      subtitle: 'Avaliações estruturadas de verdade — não questionários de cinco perguntas — feitas para uma autorreflexão honesta.',
+      viewAll: 'Ver todos os testes',
       takeTest: 'Fazer Teste',
       questionsCount: 'questões',
       minEstimated: 'min'
     },
     howItWorks: {
       badge: 'Processo Simples',
-      title: 'Como Funciona',
+      title: 'Da primeira pergunta a uma ideia clara, em quatro passos',
       subtitle: 'Da primeira pergunta aos insights dimensionais em quatro passos simples.',
       steps: [
-        { num: '01', title: 'Escolha um teste', desc: 'Selecione o tema de personalidade, relações ou carreira de seu interesse.' },
-        { num: '02', title: 'Responda com sinceridade', desc: 'Avalie declarações em uma escala de 5 pontos no seu ritmo.' },
-        { num: '03', title: 'Veja seus resultados', desc: 'Visualize seu resultado e perfil dimensional gratuitamente e na hora.' },
-        { num: '04', title: 'Aprofunde se desejar', desc: 'Gere relatórios completos com IA e PDF baixável quando preferir.' }
+        { num: '01', title: 'Escolha um teste', desc: 'Selecione o tema que te deixa curioso: personalidade, relacionamentos, carreira, inteligência emocional.' },
+        { num: '02', title: 'Responda com sinceridade', desc: 'Avalie afirmações claras numa escala simples de 5 pontos. Confie no seu primeiro instinto: costuma ser o mais sincero.' },
+        { num: '03', title: 'Veja seus resultados na hora', desc: 'Sua pontuação geral e o detalhamento por traço aparecem imediatamente, grátis e sem conta.' },
+        { num: '04', title: 'Aprofunde se der vontade', desc: 'Se quiser a história completa, desbloqueie o relatório detalhado com IA e um PDF para guardar.' }
       ]
     },
     freeFirst: {
       badge: 'Experiência Gratuita',
-      title: 'Comece Grátis. Decida Depois.',
-      desc: 'Você não precisa pagar nem criar conta para responder a um teste. Conclua a avaliação, veja seu resultado básico e decida se quer um relatório completo.',
+      title: 'Comece grátis. Decida depois.',
+      desc: 'Você não paga para fazer um teste nem precisa de conta para começar. Termine, olhe seu resultado básico e decida você mesmo se o relatório completo vale a pena.',
       cta: 'Fazer Primeiro Teste Grátis',
-      boxTitle: 'Incluído Gratuitamente',
+      boxTitle: 'Incluído grátis:',
       items: [
-        'Realização de teste 100% gratuita',
-        'Cálculo instantâneo de pontuação e percentis',
-        'Visualização do perfil dimensional',
-        'Resumo psicológico fundamental',
-        'Opcional: Dossiê aprofundado com IA (5 créditos)'
+        'Fazer qualquer teste, do começo ao fim — grátis',
+        'Pontuações e percentis na hora',
+        'Um detalhamento visual dos seus traços',
+        'Um resumo curto e escrito do seu resultado',
+        'Opcional: o dossiê completo com IA (5 créditos)'
       ]
     },
     reports: {
       badge: 'Camada Aprofundada',
-      title: 'Quer Ir Além da Pontuação Básica?',
-      subtitle: 'Seu resultado gratuito oferece a base. Um relatório detalhado analisa a fundo suas forças, pontos cegos e estilo de comunicação.',
-      starter: { name: 'Inicial', price: '$4 USD', credits: '20 Créditos • Até 4 relatórios', desc: 'Pagamento único. Créditos nunca expiram.' },
-      growth: { popularBadge: 'Mais Popular', name: 'Evolução', price: '$9 USD', credits: '50 Créditos • Até 10 relatórios', desc: 'Pagamento único. Créditos nunca expiram.' },
-      pro: { name: 'Profissional', price: '$19 USD', credits: '120 Créditos • Até 24 relatórios', desc: 'Pagamento único. Créditos nunca expiram.' },
+      title: 'Quer mais do que só a pontuação?',
+      subtitle: 'Seu resultado grátis te dá o essencial. O relatório detalhado vai além: olha como seus traços se combinam, onde podem estar seus pontos cegos e como você costuma se comunicar. E junta tudo numa história fácil de ler.',
+      starter: { name: 'Inicial', price: '$4 USD', credits: '20 créditos · Até 4 relatórios', desc: 'Pagamento único. Créditos nunca expiram.' },
+      growth: { popularBadge: 'Mais popular', name: 'Evolução', price: '$9 USD', credits: '50 créditos · Até 10 relatórios', desc: 'Pagamento único. Créditos nunca expiram.' },
+      pro: { name: 'Profissional', price: '$19 USD', credits: '120 créditos · Até 24 relatórios', desc: 'Pagamento único. Créditos nunca expiram.' },
       viewPricing: 'Conhecer Relatórios Detalhados e Pacotes'
     },
     dimensionalDepth: {
       badge: 'Profundidade Dimensional',
-      title: 'Sua Pontuação é Apenas o Ponto de Partida',
-      desc: 'Um único número não reflete a riqueza da personalidade. Nós dividimos os testes em dimensões para você enxergar seus pontos fortes com clareza.',
+      title: 'Um número só nunca conta a história inteira',
+      desc: 'Personalidade não cabe numa pontuação. Por isso cada resultado é dividido nas suas dimensões: para você ver com clareza onde é forte, onde está equilibrado e onde ainda está crescendo.',
       points: [
-        { bold: 'Nuances em vez de rótulos:', text: 'Compreenda traços específicos em vez de ficar preso a uma caixa rígida.' },
-        { bold: 'Padrões multidimensionais:', text: 'Descubra como sua curiosidade e foco interagem na resolução de problemas.' },
-        { bold: 'Linguagem construtiva:', text: 'Observações acolhedoras pensadas para enriquecer seu autoconhecimento.' }
+        { bold: 'Nuances, não rótulos.', text: 'Entenda os traços concretos por trás da pontuação, em vez de se enfiar numa caixinha.' },
+        { bold: 'Padrões entre os traços.', text: 'Muita curiosidade mais bom foco, por exemplo, costuma aparecer como resolução criativa de problemas. O relatório te mostra conexões assim.' },
+        { bold: 'Uma linguagem que ajuda, não que julga.', text: 'Cada observação é escrita para convidar à reflexão — nunca para te diagnosticar nem te rotular.' }
       ],
-      exampleTag: 'EXEMPLO DE RESULTADO',
-      exampleType: 'Síntesi de Perfil',
-      alignmentLabel: 'Alinhamento Geral',
+      exampleTag: 'Exemplo de resultado',
+      exampleType: 'Síntese de perfil',
+      alignmentLabel: 'No geral:',
       alignmentValue: '78%',
-      topBadge: 'Alta Curiosidade Intelectual',
-      dim1: 'Curiosidade', dim2: 'Criatividade & Ideias', dim3: 'Busca por Novidade', dim4: 'Flexibilidade de Perspectiva',
-      suggestTitle: 'O que isso sugere:',
-      suggestText: 'Suas respostas apontam para um gosto ativo em explorar novos conceitos, pensamento reflexivo e mente aberta diante dos desafios.'
+      topBadge: 'Alta curiosidade intelectual',
+      dim1: 'Curiosidade', dim2: 'Criatividade e ideias', dim3: 'Busca por novidade', dim4: 'Flexibilidade de pensamento',
+      suggestTitle: 'O que isso pode significar:',
+      suggestText: 'Suas respostas mostram um gosto de verdade por ideias novas: você gosta de ficar remoendo conceitos na cabeça e de olhar os problemas do dia a dia por outro ângulo.'
     },
     privacy: {
       badge: 'Privacidade e Segurança',
-      title: 'Seus Resultados São Pessoais',
-      subtitle: 'Tratamos suas respostas com o sigilo e respeito que o autoconhecimento merece.',
+      title: 'Seus resultados são pessoais. A gente trata eles assim.',
+      subtitle: 'Um teste de personalidade faz perguntas sinceras. As respostas merecem o mesmo respeito de uma conversa particular.',
       items: [
-        { title: 'Você controla seus dados', desc: 'Seus resultados pertencem exclusivamente a você.' },
-        { title: 'Sem exposição pública', desc: 'Páginas públicas jamais exibem respostas ou dados de usuários.' },
-        { title: 'Não indexado pelo Google', desc: 'Páginas privadas possuem regras estritas de noindex.' },
-        { title: 'Pagamento seguro', desc: 'Transações criptografadas e processadas via Lemon Squeezy.' }
+        { title: 'Você controla seus dados.', desc: 'Seus resultados são seus. Ninguém mais pode ver seu relatório pessoal sem a sua permissão.' },
+        { title: 'Nada público, nunca.', desc: 'As páginas públicas nunca mostram as respostas nem os resultados privados de ninguém.' },
+        { title: 'Nunca indexado.', desc: 'As páginas pessoais de resultado levam tags noindex rigorosas, então os buscadores não pegam elas.' },
+        { title: 'Pagamento criptografado.', desc: 'O pagamento é processado com segurança pela Lemon Squeezy, nossa comerciante oficial.' }
       ]
     },
     whoFor: {
       badge: 'Comunidade',
-      title: 'Para Quem é o Psychology Calculator?',
+      title: 'Feito para qualquer pessoa que queira se conhecer um pouco melhor',
       subtitle: 'Para qualquer pessoa que valoriza o autoconhecimento fundamentado e prático.',
       groups: [
-        { icon: '🧭', title: 'Indivíduos Curiosos', desc: 'Quem deseja compreender melhor seus traços de personalidade e impulsos naturais.' },
-        { icon: '💬', title: 'Casais e Parceiros', desc: 'Pares explorando seus estilos de apego e dinâmicas de comunicação.' },
-        { icon: '📚', title: 'Estudantes e Aprendizes', desc: 'Interessados em modelos psicométricos e estilos cognitivos.' },
-        { icon: '💼', title: 'Profissionais e Líderes', desc: 'Líderes refletindo sobre estilo de gestão e colaboração em equipe.' },
-        { icon: '🌱', title: 'Buscadores de Evolução', desc: 'Pessoas desenvolvendo inteligência emocional e resiliência.' },
-        { icon: '💡', title: 'Pensadores Reflexivos', desc: 'Quem aprecia perguntas profundas que provocam reflexão real.' }
+        { icon: '🧭', title: 'Pessoas curiosas', desc: 'Você só quer saber como funciona: seus traços, seus hábitos, o que te motiva.' },
+        { icon: '💬', title: 'Casais', desc: 'Vocês estão descobrindo juntos seus estilos de apego, sua comunicação e seus limites.' },
+        { icon: '📚', title: 'Estudantes', desc: 'Você está estudando como a personalidade funciona, ou só quer uma imagem mais nítida da sua própria mente.' },
+        { icon: '💼', title: 'Profissionais e líderes', desc: 'Você está refletindo sobre como lidera, como se comunica e como trabalha em equipe.' },
+        { icon: '🌱', title: 'Gente trabalhando em si mesma', desc: 'Inteligência emocional, resiliência, autoconhecimento: o trabalho lento e útil.' },
+        { icon: '💡', title: 'Pensadores reflexivos', desc: 'Você gosta de perguntas que fazem a gente parar para pensar de verdade.' }
       ]
     },
     faqs: {
       badge: 'Perguntas e Respostas',
-      title: 'Perguntas Frequentes',
+      title: 'Perguntas que fazem para a gente com frequência',
       subtitle: 'Tudo o que você precisa saber sobre fazer testes e acessar relatórios.',
       items: [
-        { q: 'O que é um teste psicológico?', a: 'É um questionário com afirmações estruturadas para autoavaliação de traços comportamentais e emocionais.' },
-        { q: 'Os testes são gratuitos?', a: 'Sim. Todos os testes são 100% gratuitos com visualização imediata da pontuação.' },
-        { q: 'Posso fazer sem criar conta?', a: 'Sim. Você pode responder como convidado sem cadastro ou cartão.' },
-        { q: 'Quanto tempo leva?', a: 'A maioria tem entre 20 e 25 perguntas e leva de 5 a 7 minutos.' },
-        { q: 'Isso é um diagnóstico clínico?', a: 'Não. São ferramentas educativas de autorreflexão e não substituem profissionais de saúde mental.' },
-        { q: 'Os créditos comprados expiram?', a: 'Não. Seus créditos nunca expiram.' }
+        { q: 'O que é exatamente um teste psicológico?', a: 'Um questionário estruturado com afirmações padronizadas. Ele ajuda você a refletir sobre traços concretos, tendências emocionais ou padrões de relacionamento — traço por traço, não como um rótulo vago.' },
+        { q: 'Os testes de personalidade são mesmo grátis?', a: 'Sim. Todos os testes são grátis, e você recebe sua pontuação e seu detalhamento por traço na hora, sem pagar nada.' },
+        { q: 'Preciso criar uma conta?', a: 'Não. Você pode começar e terminar qualquer teste como convidado: sem cadastro e sem dados de cartão. Seu resultado básico aparece imediatamente.' },
+        { q: 'Quanto tempo dura um teste?', a: 'A maioria tem entre 20 e 25 perguntas e leva uns 5 a 7 minutos, num ritmo tranquilo.' },
+        { q: 'O que eu vou aprender de verdade?', a: 'Onde você está em traços concretos — curiosidade, controle emocional, conscienciosidade, estilo de comunicação — e como esses padrões aparecem na sua vida diária.' },
+        { q: 'Isso é um diagnóstico clínico?', a: 'Não. São ferramentas educativas de autorreflexão. Não são um diagnóstico nem substituem um profissional de saúde mental.' },
+        { q: 'Como funcionam os relatórios detalhados com IA?', a: 'Se quiser mais do que a pontuação grátis, você pode desbloquear um relatório narrativo completo: ele junta seus traços, olha suas forças e pontos cegos, e chega como PDF para baixar.' },
+        { q: 'Tem assinatura mensal?', a: 'Não. São créditos de pagamento único: você compra uma vez e não tem cobrança recorrente.' },
+        { q: 'Os créditos expiram?', a: 'Não. Os créditos que você compra nunca expiram. Use quando quiser.' }
       ]
     },
     disclaimer: {
-      prefix: 'Aviso Educativo e de Autorreflexão:',
-      text: 'O PsychologyCalculator.com oferece avaliações para fins de autodescoberta e educação. Os resultados não são diagnósticos médicos ou psiquiátricos.'
+      prefix: 'Aviso importante:',
+      text: 'O PsychologyCalculator.com oferece autoavaliações para fins educativos e de autorreflexão. Os resultados não são um diagnóstico clínico, psicológico ou psiquiátrico, e não substituem a orientação de um profissional de saúde mental qualificado.'
     },
     finalCta: {
-      title: 'Pronto para Descobrir seus Resultados?',
-      subtitle: 'Escolha um teste, responda no seu ritmo e descubra o que suas respostas revelam sobre você.',
+      title: 'Pronto para ver o que suas respostas dizem?',
+      subtitle: 'Escolha um teste, responda no seu ritmo e descubra como ficam seus padrões, suas forças e suas preferências quando estão bem organizados na sua frente.',
       ctaPrimary: 'Fazer Teste Grátis →',
       ctaSecondary: 'Ver Todos os Testes'
     }
-  }
+  },
 };
 
 export function getLandingTranslations(locale: SupportedLocale): LandingTranslations {

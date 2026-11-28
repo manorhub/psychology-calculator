@@ -177,44 +177,44 @@ const itemListSchema = {
 
 const faqsData = [
   {
-    q: 'What is a psychology test?',
-    a: 'A psychology test on PsychologyCalculator.com is a structured self-assessment questionnaire with standardized statements. It helps you reflect on specific behavioral traits, emotional tendencies, or relational patterns across multiple dimensions.'
+    q: 'What is a psychology test, exactly?',
+    a: 'A structured questionnaire with standardised statements. It helps you reflect on specific traits, emotional tendencies or relationship patterns — trait by trait, not as one vague label.'
   },
   {
-    q: 'Are the personality tests free?',
-    a: 'Yes. All assessments on PsychologyCalculator.com are 100% free to take. You will receive an immediate dimensional score breakdown and basic interpretation without paying anything.'
+    q: 'Are the personality tests really free?',
+    a: 'Yes. Every test is free to take, and you get your score and trait breakdown straight away, without paying anything.'
   },
   {
-    q: 'Can I take a personality test without creating an account?',
-    a: 'Yes. You can start and complete any assessment as a guest without creating an account or providing a credit card. Your basic result is generated immediately.'
+    q: 'Do I need an account?',
+    a: 'No. You can start and finish any test as a guest — no sign-up, no card details. Your basic result appears immediately.'
   },
   {
-    q: 'How long do the assessments take?',
-    a: 'Most assessments consist of 20 to 25 focused questions and take approximately 5 to 7 minutes to complete at a comfortable pace.'
+    q: 'How long does a test take?',
+    a: 'Most have 20–25 questions and take about 5–7 minutes at a comfortable pace.'
   },
   {
-    q: 'What can I learn from a personality test?',
-    a: 'You can discover your relative tendencies across specific dimensions—such as intellectual curiosity, emotional regulation, conscientiousness, or communication style—and understand how these patterns interact in everyday situations.'
+    q: 'What will I actually learn?',
+    a: 'Where you sit on specific traits — curiosity, emotional regulation, conscientiousness, communication style — and how those patterns play out in everyday life.'
+  },
+  {
+    q: 'Is this a clinical diagnosis?',
+    a: 'No. These are educational tools for self-reflection. They are not a diagnosis and they don\'t replace a qualified mental health professional.'
+  },
+  {
+    q: 'How do the detailed AI reports work?',
+    a: 'If you want more than the free score, you can unlock a full narrative report: it pulls your traits together, looks at strengths and blind spots, and comes as a downloadable PDF.'
+  },
+  {
+    q: 'Is there a monthly subscription?',
+    a: 'No. It\'s pay-as-you-go credits — a one-time purchase, no recurring billing.'
+  },
+  {
+    q: 'Do credits expire?',
+    a: 'No. Credits you buy never expire. Use them whenever you like.'
   },
   {
     q: 'What is a personality assessment?',
     a: 'A personality assessment is a structured psychological tool that evaluates different facets of your behavioral style, decision-making preferences, and natural strengths rather than reducing you to a simplistic label.'
-  },
-  {
-    q: 'Are these tests a clinical diagnosis?',
-    a: 'No. Assessments on PsychologyCalculator.com are provided strictly for educational and personal self-reflection purposes. They are not clinical diagnoses and are not a substitute for professional mental health care.'
-  },
-  {
-    q: 'How do detailed AI reports work?',
-    a: 'If you want deeper narrative interpretation beyond your free basic score, you can optionally unlock a comprehensive AI report. It synthesizes cross-dimension patterns, strengths, blind spots, and communication tendencies, and includes a downloadable vector PDF.'
-  },
-  {
-    q: 'Do I need a monthly subscription?',
-    a: 'No. PsychologyCalculator.com uses a simple pay-as-you-go credit system with no recurring billing. You only purchase one-time credits when you want a detailed report.'
-  },
-  {
-    q: 'Do credits expire?',
-    a: 'No. Purchased credits never expire. A credit package bought today can be used whenever you choose.'
   }
 ];
 
@@ -233,8 +233,8 @@ const faqPageSchema = {
 ---
 
 <PublicLayout
-  title="Psychology Tests & Assessments"
-  description="Take scientifically validated psychology tests and personality assessments online. Free instant scoring, dimensional insights, and evidence-based analysis."
+  title="Psychology Tests & Personality Assessments That Actually Tell You Something"
+  description="Free personality, relationship, emotional intelligence and career tests. No account needed — answer 20–25 questions in about 5–7 minutes and see what your patterns really look like."
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
@@ -251,15 +251,15 @@ const faqPageSchema = {
         <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
           <div class="inline-flex items-center gap-2 px-3 py-1 bg-teal-50 border border-teal-200/80 rounded-full text-teal-800 text-[11px] font-bold tracking-wider uppercase">
             <span>✦</span>
-            <span>Psychometrics & Self-Discovery</span>
+            <span>Psychometrics, minus the jargon</span>
           </div>
 
           <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.12] text-balance">
-            Psychology Tests That Turn Your Answers Into <span class="text-teal-700">Useful Insights</span>
+            Personality tests that tell you <span class="text-teal-700">something useful about you</span>
           </h1>
 
           <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-            Explore personality, relationships, emotional intelligence, career, and self-development assessments designed to help you understand your patterns, preferences, and tendencies.
+            Most online quizzes hand you a label and leave you wondering what to do with it. These don't. Answer a short set of honest questions and you'll see your tendencies broken down properly — where you're strong, where you're stretched, and how the different parts fit together.
           </p>
 
           <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
@@ -284,10 +284,10 @@ const faqPageSchema = {
               <span class="text-teal-600 font-bold">✓</span> Free to start
             </span>
             <span class="flex items-center gap-1.5">
-              <span class="text-teal-600 font-bold">✓</span> No account required for basic results
+              <span class="text-teal-600 font-bold">✓</span> No account needed for your basic result
             </span>
             <span class="flex items-center gap-1.5">
-              <span class="text-teal-600 font-bold">✓</span> Takes only a few minutes
+              <span class="text-teal-600 font-bold">✓</span> About 5–7 minutes
             </span>
           </div>
         </div>
@@ -298,11 +298,11 @@ const faqPageSchema = {
             <!-- Header of Preview Card -->
             <div class="flex items-center justify-between border-b border-slate-100 pb-4">
               <div>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700 block">Assessment Preview</span>
-                <h3 class="text-sm font-black text-slate-900">Personality & Curiosity Profile</h3>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700 block">See what a result looks like</span>
+                <h3 class="text-sm font-black text-slate-900">Your curiosity profile</h3>
               </div>
               <span class="px-2.5 py-1 text-[10px] font-mono font-bold bg-teal-50 text-teal-800 border border-teal-200/60 rounded-full">
-                78% Alignment
+                78% overall
               </span>
             </div>
 
@@ -350,7 +350,7 @@ const faqPageSchema = {
 
               <div class="space-y-1">
                 <div class="flex justify-between text-xs font-medium">
-                  <span class="text-slate-700 font-semibold">Adaptability & Novelty</span>
+                  <span class="text-slate-700 font-semibold">Openness to new things</span>
                   <span class="text-teal-700 font-mono font-bold">69%</span>
                 </div>
                 <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
@@ -361,7 +361,7 @@ const faqPageSchema = {
 
             <!-- Footer Badge -->
             <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-              <span>✓ Instant Free Result</span>
+              <span>✓ See your instant free result →</span>
               <span class="text-teal-700 font-bold">Explore Dimension Patterns →</span>
             </div>
           </div>
@@ -376,37 +376,37 @@ const faqPageSchema = {
       <div class="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8">
         <div class="space-y-1">
           <div class="text-xs font-black text-slate-900 tracking-wider uppercase flex items-center gap-1.5">
-            <span class="text-teal-600">✦</span> FREE TO START
+            <span class="text-teal-600">✦</span> Free to start.
           </div>
           <p class="text-xs text-slate-500 leading-relaxed">
-            Take assessments and see your basic results without creating an account.
+            Take any test and see your basic result without creating an account. No card, no sign-up wall.
           </p>
         </div>
 
         <div class="space-y-1">
           <div class="text-xs font-black text-slate-900 tracking-wider uppercase flex items-center gap-1.5">
-            <span class="text-teal-600">✦</span> CLEAR RESULTS
+            <span class="text-teal-600">✦</span> Results you can actually read.
           </div>
           <p class="text-xs text-slate-500 leading-relaxed">
-            Understand what your scores may mean across distinct psychological dimensions.
+            Not a single number and a vague paragraph — a clear breakdown of what each score means for you.
           </p>
         </div>
 
         <div class="space-y-1">
           <div class="text-xs font-black text-slate-900 tracking-wider uppercase flex items-center gap-1.5">
-            <span class="text-teal-600">✦</span> PRIVATE BY DESIGN
+            <span class="text-teal-600">✦</span> Private by design.
           </div>
           <p class="text-xs text-slate-500 leading-relaxed">
-            Your personal responses and results are kept private and never published.
+            Your answers and results are yours. They're never published, never shared, never shown on a public page.
           </p>
         </div>
 
         <div class="space-y-1">
           <div class="text-xs font-black text-slate-900 tracking-wider uppercase flex items-center gap-1.5">
-            <span class="text-teal-600">✦</span> DETAILED REPORTS
+            <span class="text-teal-600">✦</span> Go deeper only if you want to.
           </div>
           <p class="text-xs text-slate-500 leading-relaxed">
-            Optional deeper AI-assisted synthesis with PDF reports when you want them.
+            A longer AI-written report with a downloadable PDF is there when you want it — and only then.
           </p>
         </div>
       </div>
@@ -419,42 +419,42 @@ const faqPageSchema = {
       <div class="text-center space-y-4 max-w-2xl mx-auto">
         <Badge variant="default" size="sm">A Thoughtful Approach</Badge>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          A Better Way to Explore Your Personality
+          Most quizzes give you a label. We'd rather give you the picture.
         </h2>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Many people take an online quiz, receive a rigid label, and have no idea what to do with it. We focus on nuanced dimensions so you can see your real tendencies in context.
+          A four-letter type or a single score can be fun for five minutes, but it doesn't explain why you react the way you do at work, in a relationship, or under pressure. So instead of boxing you in, these tests look at the separate traits underneath — and how they work together.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-5 gap-4 text-center">
         <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-2">
           <div class="w-8 h-8 rounded-full bg-teal-50 text-teal-700 font-bold text-xs flex items-center justify-center mx-auto">1</div>
-          <h3 class="text-xs font-bold text-slate-900">Take Assessment</h3>
-          <p class="text-[11px] text-slate-500">Answer focused questions at your own pace.</p>
+          <h3 class="text-xs font-bold text-slate-900">Take the test</h3>
+          <p class="text-[11px] text-slate-500">Answer focused questions at your own pace. There are no trick questions and no wrong answers.</p>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-2">
           <div class="w-8 h-8 rounded-full bg-teal-50 text-teal-700 font-bold text-xs flex items-center justify-center mx-auto">2</div>
-          <h3 class="text-xs font-bold text-slate-900">Understand Scores</h3>
-          <p class="text-[11px] text-slate-500">See your raw and normalized percentiles.</p>
+          <h3 class="text-xs font-bold text-slate-900">See your scores in context</h3>
+          <p class="text-[11px] text-slate-500">Your raw scores and percentiles, side by side, so you can tell what's genuinely high and what's just average for you.</p>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-2">
           <div class="w-8 h-8 rounded-full bg-teal-50 text-teal-700 font-bold text-xs flex items-center justify-center mx-auto">3</div>
-          <h3 class="text-xs font-bold text-slate-900">Explore Dimensions</h3>
-          <p class="text-[11px] text-slate-500">Examine specific traits, facets, and strengths.</p>
+          <h3 class="text-xs font-bold text-slate-900">Look at the separate traits</h3>
+          <p class="text-[11px] text-slate-500">Curiosity, focus, empathy, assertiveness — each one on its own, instead of mashed into one label.</p>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-2">
           <div class="w-8 h-8 rounded-full bg-teal-50 text-teal-700 font-bold text-xs flex items-center justify-center mx-auto">4</div>
-          <h3 class="text-xs font-bold text-slate-900">Reflect on Patterns</h3>
-          <p class="text-[11px] text-slate-500">Notice how your tendencies shape decisions.</p>
+          <h3 class="text-xs font-bold text-slate-900">Spot your patterns</h3>
+          <p class="text-[11px] text-slate-500">Notice how those traits show up in your decisions, your relationships, and the way you handle stress.</p>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-2">
           <div class="w-8 h-8 rounded-full bg-teal-50 text-teal-700 font-bold text-xs flex items-center justify-center mx-auto">5</div>
-          <h3 class="text-xs font-bold text-slate-900">Optional AI Report</h3>
-          <p class="text-[11px] text-slate-500">Unlock deep synthesis whenever you choose.</p>
+          <h3 class="text-xs font-bold text-slate-900">Get the deep report if you want it</h3>
+          <p class="text-[11px] text-slate-500">An AI-written synthesis of the whole picture, whenever you feel like going further.</p>
         </div>
       </div>
     </div>
@@ -466,10 +466,10 @@ const faqPageSchema = {
       <div class="text-center space-y-3 max-w-2xl mx-auto">
         <Badge variant="info" size="sm">Browse By Topic</Badge>
         <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          Explore Psychology Tests by Topic
+          Find the test that matches what's on your mind
         </h2>
         <p class="text-sm sm:text-base text-slate-600">
-          Find structured assessments across personality traits, relational styles, emotional awareness, and career preferences.
+          Start with whatever you're curious about — or stuck on — right now.
         </p>
       </div>
 
@@ -485,10 +485,10 @@ const faqPageSchema = {
             </div>
             <div class="space-y-1.5">
               <h3 class="text-lg font-bold text-slate-900 group-hover:text-teal-700 transition-colors">
-                Personality Tests
+                Personality tests
               </h3>
               <p class="text-xs text-slate-500 leading-relaxed">
-                Explore core personality traits, behavioral tendencies, intellectual curiosity, and decision-making preferences.
+                The big stuff: how open, organised, outgoing and steady you tend to be, and how you make decisions when it counts.
               </p>
             </div>
             <ul class="text-xs text-slate-600 space-y-1.5 pt-1 border-t border-slate-200/60">
@@ -501,7 +501,7 @@ const faqPageSchema = {
             href="/assessments/category/personality"
             class="text-xs font-bold text-teal-700 hover:text-teal-800 inline-flex items-center gap-1 pt-2"
           >
-            <span>Explore Personality Tests</span>
+            <span>Explore personality tests</span>
             <span>→</span>
           </a>
         </div>
@@ -517,10 +517,10 @@ const faqPageSchema = {
             </div>
             <div class="space-y-1.5">
               <h3 class="text-lg font-bold text-slate-900 group-hover:text-teal-700 transition-colors">
-                Relationship Tests
+                Relationship tests
               </h3>
               <p class="text-xs text-slate-500 leading-relaxed">
-                Explore communication patterns, adult attachment styles, emotional boundaries, and interpersonal compatibility.
+                How you bond, how you talk things through, and where your boundaries actually sit.
               </p>
             </div>
             <ul class="text-xs text-slate-600 space-y-1.5 pt-1 border-t border-slate-200/60">
@@ -533,7 +533,7 @@ const faqPageSchema = {
             href="/assessments/category/relationships"
             class="text-xs font-bold text-teal-700 hover:text-teal-800 inline-flex items-center gap-1 pt-2"
           >
-            <span>Explore Relationship Tests</span>
+            <span>Explore relationship tests</span>
             <span>→</span>
           </a>
         </div>
@@ -549,10 +549,10 @@ const faqPageSchema = {
             </div>
             <div class="space-y-1.5">
               <h3 class="text-lg font-bold text-slate-900 group-hover:text-teal-700 transition-colors">
-                Emotional Intelligence Tests
+                Emotional intelligence tests
               </h3>
               <p class="text-xs text-slate-500 leading-relaxed">
-                Examine emotional self-awareness, empathy, regulation during stress, and social perception.
+                How well you notice what you're feeling, read other people, and keep your cool when things get tense.
               </p>
             </div>
             <ul class="text-xs text-slate-600 space-y-1.5 pt-1 border-t border-slate-200/60">
@@ -565,7 +565,7 @@ const faqPageSchema = {
             href="/assessments/category/emotional-intelligence"
             class="text-xs font-bold text-teal-700 hover:text-teal-800 inline-flex items-center gap-1 pt-2"
           >
-            <span>Explore Emotional Intelligence</span>
+            <span>Explore emotional intelligence</span>
             <span>→</span>
           </a>
         </div>
@@ -584,7 +584,7 @@ const faqPageSchema = {
                 Career & Work Style
               </h3>
               <p class="text-xs text-slate-500 leading-relaxed">
-                Explore work motivation, leadership tendencies, collaboration styles, and task focus.
+                What drives you at work, how you lead, and how you like to work with other people.
               </p>
             </div>
             <ul class="text-xs text-slate-600 space-y-1.5 pt-1 border-t border-slate-200/60">
@@ -597,7 +597,7 @@ const faqPageSchema = {
             href="/assessments/category/career-work"
             class="text-xs font-bold text-teal-700 hover:text-teal-800 inline-flex items-center gap-1 pt-2"
           >
-            <span>Explore Career Tests</span>
+            <span>Explore career tests</span>
             <span>→</span>
           </a>
         </div>
@@ -616,7 +616,7 @@ const faqPageSchema = {
                 Self-Development & Resilience
               </h3>
               <p class="text-xs text-slate-500 leading-relaxed">
-                Reflect on resilience, assertiveness, motivation, cognitive flexibility, and personal boundaries.
+                Bouncing back, speaking up, staying motivated, and thinking flexibly when plans fall apart.
               </p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 pt-1 border-t border-slate-200/60">
@@ -630,7 +630,7 @@ const faqPageSchema = {
             href="/assessments/category/self-development"
             class="text-xs font-bold text-teal-700 hover:text-teal-800 inline-flex items-center gap-1 pt-2"
           >
-            <span>Explore Self-Development Tests</span>
+            <span>Explore self-development tests</span>
             <span>→</span>
           </a>
         </div>
@@ -645,17 +645,17 @@ const faqPageSchema = {
         <div class="space-y-2">
           <Badge variant="default" size="sm">Featured Tests</Badge>
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-            Popular Assessments
+            The tests people come back to
           </h2>
           <p class="text-xs sm:text-sm text-slate-500">
-            Real, structured self-assessments designed for thoughtful self-reflection.
+            Proper structured assessments — not five-question quizzes — built for honest self-reflection.
           </p>
         </div>
         <a
           href="/assessments"
           class="text-xs font-bold text-teal-700 hover:text-teal-800 inline-flex items-center gap-1"
         >
-          <span>View All Assessments</span>
+          <span>View all assessments</span>
           <span>→</span>
         </a>
       </div>
@@ -707,7 +707,7 @@ const faqPageSchema = {
       <div class="text-center space-y-3 max-w-2xl mx-auto">
         <Badge variant="info" size="sm">Simple Process</Badge>
         <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          How It Works
+          From first question to real insight, in four steps
         </h2>
         <p class="text-xs sm:text-sm text-slate-500">
           From first question to dimensional insight in four simple steps.
@@ -717,9 +717,9 @@ const faqPageSchema = {
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
           <span class="text-2xl font-black text-teal-600 font-mono">01</span>
-          <h3 class="text-sm font-bold text-slate-900">Choose an assessment</h3>
+          <h3 class="text-sm font-bold text-slate-900">Pick a test</h3>
           <p class="text-xs text-slate-500 leading-relaxed">
-            Select a topic in personality, relationships, career, or emotional intelligence that you are curious about.
+            Choose the topic you're curious about: personality, relationships, career, emotional intelligence.
           </p>
         </div>
 
@@ -727,23 +727,23 @@ const faqPageSchema = {
           <span class="text-2xl font-black text-teal-600 font-mono">02</span>
           <h3 class="text-sm font-bold text-slate-900">Answer honestly</h3>
           <p class="text-xs text-slate-500 leading-relaxed">
-            Respond to clear, focused statements on a simple 5-point scale at your own comfortable pace.
+            Rate clear, straightforward statements on a simple 5-point scale. Go with your gut — your first instinct is usually the honest one.
           </p>
         </div>
 
         <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
           <span class="text-2xl font-black text-teal-600 font-mono">03</span>
-          <h3 class="text-sm font-bold text-slate-900">See your results</h3>
+          <h3 class="text-sm font-bold text-slate-900">See your results straight away</h3>
           <p class="text-xs text-slate-500 leading-relaxed">
-            Instantly view your overall score and multi-dimensional breakdown for free without needing an account.
+            Your overall score and trait-by-trait breakdown appear instantly, free, with no account.
           </p>
         </div>
 
         <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
           <span class="text-2xl font-black text-teal-600 font-mono">04</span>
-          <h3 class="text-sm font-bold text-slate-900">Go deeper if you want</h3>
+          <h3 class="text-sm font-bold text-slate-900">Go deeper if you like</h3>
           <p class="text-xs text-slate-500 leading-relaxed">
-            Optionally unlock in-depth AI psychological narrative synthesis and vector PDF reports using one-time credits.
+            If you want the full story, unlock a detailed AI report and a PDF you can keep.
           </p>
         </div>
       </div>
@@ -760,7 +760,7 @@ const faqPageSchema = {
             Start Free. Decide Later.
           </h2>
           <p class="text-xs sm:text-sm text-teal-100 leading-relaxed max-w-xl">
-            You don't have to pay to take a test. You don't have to create an account before starting. Take an assessment, view your free basic result, and decide for yourself whether you want a deeper report.
+            You don't pay to take a test, and you don't need an account to start one. Finish it, look at your basic result, and then decide for yourself whether the deeper report is worth it.
           </p>
           <div class="pt-2">
             <a
@@ -774,13 +774,13 @@ const faqPageSchema = {
         </div>
 
         <div class="md:col-span-5 bg-white/10 backdrop-blur-xs rounded-3xl p-6 border border-white/15 space-y-3 text-xs">
-          <div class="font-bold text-teal-200 uppercase tracking-wider text-[10px]">What's Included Free</div>
+          <div class="font-bold text-teal-200 uppercase tracking-wider text-[10px]">What's free:</div>
           <ul class="space-y-2 text-slate-100">
-            <li class="flex items-center gap-2"><span>✓</span> 100% Free assessment completion</li>
-            <li class="flex items-center gap-2"><span>✓</span> Instant score calculation & percentiles</li>
-            <li class="flex items-center gap-2"><span>✓</span> Dimensional breakdown visualization</li>
-            <li class="flex items-center gap-2"><span>✓</span> Basic psychological summary</li>
-            <li class="flex items-center gap-2 text-teal-200"><span>•</span> Optional: In-depth AI Dossier ({reportCost} credits)</li>
+            <li class="flex items-center gap-2"><span>✓</span> Taking any assessment, start to finish — free</li>
+            <li class="flex items-center gap-2"><span>✓</span> Instant scores and percentiles</li>
+            <li class="flex items-center gap-2"><span>✓</span> A visual breakdown of your traits</li>
+            <li class="flex items-center gap-2"><span>✓</span> A short written summary of your result</li>
+            <li class="flex items-center gap-2 text-teal-200"><span>•</span> Optional: the in-depth AI dossier ({reportCost} credits)</li>
           </ul>
         </div>
       </div>
@@ -793,10 +793,10 @@ const faqPageSchema = {
       <div class="text-center space-y-3 max-w-2xl mx-auto">
         <Badge variant="default" size="sm">Optional In-Depth Layer</Badge>
         <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          Want to Go Beyond the Score?
+          Want more than just the score?
         </h2>
         <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-          Your free basic result gives you the essential foundation. A detailed report looks closer at your dimensions, cross-pattern synthesis, strengths, blind spots, and communication style.
+          Your free result gives you the essentials. The detailed report goes further — it looks at how your traits combine, where your blind spots might be, and how you tend to communicate. Then it puts it all together in one readable story.
         </p>
       </div>
 
@@ -804,8 +804,8 @@ const faqPageSchema = {
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <div class="p-6 rounded-3xl border border-slate-200 bg-slate-50/50 space-y-3 text-center">
           <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Starter</span>
-          <div class="text-3xl font-black text-slate-900 font-mono">$4 <span class="text-xs font-normal text-slate-400">USD</span></div>
-          <div class="text-xs font-bold text-teal-700">20 Credits • Up to 4 reports</div>
+          <div class="text-3xl font-black text-slate-900 font-mono">$4</div>
+          <div class="text-xs font-bold text-teal-700">20 credits · Up to 4 reports</div>
           <p class="text-[11px] text-slate-500">One-time payment. Credits never expire.</p>
         </div>
 
@@ -814,15 +814,15 @@ const faqPageSchema = {
             Most Popular
           </div>
           <span class="text-[10px] font-bold uppercase tracking-wider text-teal-300">Growth</span>
-          <div class="text-3xl font-black text-white font-mono">$9 <span class="text-xs font-normal text-teal-200">USD</span></div>
-          <div class="text-xs font-bold text-teal-300">50 Credits • Up to 10 reports</div>
+          <div class="text-3xl font-black text-white font-mono">$9</div>
+          <div class="text-xs font-bold text-teal-300">50 credits · Up to 10 reports</div>
           <p class="text-[11px] text-teal-100/80">One-time payment. Credits never expire.</p>
         </div>
 
         <div class="p-6 rounded-3xl border border-slate-200 bg-slate-50/50 space-y-3 text-center">
           <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Pro</span>
-          <div class="text-3xl font-black text-slate-900 font-mono">$19 <span class="text-xs font-normal text-slate-400">USD</span></div>
-          <div class="text-xs font-bold text-teal-700">120 Credits • Up to 24 reports</div>
+          <div class="text-3xl font-black text-slate-900 font-mono">$19</div>
+          <div class="text-xs font-bold text-teal-700">120 credits · Up to 24 reports</div>
           <p class="text-[11px] text-slate-500">One-time payment. Credits never expire.</p>
         </div>
       </div>
@@ -847,23 +847,23 @@ const faqPageSchema = {
         <div class="lg:col-span-6 space-y-5">
           <Badge variant="info" size="sm">Dimensional Depth</Badge>
           <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Your Score Is Only the Starting Point
+            One number never tells the whole story
           </h2>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            A single number rarely captures how human personality works. PsychologyCalculator.com breaks assessments down into their constituent dimensions so you can see where your tendencies are stronger, balanced, or less prominent.
+            Personality doesn't fit in a single score. That's why every result is split into its separate dimensions — so you can see clearly where you're strong, where you're balanced, and where you're still growing.
           </p>
           <div class="space-y-2.5 text-xs text-slate-600 pt-2">
             <div class="flex items-start gap-2">
               <span class="text-teal-600 font-bold">✓</span>
-              <span><strong>Nuance over labels:</strong> Understand specific traits rather than fitting into a rigid four-letter box.</span>
+              <span><strong>Nuance over labels.</strong> Understand the specific traits behind the score, instead of squeezing yourself into a neat little box.</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-teal-600 font-bold">✓</span>
-              <span><strong>Cross-dimension patterns:</strong> Observe how high curiosity combined with balanced focus shapes creative problem solving.</span>
+              <span><strong>Patterns across traits.</strong> High curiosity plus steady focus, for example, often shows up as creative problem-solving. The report shows you connections like that.</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-teal-600 font-bold">✓</span>
-              <span><strong>Constructive language:</strong> Thoughtful, non-diagnostic observations designed to encourage self-reflection.</span>
+              <span><strong>Language that helps, not judges.</strong> Every observation is written to encourage reflection — never to diagnose or label you.</span>
             </div>
           </div>
         </div>
@@ -873,15 +873,15 @@ const faqPageSchema = {
           <div class="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8 space-y-6">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <span class="px-2 py-0.5 text-[9px] font-black uppercase tracking-wider bg-slate-100 text-slate-700 rounded-md">
-                EXAMPLE RESULT
+                Example result
               </span>
-              <span class="text-[10px] text-slate-400 font-mono">Profile Synthesis</span>
+              <span class="text-[10px] text-slate-400 font-mono">Profile summary</span>
             </div>
 
             <div class="space-y-4">
               <div class="flex items-baseline justify-between">
                 <div>
-                  <span class="text-[10px] uppercase font-bold text-slate-400">Overall Alignment</span>
+                  <span class="text-[10px] uppercase font-bold text-slate-400">Overall:</span>
                   <div class="text-2xl font-black text-slate-900 font-mono">78%</div>
                 </div>
                 <Badge variant="success" size="sm">High Intellectual Curiosity</Badge>
@@ -911,7 +911,7 @@ const faqPageSchema = {
 
                 <div class="space-y-1">
                   <div class="flex justify-between text-xs font-semibold text-slate-700">
-                    <span>Novelty Seeking</span>
+                    <span>Novelty-seeking</span>
                     <span class="text-teal-700 font-mono">71%</span>
                   </div>
                   <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden">
@@ -921,7 +921,7 @@ const faqPageSchema = {
 
                 <div class="space-y-1">
                   <div class="flex justify-between text-xs font-semibold text-slate-700">
-                    <span>Perspective Flexibility</span>
+                    <span>Flexible thinking</span>
                     <span class="text-teal-700 font-mono">79%</span>
                   </div>
                   <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden">
@@ -932,9 +932,9 @@ const faqPageSchema = {
 
               <!-- Interpretive Callout -->
               <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-100 space-y-1 text-xs">
-                <span class="font-bold text-slate-800 block text-[11px]">What this may suggest:</span>
+                <span class="font-bold text-slate-800 block text-[11px]">What this might mean:</span>
                 <p class="text-slate-600 leading-relaxed text-[11px]">
-                  Your responses indicate an active preference for exploring unfamiliar concepts, conceptual thinking, and open-minded inquiry when evaluating everyday challenges.
+                  Your answers point to a real appetite for unfamiliar ideas — you like turning concepts over in your head and looking at everyday problems from a fresh angle.
                 </p>
               </div>
             </div>
@@ -950,32 +950,32 @@ const faqPageSchema = {
       <div class="text-center space-y-3 max-w-2xl mx-auto">
         <Badge variant="default" size="sm">Privacy & Security</Badge>
         <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-          Your Results Are Personal
+          Your results are personal. We treat them that way.
         </h2>
         <p class="text-xs sm:text-sm text-slate-500">
-          We treat assessment answers with the respect and boundaries personal reflection deserves.
+          A personality test asks honest questions. The answers deserve the same respect you'd give a private conversation.
         </p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
         <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-          <span class="font-bold text-slate-900 block">You own your data</span>
-          <p class="text-slate-500 leading-relaxed">Your results belong to you. Personal dossiers require user authorization to view.</p>
+          <span class="font-bold text-slate-900 block">You own your data.</span>
+          <p class="text-slate-500 leading-relaxed">Your results belong to you. Nobody else can view your personal report without your say-so.</p>
         </div>
 
         <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-          <span class="font-bold text-slate-900 block">No public exposure</span>
-          <p class="text-slate-500 leading-relaxed">Public assessment catalog pages never expose user responses or private result data.</p>
+          <span class="font-bold text-slate-900 block">Nothing public, ever.</span>
+          <p class="text-slate-500 leading-relaxed">Public pages never show anyone's answers or private results.</p>
         </div>
 
         <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-          <span class="font-bold text-slate-900 block">Never indexed</span>
-          <p class="text-slate-500 leading-relaxed">Personal result and report pages contain strict noindex tags for search engines.</p>
+          <span class="font-bold text-slate-900 block">Never indexed.</span>
+          <p class="text-slate-500 leading-relaxed">Personal result and report pages carry strict noindex tags, so search engines don't pick them up.</p>
         </div>
 
         <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-          <span class="font-bold text-slate-900 block">Encrypted billing</span>
-          <p class="text-slate-500 leading-relaxed">Payments are processed securely via Lemon Squeezy Merchant of Record.</p>
+          <span class="font-bold text-slate-900 block">Payments are encrypted.</span>
+          <p class="text-slate-500 leading-relaxed">Checkout is handled securely through Lemon Squeezy, our merchant of record.</p>
         </div>
       </div>
     </div>
@@ -987,7 +987,7 @@ const faqPageSchema = {
       <div class="text-center space-y-3 max-w-2xl mx-auto">
         <Badge variant="info" size="sm">Community</Badge>
         <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-          Who Uses PsychologyCalculator.com?
+          Made for anyone who wants to understand themselves a bit better
         </h2>
         <p class="text-xs sm:text-sm text-slate-500">
           Designed for anyone seeking structured, grounded self-reflection.
@@ -997,38 +997,38 @@ const faqPageSchema = {
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-xs">
         <div class="p-5 bg-white rounded-2xl border border-slate-200/80 space-y-1.5">
           <div class="text-lg">🧭</div>
-          <h3 class="font-bold text-slate-900">Curious Individuals</h3>
-          <p class="text-slate-500 leading-relaxed">People who want to understand their personality traits, tendencies, and natural motivations.</p>
+          <h3 class="font-bold text-slate-900">The curious</h3>
+          <p class="text-slate-500 leading-relaxed">You just want to know how you tick: your traits, your habits, what motivates you.</p>
         </div>
 
         <div class="p-5 bg-white rounded-2xl border border-slate-200/80 space-y-1.5">
           <div class="text-lg">💬</div>
-          <h3 class="font-bold text-slate-900">Partners & Couples</h3>
-          <p class="text-slate-500 leading-relaxed">Couples exploring adult attachment styles, communication tendencies, and emotional boundaries.</p>
+          <h3 class="font-bold text-slate-900">Couples</h3>
+          <p class="text-slate-500 leading-relaxed">You're figuring out attachment styles, communication habits and boundaries together.</p>
         </div>
 
         <div class="p-5 bg-white rounded-2xl border border-slate-200/80 space-y-1.5">
           <div class="text-lg">📚</div>
-          <h3 class="font-bold text-slate-900">Students & Learners</h3>
-          <p class="text-slate-500 leading-relaxed">Learners studying psychometric frameworks and cognitive styles for academic or personal interest.</p>
+          <h3 class="font-bold text-slate-900">Students & learners</h3>
+          <p class="text-slate-500 leading-relaxed">You're studying how personality works, or just want a sharper picture of your own mind.</p>
         </div>
 
         <div class="p-5 bg-white rounded-2xl border border-slate-200/80 space-y-1.5">
           <div class="text-lg">💼</div>
-          <h3 class="font-bold text-slate-900">Professionals & Leaders</h3>
-          <p class="text-slate-500 leading-relaxed">Professionals reflecting on leadership styles, workplace communication, and collaboration patterns.</p>
+          <h3 class="font-bold text-slate-900">Professionals & leaders</h3>
+          <p class="text-slate-500 leading-relaxed">You're reflecting on how you lead, communicate and work with a team.</p>
         </div>
 
         <div class="p-5 bg-white rounded-2xl border border-slate-200/80 space-y-1.5">
           <div class="text-lg">🌱</div>
-          <h3 class="font-bold text-slate-900">Self-Development Seekers</h3>
-          <p class="text-slate-500 leading-relaxed">Individuals working on emotional intelligence, stress resilience, and self-awareness.</p>
+          <h3 class="font-bold text-slate-900">People working on themselves</h3>
+          <p class="text-slate-500 leading-relaxed">Emotional intelligence, resilience, self-awareness: the slow, useful work.</p>
         </div>
 
         <div class="p-5 bg-white rounded-2xl border border-slate-200/80 space-y-1.5">
           <div class="text-lg">💡</div>
-          <h3 class="font-bold text-slate-900">Reflective Thinkers</h3>
-          <p class="text-slate-500 leading-relaxed">Anyone who appreciates structured questions that prompt meaningful self-examination.</p>
+          <h3 class="font-bold text-slate-900">Deep thinkers</h3>
+          <p class="text-slate-500 leading-relaxed">You like questions that actually make you stop and think.</p>
         </div>
       </div>
     </div>
@@ -1040,7 +1040,7 @@ const faqPageSchema = {
       <div class="text-center space-y-3 max-w-2xl mx-auto">
         <Badge variant="default" size="sm">Questions & Answers</Badge>
         <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          Frequently Asked Questions
+          Questions people usually ask
         </h2>
         <p class="text-xs sm:text-sm text-slate-500">
           Everything you need to know about taking tests, viewing results, and detailed reports.
@@ -1066,7 +1066,7 @@ const faqPageSchema = {
   <!-- 13. Educational Disclaimer Banner -->
   <section class="py-6 bg-slate-100 border-b border-slate-200">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-[11px] text-slate-500 leading-relaxed">
-      <strong class="text-slate-700">Educational & Self-Reflection Notice:</strong> PsychologyCalculator.com provides self-assessments for educational and personal reflection purposes. Results are not a clinical psychological or psychiatric diagnosis and should not replace advice from a qualified mental health professional.
+      <strong class="text-slate-700">Important note:</strong> PsychologyCalculator.com offers self-assessments for education and personal reflection. The results are not a clinical, psychological or psychiatric diagnosis, and they are no substitute for advice from a qualified mental health professional.
     </div>
   </section>
 
@@ -1074,10 +1074,10 @@ const faqPageSchema = {
   <section class="py-16 sm:py-24 bg-gradient-to-b from-slate-50 to-white text-center">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       <h2 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
-        Ready to Explore Your Results?
+        Ready to see what your answers say?
       </h2>
       <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto">
-        Choose an assessment, answer at your own pace, and see what your responses reveal about your patterns, strengths, and preferences.
+        Pick a test, answer at your own pace, and find out what your patterns, strengths and preferences look like laid out clearly.
       </p>
       <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
         <a
