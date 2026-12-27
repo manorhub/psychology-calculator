@@ -274,7 +274,7 @@ export const landingTranslations: Record<SupportedLocale, LandingTranslations> =
         { title: 'You own your data.', desc: 'Your results belong to you. Nobody else can view your personal report without your say-so.' },
         { title: 'Nothing public, ever.', desc: 'Public pages never show anyone\'s answers or private results.' },
         { title: 'Never indexed.', desc: 'Personal result and report pages carry strict noindex tags, so search engines don\'t pick them up.' },
-        { title: 'Payments are encrypted.', desc: 'Checkout is handled securely through Lemon Squeezy, our merchant of record.' }
+        { title: 'Payments are encrypted.', desc: 'Checkout is handled securely through Dodo Payments, our merchant of record.' }
       ]
     },
     whoFor: {
@@ -472,7 +472,7 @@ export const landingTranslations: Record<SupportedLocale, LandingTranslations> =
         { title: 'Tú controlas tus datos.', desc: 'Tus resultados son tuyos. Nadie más puede ver tu informe personal sin tu permiso.' },
         { title: 'Nada público, jamás.', desc: 'Las páginas públicas nunca muestran las respuestas ni los resultados privados de nadie.' },
         { title: 'Nunca indexados.', desc: 'Las páginas personales de resultados llevan etiquetas noindex estrictas, así que los buscadores no las recogen.' },
-        { title: 'Pagos cifrados.', desc: 'El pago se procesa de forma segura a través de Lemon Squeezy, nuestro comerciante oficial.' }
+        { title: 'Pagos cifrados.', desc: 'El pago se procesa de forma segura a través de Dodo Payments, nuestro comerciante oficial.' }
       ]
     },
     whoFor: {
@@ -670,7 +670,7 @@ export const landingTranslations: Record<SupportedLocale, LandingTranslations> =
         { title: 'डेटा पर आपका अधिकार।', desc: 'आपके परिणाम सिर्फ़ आपके हैं। आपकी अनुमति के बिना कोई और आपकी व्यक्तिगत रिपोर्ट नहीं देख सकता।' },
         { title: 'कभी कुछ सार्वजनिक नहीं।', desc: 'पब्लिक पेजों पर कभी किसी के जवाब या निजी परिणाम नहीं दिखाए जाते।' },
         { title: 'सर्च इंजन से सुरक्षित।', desc: 'व्यक्तिगत परिणाम पेजों पर सख्त नो-इंडेक्स टैग लगे होते हैं, ताकि सर्च इंजन उन्हें न उठाएँ।' },
-        { title: 'सुरक्षित भुगतान।', desc: 'भुगतान Lemon Squeezy के ज़रिए सुरक्षित रूप से होता है।' }
+        { title: 'सुरक्षित भुगतान।', desc: 'भुगतान Dodo Payments के ज़रिए सुरक्षित रूप से होता है।' }
       ]
     },
     whoFor: {
@@ -868,7 +868,7 @@ export const landingTranslations: Record<SupportedLocale, LandingTranslations> =
         { title: 'Vous maîtrisez vos données.', desc: 'Vos résultats vous appartiennent. Personne d\'autre ne peut consulter votre rapport personnel sans votre accord.' },
         { title: 'Rien de public, jamais.', desc: 'Les pages publiques ne montrent jamais les réponses ni les résultats privés de qui que ce soit.' },
         { title: 'Jamais indexés.', desc: 'Les pages personnelles de résultats portent des balises noindex strictes, pour que les moteurs de recherche ne les reprennent pas.' },
-        { title: 'Paiements chiffrés.', desc: 'Le paiement est traité en toute sécurité via Lemon Squeezy, notre marchand officiel.' }
+        { title: 'Paiements chiffrés.', desc: 'Le paiement est traité en toute sécurité via Dodo Payments, notre marchand officiel.' }
       ]
     },
     whoFor: {
@@ -1065,7 +1065,7 @@ export const landingTranslations: Record<SupportedLocale, LandingTranslations> =
         { title: 'Sie haben die Kontrolle über Ihre Daten.', desc: 'Ihre Ergebnisse gehören Ihnen. Niemand sonst kann Ihren persönlichen Bericht ohne Ihr Einverständnis einsehen.' },
         { title: 'Nichts Öffentliches, niemals.', desc: 'Öffentliche Seiten zeigen niemals Antworten oder private Ergebnisse von irgendjemandem.' },
         { title: 'Niemals indexiert.', desc: 'Persönliche Ergebnis- und Berichtsseiten tragen strenge Noindex-Tags, damit Suchmaschinen sie nicht erfassen.' },
-        { title: 'Sichere Zahlung.', desc: 'Die Zahlung läuft verschlüsselt über Lemon Squeezy, unseren Merchant of Record.' }
+        { title: 'Sichere Zahlung.', desc: 'Die Zahlung läuft verschlüsselt über Dodo Payments, unseren Merchant of Record.' }
       ]
     },
     whoFor: {
@@ -1262,7 +1262,7 @@ export const landingTranslations: Record<SupportedLocale, LandingTranslations> =
         { title: 'Você controla seus dados.', desc: 'Seus resultados são seus. Ninguém mais pode ver seu relatório pessoal sem a sua permissão.' },
         { title: 'Nada público, nunca.', desc: 'As páginas públicas nunca mostram as respostas nem os resultados privados de ninguém.' },
         { title: 'Nunca indexado.', desc: 'As páginas pessoais de resultado levam tags noindex rigorosas, então os buscadores não pegam elas.' },
-        { title: 'Pagamento criptografado.', desc: 'O pagamento é processado com segurança pela Lemon Squeezy, nossa comerciante oficial.' }
+        { title: 'Pagamento criptografado.', desc: 'O pagamento é processado com segurança pelo Dodo Payments, nosso comerciante oficial.' }
       ]
     },
     whoFor: {

@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
-import { PlanService } from '@/services/billing/plan.service';
 import { LemonSqueezyService } from '@/services/billing/lemon-squeezy.service';
+import { DodoPaymentsService } from '@/services/billing/dodo-payments.service';
 import { formatErrorResponse, UnauthorizedError, ValidationError, NotFoundError } from '@/lib/errors';
 import { executeQuery } from '@/lib/db/query';
 
@@ -10,17 +10,27 @@ export const POST: APIRoute = async ({ request, locals, url }) => {
   try {
     const user = locals.user;
     if (!user) {
-      throw new UnauthorizedError('Authentication required to start subscription checkout');
+      throw new UnauthorizedError('Authentication required to start checkout');
     }
 
     const env = locals.runtime?.env;
     const db = env?.DB || null;
 
-    // Check if Lemon Squeezy is enabled
+    // Active gateway is chosen in Admin → Settings (payment_provider).
+    // Default stays Lemon Squeezy until Dodo Payments is configured + selected.
     const settings = await executeQuery<{ key: string; value: string }>(
       db as any,
-      'SELECT key, value FROM site_settings WHERE key IN (?, ?, ?, ?)',
-      ['lemon_squeezy_enabled', 'lemon_squeezy_api_key', 'lemon_squeezy_store_id', 'lemon_squeezy_mode']
+      'SELECT key, value FROM site_settings WHERE key IN (?, ?, ?, ?, ?, ?, ?, ?)',
+      [
+        'payment_provider',
+        'lemon_squeezy_enabled',
+        'lemon_squeezy_api_key',
+        'lemon_squeezy_store_id',
+        'lemon_squeezy_mode',
+        'dodo_api_key',
+        'dodo_mode',
+        'dodo_enabled'
+      ]
     );
 
     const configMap: Record<string, string> = {};
@@ -28,8 +38,13 @@ export const POST: APIRoute = async ({ request, locals, url }) => {
       configMap[s.key] = s.value;
     }
 
-    if (configMap.lemon_squeezy_enabled === 'false') {
-      throw new ValidationError('Subscription purchases are currently paused for system maintenance');
+    const provider = configMap.payment_provider === 'dodopayments' ? 'dodopayments' : 'lemon_squeezy';
+
+    if (provider === 'lemon_squeezy' && configMap.lemon_squeezy_enabled === 'false') {
+      throw new ValidationError('Purchases are currently paused for system maintenance');
+    }
+    if (provider === 'dodopayments' && configMap.dodo_enabled === 'false') {
+      throw new ValidationError('Purchases are currently paused for system maintenance');
     }
 
     const body = (await request.json().catch(() => ({}))) as {
@@ -45,11 +60,11 @@ export const POST: APIRoute = async ({ request, locals, url }) => {
     const { CreditService } = await import('@/services/credit.service');
     const creditService = new CreditService(db as any);
 
-    let creditPkg = targetPkgId
+    let creditPkg: any = targetPkgId
       ? await creditService.getPackageById(targetPkgId)
       : targetPkgSlug
-      ? await creditService.getPackageBySlug(targetPkgSlug)
-      : null;
+        ? await creditService.getPackageBySlug(targetPkgSlug)
+        : null;
 
     if (!creditPkg) {
       const activePackages = await creditService.getPackages(true);
@@ -60,24 +75,46 @@ export const POST: APIRoute = async ({ request, locals, url }) => {
       throw new NotFoundError('Selected credit package does not exist or is currently inactive');
     }
 
-    const lsService = new LemonSqueezyService({
-      apiKey: configMap.lemon_squeezy_api_key,
-      storeId: configMap.lemon_squeezy_store_id,
-      mode: (configMap.lemon_squeezy_mode as any) || 'test'
-    });
-
     const origin = url.origin;
-    const variantId = creditPkg.lemon_squeezy_variant_id || 'var_credits_20';
+    const successUrl = `${origin}/dashboard/credits?status=success`;
+    const cancelUrl = `${origin}/pricing?status=cancelled`;
 
-    const checkoutResult = await lsService.createCheckout({
-      variantId,
-      userEmail: user.email,
-      userName: user.profile?.displayName || undefined,
-      userId: user.id,
-      planId: creditPkg.id,
-      successUrl: `${origin}/dashboard/credits?status=success`,
-      cancelUrl: `${origin}/pricing?status=cancelled`
-    });
+    let checkoutResult: { checkoutUrl: string };
+
+    if (provider === 'dodopayments') {
+      const mode = configMap.dodo_mode === 'live' ? 'live' : 'test';
+      const dodoService = new DodoPaymentsService({
+        apiKey: configMap.dodo_api_key || (env as any)?.DODO_PAYMENTS_API_KEY,
+        mode
+      });
+
+      checkoutResult = await dodoService.createCheckout({
+        productId:
+          (mode === 'live' ? creditPkg.dodo_product_id_live : creditPkg.dodo_product_id_test) || '',
+        userEmail: user.email,
+        userName: user.profile?.displayName || undefined,
+        userId: user.id,
+        packageId: creditPkg.id,
+        successUrl,
+        cancelUrl
+      });
+    } else {
+      const lsService = new LemonSqueezyService({
+        apiKey: configMap.lemon_squeezy_api_key,
+        storeId: configMap.lemon_squeezy_store_id,
+        mode: (configMap.lemon_squeezy_mode as any) || 'test'
+      });
+
+      checkoutResult = await lsService.createCheckout({
+        variantId: creditPkg.lemon_squeezy_variant_id || 'var_credits_20',
+        userEmail: user.email,
+        userName: user.profile?.displayName || undefined,
+        userId: user.id,
+        planId: creditPkg.id,
+        successUrl,
+        cancelUrl
+      });
+    }
 
     return new Response(
       JSON.stringify({

@@ -2,6 +2,7 @@ import type { D1Database } from '@cloudflare/workers-types';
 import { BaseService } from '../base.service';
 import { executeQuery, executeMutation, fetchFirst } from '@/lib/db/query';
 import { LemonSqueezyService } from './lemon-squeezy.service';
+import { DodoPaymentsService } from './dodo-payments.service';
 import { SubscriptionService } from './subscription.service';
 import type { WebhookEventRow } from '@/types/database';
 import { UnauthorizedError, ValidationError } from '@/lib/errors';
@@ -9,12 +10,14 @@ import { UnauthorizedError, ValidationError } from '@/lib/errors';
 export class WebhookService extends BaseService {
   private readonly db: D1Database | null;
   private readonly lemonSqueezyService: LemonSqueezyService;
+  private readonly dodoPaymentsService: DodoPaymentsService;
   private readonly subscriptionService: SubscriptionService;
 
-  constructor(db: D1Database | null, lsService?: LemonSqueezyService) {
+  constructor(db: D1Database | null, lsService?: LemonSqueezyService, dodoService?: DodoPaymentsService) {
     super('WebhookService');
     this.db = db;
     this.lemonSqueezyService = lsService || new LemonSqueezyService();
+    this.dodoPaymentsService = dodoService || new DodoPaymentsService();
     this.subscriptionService = new SubscriptionService(db, this.lemonSqueezyService);
   }
 
@@ -103,6 +106,89 @@ export class WebhookService extends BaseService {
       return { status: 'processed', eventId, eventName };
     } catch (err: any) {
       this.logger.error('Failed to process webhook event payload', { eventId, eventName }, err);
+      await executeMutation(
+        this.db,
+        `UPDATE webhook_events SET status = 'failed', error_message = ? WHERE id = ?`,
+        [err.message || 'Webhook processing failed', logId]
+      );
+      throw err;
+    }
+  }
+
+  /**
+   * Ingests, verifies (Standard Webhooks), and idempotently processes
+   * Dodo Payments webhooks. The webhook-id header is the idempotency key
+   * (retries reuse it); the body envelope is { business_id, type, data }.
+   */
+  public async processDodoWebhook(
+    rawBody: string,
+    headers: { id: string | null; timestamp: string | null; signature: string | null }
+  ): Promise<{ status: 'processed' | 'duplicate' | 'ignored'; eventId: string; eventName: string }> {
+    if (!this.db) throw new Error('Database unavailable');
+
+    const isValidSignature = await this.dodoPaymentsService.verifyWebhookSignature(
+      rawBody,
+      headers.id,
+      headers.timestamp,
+      headers.signature
+    );
+
+    if (!isValidSignature) {
+      this.logger.warn('Received unverified or forged Dodo Payments webhook');
+      throw new UnauthorizedError('Invalid Dodo Payments webhook signature');
+    }
+
+    let payload: any;
+    try {
+      payload = JSON.parse(rawBody);
+    } catch {
+      throw new ValidationError('Malformed webhook JSON payload');
+    }
+
+    const eventName = payload.type || 'unknown_event';
+    const eventId = String(headers.id || `${eventName}_${Date.now()}`);
+
+    this.logger.info('Processing verified Dodo webhook event', { eventName, eventId });
+
+    const existingEvent = await fetchFirst<WebhookEventRow>(
+      this.db,
+      'SELECT * FROM webhook_events WHERE event_id = ?',
+      [eventId]
+    );
+
+    if (existingEvent && existingEvent.status === 'processed') {
+      this.logger.info('Duplicate Dodo webhook event ignored (already processed)', { eventId, eventName });
+      return { status: 'duplicate', eventId, eventName };
+    }
+
+    const logId = existingEvent ? existingEvent.id : crypto.randomUUID();
+    if (!existingEvent) {
+      await executeMutation(
+        this.db,
+        `INSERT INTO webhook_events (
+           id, event_id, event_name, provider, payload, status, created_at
+         ) VALUES (?, ?, ?, 'dodopayments', ?, 'pending', CURRENT_TIMESTAMP)`,
+        [logId, eventId, eventName, rawBody]
+      );
+    }
+
+    try {
+      const handledEvents = ['payment.succeeded', 'payment.failed', 'refund.succeeded'];
+      if (handledEvents.includes(eventName)) {
+        await this.subscriptionService.handleDodoPaymentEvent(eventName, payload.data || {});
+      } else {
+        this.logger.info('Ignored unhandled Dodo event type', { eventName });
+      }
+
+      await executeMutation(
+        this.db,
+        `UPDATE webhook_events SET status = 'processed', processed_at = CURRENT_TIMESTAMP WHERE id = ?`,
+        [logId]
+      );
+
+      return { status: 'processed', eventId, eventName };
+    } catch (err: any) {
+      this.logger.error('Failed to process Dodo webhook event payload', { eventId, eventName }, err);
       await executeMutation(
         this.db,
         `UPDATE webhook_events SET status = 'failed', error_message = ? WHERE id = ?`,

@@ -356,6 +356,137 @@ export class SubscriptionService extends BaseService {
   }
 
   /**
+   * Processes a verified Dodo Payments webhook event for one-time credits.
+   * Events: payment.succeeded (grant), refund.succeeded (deduct),
+   * payment.failed (record only). Idempotent on provider_order_id
+   * (= Dodo payment_id), so webhook retries never double-grant.
+   */
+  public async handleDodoPaymentEvent(eventType: string, data: any): Promise<boolean> {
+    if (!this.db) return false;
+
+    const paymentId = String(data.payment_id || '');
+    if (!paymentId) {
+      this.logger.warn('Dodo webhook event without payment_id', { eventType });
+      return false;
+    }
+
+    const metadata = data.metadata || {};
+    const userEmail = data.customer?.email || null;
+    const totalAmount = (data.total_amount ?? data.amount ?? 0) / 100;
+    const currency = data.currency || 'USD';
+    const productId = data.product_cart?.[0]?.product_id || data.product_id || null;
+
+    let userId: string | null = metadata.user_id || null;
+    const packageId: string | null = metadata.package_id || null;
+
+    if (!userId && userEmail) {
+      const user = await fetchFirst<{ id: string }>(this.db, 'SELECT id FROM users WHERE email = ?', [userEmail]);
+      if (user) userId = user.id;
+    }
+
+    if (!userId) {
+      this.logger.warn('Could not map Dodo payment event to user ID', { paymentId, userEmail, eventType });
+      return false;
+    }
+
+    // Resolve the credit package: metadata first, then linked Dodo product
+    let creditPackage = packageId ? await this.creditService.getPackageById(packageId) : null;
+    if (!creditPackage && productId) {
+      creditPackage = await fetchFirst<any>(
+        this.db,
+        'SELECT * FROM credit_packages WHERE dodo_product_id_test = ? OR dodo_product_id_live = ? LIMIT 1',
+        [productId, productId]
+      );
+    }
+    const creditsToGrant = creditPackage?.credits || 20;
+
+    const existingOrder = await fetchFirst<any>(
+      this.db,
+      'SELECT * FROM orders WHERE provider_order_id = ?',
+      [paymentId]
+    );
+
+    if (eventType === 'payment.succeeded' && !existingOrder) {
+      const orderDbId = crypto.randomUUID();
+      await executeMutation(
+        this.db,
+        `INSERT INTO orders (
+           id, user_id, provider, provider_order_id, package_id, product_id,
+           amount, currency, status, credits_granted, created_at, updated_at
+         ) VALUES (?, ?, 'dodopayments', ?, ?, ?, ?, ?, 'paid', ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)`,
+        [
+          orderDbId,
+          userId,
+          paymentId,
+          creditPackage?.id || null,
+          productId,
+          totalAmount,
+          currency,
+          creditsToGrant
+        ]
+      );
+
+      await this.creditService.addCredits(
+        userId,
+        creditsToGrant,
+        'purchase',
+        `Purchased ${creditsToGrant} AI Report Credits (Dodo Payment ${paymentId})`,
+        paymentId,
+        'order'
+      );
+
+      this.logger.info('Granted one-time credits from Dodo payment', {
+        userId,
+        paymentId,
+        credits: creditsToGrant
+      });
+    } else if (eventType === 'refund.succeeded' && existingOrder && existingOrder.status !== 'refunded') {
+      await executeMutation(
+        this.db,
+        `UPDATE orders SET status = 'refunded', updated_at = CURRENT_TIMESTAMP WHERE provider_order_id = ?`,
+        [paymentId]
+      );
+
+      const wallet = await this.creditService.getUserWallet(userId);
+      const creditsToDeduct = Math.min(wallet.balance, existingOrder.credits_granted || creditsToGrant);
+      if (creditsToDeduct > 0) {
+        await this.creditService.addCredits(
+          userId,
+          -creditsToDeduct,
+          'refund',
+          `Refund for Dodo payment ${paymentId} (-${creditsToDeduct} credits)`,
+          paymentId,
+          'order'
+        );
+      }
+      this.logger.info('Processed Dodo refund in ledger', { userId, paymentId, refundedCredits: creditsToDeduct });
+    } else if (eventType === 'payment.failed') {
+      this.logger.info('Dodo payment failed (no credits granted)', { userId, paymentId });
+    }
+
+    // Mirror into legacy payments table so admin billing views stay complete.
+    // lemon_squeezy_order_id column holds the provider order/payment id.
+    const status =
+      eventType === 'payment.succeeded'
+        ? 'paid'
+        : eventType === 'refund.succeeded'
+          ? 'refunded'
+          : 'failed';
+    await executeMutation(
+      this.db,
+      `INSERT INTO payments (
+         id, user_id, lemon_squeezy_order_id, amount, currency, status, updated_at
+       ) VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+       ON CONFLICT(lemon_squeezy_order_id) DO UPDATE SET
+         status = excluded.status,
+         updated_at = CURRENT_TIMESTAMP`,
+      [crypto.randomUUID(), userId, paymentId, totalAmount, currency, status]
+    );
+
+    return true;
+  }
+
+  /**
    * Cancels user subscription (marks cancel_at_period_end)
    */
   public async cancelUserSubscription(userId: string): Promise<boolean> {
