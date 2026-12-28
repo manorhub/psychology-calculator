@@ -23,6 +23,13 @@ for (const s of settingRows) {
   settings[s.key] = s.value;
 }
 
+const creditPackages = db
+  ? await executeQuery<any>(db, 'SELECT slug, name, price, credits, dodo_product_id_test, dodo_product_id_live FROM credit_packages WHERE is_active = 1 ORDER BY sort_order ASC')
+  : [];
+
+const activeProvider = settings.payment_provider === 'dodopayments' ? 'dodopayments' : 'lemon_squeezy';
+const dodoMode = settings.dodo_mode === 'live' ? 'live' : 'test';
+
 const activeSubsCount = subscriptions.filter((s) => s.status === 'active' || s.status === 'on_trial').length;
 const totalRevenue = transactions.filter((t) => t.status === 'paid').reduce((sum, t) => sum + (t.amount || 0), 0);
 ---
@@ -33,10 +40,10 @@ const totalRevenue = transactions.filter((t) => t.status === 'paid').reduce((sum
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
         <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Lemon Squeezy Monetization Control
+          Payments & Monetization Control
         </h1>
         <p class="text-xs sm:text-sm text-slate-500 mt-1">
-          Merchant of Record subscription architecture, dynamic pricing, and webhook operations
+          Dodo Payments checkout for credit packs, webhook operations, and revenue
         </p>
       </div>
 
@@ -73,7 +80,7 @@ const totalRevenue = transactions.filter((t) => t.status === 'paid').reduce((sum
       <Card class="p-6 space-y-1">
         <span class="text-xs font-bold text-slate-400 uppercase">Recorded Revenue</span>
         <div class="text-3xl font-black text-emerald-600">
-          ${totalRevenue.toFixed(2)} {settings.lemon_squeezy_currency || 'USD'}
+          ${totalRevenue.toFixed(2)} USD
         </div>
         <span class="text-[10px] text-slate-400">Gross paid transaction volume</span>
       </Card>
@@ -81,26 +88,130 @@ const totalRevenue = transactions.filter((t) => t.status === 'paid').reduce((sum
       <Card class="p-6 space-y-1">
         <span class="text-xs font-bold text-slate-400 uppercase">Payment Gateway</span>
         <div class="text-lg font-black text-slate-800 flex items-center gap-2">
-          <span>🍋 Lemon Squeezy</span>
-          <Badge variant={settings.lemon_squeezy_enabled !== 'false' ? 'success' : 'default'} size="sm">
-            {settings.lemon_squeezy_enabled !== 'false' ? 'Active' : 'Disabled'}
-          </Badge>
+          <span>{activeProvider === 'dodopayments' ? '🦤 Dodo Payments' : '🍋 Lemon Squeezy (demo)'}</span>
+          <Badge variant="success" size="sm">Active</Badge>
         </div>
-        <span class="text-[10px] text-slate-400 font-mono">Mode: {settings.lemon_squeezy_mode || 'test'}</span>
+        <span class="text-[10px] text-slate-400 font-mono">
+          Mode: {activeProvider === 'dodopayments' ? dodoMode : settings.lemon_squeezy_mode || 'test'}
+        </span>
       </Card>
     </div>
 
     <!-- Status Message -->
     <div id="status-msg" class="hidden p-4 rounded-xl text-xs font-semibold"></div>
 
-    <!-- Gateway Configuration Form -->
+    <!-- Dodo Payments Configuration -->
+    <form id="dodo-settings-form" class="space-y-6">
+      <Card class="p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400">
+            🦤 Dodo Payments API & Webhook Credentials
+          </h2>
+          <span class="text-[10px] text-slate-400">Never exposed to client-side code</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="payment_provider" class="text-xs font-semibold text-slate-700">Active Payment Gateway</label>
+            <select
+              id="payment_provider"
+              name="payment_provider"
+              class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+              <option value="lemon_squeezy" selected={activeProvider !== 'dodopayments'}>Lemon Squeezy (demo — no real payments)</option>
+              <option value="dodopayments" selected={activeProvider === 'dodopayments'}>Dodo Payments</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="dodo_mode" class="text-xs font-semibold text-slate-700">Dodo Mode</label>
+            <select
+              id="dodo_mode"
+              name="dodo_mode"
+              class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+              <option value="test" selected={dodoMode !== 'live'}>Test Mode (no real money)</option>
+              <option value="live" selected={dodoMode === 'live'}>Live Mode (real payments)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <Input
+              id="dodo_api_key"
+              name="dodo_api_key"
+              label="Dodo API Key"
+              type="password"
+              value={settings.dodo_api_key || ''}
+              placeholder="dodo_test_… or dodo_live_…"
+            />
+            <span class="text-[10px] text-slate-400 mt-1 block">
+              {settings.dodo_api_key ? '✓ Configured securely on server' : 'Not configured — Dodo dashboard → Developer → API Keys'}
+            </span>
+          </div>
+
+          <div>
+            <Input
+              id="dodo_webhook_secret"
+              name="dodo_webhook_secret"
+              label="Dodo Webhook Secret"
+              type="password"
+              value={settings.dodo_webhook_secret || ''}
+              placeholder="whsec_…"
+            />
+            <span class="text-[10px] text-slate-400 mt-1 block">
+              Webhook URL: <code class="font-mono text-indigo-600 select-all">https://www.psychologycalculator.com/api/webhooks/dodo-payments</code>
+            </span>
+          </div>
+        </div>
+
+        <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs text-slate-700">
+          <p class="font-bold text-slate-900">Setup checklist:</p>
+          <ol class="list-decimal pl-4 space-y-1 text-slate-600">
+            <li>Paste the <strong>test</strong> API key above, keep Mode = Test, and Save.</li>
+            <li>Click <strong>Create / Link Products</strong> — it creates the 3 credit-pack products in your Dodo account and links them here.</li>
+            <li>Dodo dashboard → Developer → Webhooks → Add endpoint with the URL above. Events: <strong>payment.succeeded</strong>, <strong>payment.failed</strong>, <strong>refund.succeeded</strong>. Paste the <strong>whsec_</strong> secret above and Save.</li>
+            <li>Set Active Payment Gateway = <strong>Dodo Payments</strong>, Save, then buy a pack with a Dodo test card to verify credits arrive.</li>
+            <li>Going live: repeat with the <strong>live</strong> API key + live webhook secret, Mode = Live, and run Create / Link Products again.</li>
+          </ol>
+          {creditPackages.length > 0 && (
+            <div class="pt-1 space-y-1">
+              <p class="font-bold text-slate-900">Credit packs ({dodoMode} mode):</p>
+              {creditPackages.map((pkg: any) => (
+                <p class="text-slate-600">
+                  {pkg.name} — ${Number(pkg.price).toFixed(0)} / {pkg.credits} credits ·{' '}
+                  {(dodoMode === 'live' ? pkg.dodo_product_id_live : pkg.dodo_product_id_test)
+                    ? <span class="font-mono text-emerald-700">{dodoMode === 'live' ? pkg.dodo_product_id_live : pkg.dodo_product_id_test}</span>
+                    : <span class="text-amber-700 font-semibold">not linked yet</span>}
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <div class="flex items-center gap-3">
+            <Button type="button" variant="outline" size="sm" id="dodo-setup-btn">
+              Create / Link Products in Dodo
+            </Button>
+            <span id="dodo-setup-result" class="text-xs text-slate-600"></span>
+          </div>
+          <Button type="submit" variant="primary" id="dodo-save-btn">
+            Save Dodo Settings
+          </Button>
+        </div>
+      </Card>
+    </form>
+
+    <!-- Lemon Squeezy (legacy / demo) -->
     <form id="billing-settings-form" class="space-y-6">
       <Card class="p-6 sm:p-8 space-y-6">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
           <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400">
-            Lemon Squeezy API & Webhook Credentials
+            🍋 Lemon Squeezy (legacy / demo)
           </h2>
-          <span class="text-[10px] text-slate-400">Never exposed to client-side code</span>
+          <span class="text-[10px] text-slate-400">Only used while it is the active gateway above</span>
         </div>
 
         <div class="space-y-4">
@@ -126,7 +237,6 @@ const totalRevenue = transactions.filter((t) => t.status === 'paid').reduce((sum
             label="Lemon Squeezy Store ID"
             value={settings.lemon_squeezy_store_id || ''}
             placeholder="e.g. 12345"
-            required
           />
 
           <Input
@@ -135,7 +245,6 @@ const totalRevenue = transactions.filter((t) => t.status === 'paid').reduce((sum
             label="Primary Currency"
             value={settings.lemon_squeezy_currency || 'USD'}
             placeholder="USD"
-            required
           />
         </div>
 
@@ -245,41 +354,98 @@ const totalRevenue = transactions.filter((t) => t.status === 'paid').reduce((sum
   </div>
 
   <script>
+    const statusMsg = document.getElementById('status-msg') as HTMLDivElement;
+
+    function showStatus(text: string, ok: boolean) {
+      statusMsg.textContent = text;
+      statusMsg.className = ok
+        ? 'p-4 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 block'
+        : 'p-4 rounded-xl text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 block';
+      statusMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    async function saveSettings(payload: Record<string, string>) {
+      const res = await fetch('/api/admin/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ settings: payload })
+      });
+      const data = (await res.json()) as any;
+      if (!res.ok) throw new Error(data.error?.message || 'Failed to save settings');
+    }
+
+    const dodoForm = document.getElementById('dodo-settings-form') as HTMLFormElement;
+    const dodoSaveBtn = document.getElementById('dodo-save-btn') as HTMLButtonElement;
+
+    dodoForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      dodoSaveBtn.disabled = true;
+      dodoSaveBtn.textContent = 'Saving...';
+      const formData = new FormData(dodoForm);
+      try {
+        await saveSettings({
+          payment_provider: String(formData.get('payment_provider') || 'lemon_squeezy'),
+          dodo_mode: String(formData.get('dodo_mode') || 'test'),
+          dodo_api_key: String(formData.get('dodo_api_key') || '').trim(),
+          dodo_webhook_secret: String(formData.get('dodo_webhook_secret') || '').trim()
+        });
+        showStatus('✓ Dodo Payments settings saved. Refresh the page to see the active gateway update.', true);
+      } catch (err: any) {
+        showStatus(`❌ ${err.message || 'Error updating settings'}`, false);
+      } finally {
+        dodoSaveBtn.disabled = false;
+        dodoSaveBtn.textContent = 'Save Dodo Settings';
+      }
+    });
+
+    const dodoSetupBtn = document.getElementById('dodo-setup-btn') as HTMLButtonElement;
+    const dodoSetupResult = document.getElementById('dodo-setup-result') as HTMLSpanElement;
+
+    dodoSetupBtn?.addEventListener('click', async () => {
+      dodoSetupBtn.disabled = true;
+      if (dodoSetupResult) dodoSetupResult.textContent = 'Talking to Dodo Payments…';
+      try {
+        const res = await fetch('/api/admin/billing/dodo-setup', { method: 'POST' });
+        const data: any = await res.json();
+        if (!res.ok || !data.success) {
+          if (dodoSetupResult) {
+            dodoSetupResult.textContent = data.error?.message || 'Setup failed. Save the API key first, then try again.';
+          }
+        } else if (dodoSetupResult) {
+          const linked = (data.data.packages || [])
+            .map((p: any) => `${p.name}: ${p.productId}${p.created ? ' (created)' : ''}`)
+            .join(' · ');
+          dodoSetupResult.textContent =
+            `${data.data.message} ${linked}` +
+            (data.data.webhookSecretSet ? '' : ' Webhook secret is not saved yet.');
+        }
+      } catch {
+        if (dodoSetupResult) dodoSetupResult.textContent = 'A network error occurred.';
+      }
+      dodoSetupBtn.disabled = false;
+    });
+
     const form = document.getElementById('billing-settings-form') as HTMLFormElement;
     const saveBtn = document.getElementById('save-btn') as HTMLButtonElement;
-    const statusMsg = document.getElementById('status-msg') as HTMLDivElement;
 
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
       saveBtn.disabled = true;
       saveBtn.textContent = 'Saving...';
-      statusMsg.className = 'hidden';
 
       const formData = new FormData(form);
-      const settingsPayload = {
-        lemon_squeezy_enabled: formData.get('lemon_squeezy_enabled') ? 'true' : 'false',
-        lemon_squeezy_store_id: formData.get('lemon_squeezy_store_id') as string,
-        lemon_squeezy_currency: formData.get('lemon_squeezy_currency') as string,
-        lemon_squeezy_api_key: formData.get('lemon_squeezy_api_key') as string,
-        lemon_squeezy_webhook_secret: formData.get('lemon_squeezy_webhook_secret') as string,
-        lemon_squeezy_mode: formData.get('lemon_squeezy_mode') as string
-      };
-
       try {
-        const res = await fetch('/api/v1/admin/settings', {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ settings: settingsPayload })
+        await saveSettings({
+          lemon_squeezy_enabled: formData.get('lemon_squeezy_enabled') ? 'true' : 'false',
+          lemon_squeezy_store_id: String(formData.get('lemon_squeezy_store_id') || ''),
+          lemon_squeezy_currency: String(formData.get('lemon_squeezy_currency') || 'USD'),
+          lemon_squeezy_api_key: String(formData.get('lemon_squeezy_api_key') || ''),
+          lemon_squeezy_webhook_secret: String(formData.get('lemon_squeezy_webhook_secret') || ''),
+          lemon_squeezy_mode: String(formData.get('lemon_squeezy_mode') || 'test')
         });
-
-        const data = (await res.json()) as any;
-        if (!res.ok) throw new Error(data.error?.message || 'Failed to save settings');
-
-        statusMsg.textContent = '✓ Lemon Squeezy configuration updated successfully!';
-        statusMsg.className = 'p-4 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 block';
+        showStatus('✓ Lemon Squeezy configuration updated successfully!', true);
       } catch (err: any) {
-        statusMsg.textContent = `❌ ${err.message || 'Error updating settings'}`;
-        statusMsg.className = 'p-4 rounded-xl text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 block';
+        showStatus(`❌ ${err.message || 'Error updating settings'}`, false);
       } finally {
         saveBtn.disabled = false;
         saveBtn.textContent = 'Save Gateway Settings';
