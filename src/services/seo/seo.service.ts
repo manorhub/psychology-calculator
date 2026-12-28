@@ -355,6 +355,18 @@ export class SeoService extends BaseService {
       changefreq: 'monthly',
       priority: '0.5'
     });
+    urls.push({
+      loc: `${domain}/refund-policy`,
+      lastmod: now,
+      changefreq: 'monthly',
+      priority: '0.5'
+    });
+    urls.push({
+      loc: `${domain}/ap-psychology-score-calculator`,
+      lastmod: now,
+      changefreq: 'monthly',
+      priority: '0.8'
+    });
 
     // Add Multilingual Static Pages (es, fr, de, pt, hi)
     const activeLocales = ['es', 'fr', 'de', 'pt', 'hi'] as const;
@@ -366,7 +378,8 @@ export class SeoService extends BaseService {
       '/contact',
       '/privacy-policy',
       '/terms-of-service',
-      '/disclaimer'
+      '/disclaimer',
+      '/refund-policy'
     ];
 
     for (const loc of activeLocales) {

@@ -1,0 +1,7 @@
+---
+export const prerender = false;
+
+// The AP Psychology exam is a US (English) exam, so the calculator lives
+// at the English URL only. Localized footer links land here and redirect.
+return Astro.redirect('/ap-psychology-score-calculator', 302);
+---

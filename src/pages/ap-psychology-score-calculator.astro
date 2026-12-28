@@ -1,0 +1,321 @@
+---
+import PublicLayout from '@/layouts/PublicLayout.astro';
+import Badge from '@/components/ui/Badge.astro';
+
+export const prerender = false;
+
+const faqs = [
+  {
+    q: 'How is the AP Psychology exam scored?',
+    a: 'Section I has 75 multiple-choice questions worth 66.7% of your score. Section II has two free-response questions — the Article Analysis Question (AAQ) and the Evidence-Based Question (EBQ) — worth 7 points each and 33.3% combined. Your composite percentage is (MCQ % × 0.667) + (FRQ points ÷ 14 × 0.333), and that composite is converted to the 1–5 AP score.'
+  },
+  {
+    q: 'What percentage do I need for a 5 on AP Psychology?',
+    a: 'In most years a composite of roughly 70% or higher earns a 5. Around 60–69% is typically a 4, 50–59% a 3, and 40–49% a 2. The College Board adjusts cutoffs each year based on exam difficulty, so treat these as estimates, not guarantees.'
+  },
+  {
+    q: 'How many MCQs do I need right for a 5?',
+    a: 'It depends on your FRQs. With mid-level FRQs (4/7 on each), about 59–60 correct out of 75 puts you near the 5 cutoff. With strong FRQs (6/7 each), roughly 52–53 correct can be enough. With weak FRQs (2/7 each), you would need about 67 correct. Use the calculator above with your own numbers.'
+  },
+  {
+    q: 'I got 45/50 on a practice test with mid FRQs. Is that a 5?',
+    a: 'Almost certainly yes. 45/50 is 90% on MCQ, and mid FRQs (about 4/7 each) add roughly 19 composite points, for a total near 79% — comfortably above the usual ~70% cutoff for a 5. Just remember the real exam has 75 MCQs, so convert practice results to a percentage first.'
+  },
+  {
+    q: 'Do AP Psychology cutoffs change every year?',
+    a: 'Yes. The College Board sets cut scores after each administration so that a 5 represents the same level of mastery even if one year\'s exam is slightly harder. That is why every score calculator, including this one, gives an estimate based on typical past cutoffs.'
+  },
+  {
+    q: 'Which section matters more, MCQ or FRQ?',
+    a: 'MCQ, by weight: it is two-thirds of your score, so each correct MCQ is worth about 0.89 composite points. But each FRQ point is worth about 2.38 composite points, so picking up 2–3 extra FRQ points through better rubric technique is often the fastest way to move up a score band.'
+  }
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a }
+  }))
+};
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'AP Psychology Score Calculator',
+  url: 'https://www.psychologycalculator.com/ap-psychology-score-calculator',
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  description:
+    'Free AP Psychology score calculator. Enter your MCQ correct count and AAQ/EBQ FRQ points to estimate your composite percentage and predicted AP score from 1 to 5.'
+};
+---
+
+<PublicLayout
+  title="AP Psychology Score Calculator — Predict Your 1–5 Score"
+  description="Free AP Psychology score calculator: enter MCQs correct (out of 75) and your AAQ + EBQ FRQ points to estimate your composite percentage and predicted AP score, with the exact weighting formula explained."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+    <!-- Header -->
+    <div class="space-y-4">
+      <div class="flex items-center gap-2">
+        <Badge variant="info" size="sm">Free Tool</Badge>
+        <span class="text-xs text-slate-500 font-medium">Updated for the current exam format (75 MCQ + AAQ + EBQ)</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
+        AP Psychology Score Calculator
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
+        Enter how many MCQs you got right and your estimated FRQ points. We weight the sections the way the College Board does — <strong>MCQ counts for two-thirds</strong> of your score, the two FRQs for one-third — and convert the result to a predicted 1–5 score.
+      </p>
+    </div>
+
+    <!-- Calculator -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-8">
+      <div class="space-y-6">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="mcq-range" class="text-sm font-bold text-slate-900">
+              MCQs correct <span class="text-slate-400 font-medium">(out of 75)</span>
+            </label>
+            <input
+              id="mcq-num"
+              type="number"
+              min="0"
+              max="75"
+              value="55"
+              class="w-20 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-bold text-slate-900 text-center focus:outline-none focus:ring-2 focus:ring-teal-600"
+            />
+          </div>
+          <input id="mcq-range" type="range" min="0" max="75" value="55" class="w-full accent-teal-700" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="aaq-range" class="text-sm font-bold text-slate-900">
+                AAQ points <span class="text-slate-400 font-medium">(out of 7)</span>
+              </label>
+              <input
+                id="aaq-num"
+                type="number"
+                min="0"
+                max="7"
+                value="4"
+                class="w-16 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-bold text-slate-900 text-center focus:outline-none focus:ring-2 focus:ring-teal-600"
+              />
+            </div>
+            <input id="aaq-range" type="range" min="0" max="7" value="4" class="w-full accent-teal-700" />
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="ebq-range" class="text-sm font-bold text-slate-900">
+                EBQ points <span class="text-slate-400 font-medium">(out of 7)</span>
+              </label>
+              <input
+                id="ebq-num"
+                type="number"
+                min="0"
+                max="7"
+                value="4"
+                class="w-16 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-bold text-slate-900 text-center focus:outline-none focus:ring-2 focus:ring-teal-600"
+              />
+            </div>
+            <input id="ebq-range" type="range" min="0" max="7" value="4" class="w-full accent-teal-700" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="bg-teal-50 border border-teal-200 rounded-2xl p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+          <div class="text-center sm:text-left">
+            <div class="text-xs font-bold uppercase tracking-wider text-teal-700">Predicted AP Score</div>
+            <div id="pred-score" class="text-6xl font-black text-teal-800 leading-none mt-1">4</div>
+          </div>
+          <div class="flex-1 space-y-3">
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-slate-700">
+                <span>Composite score</span>
+                <span><span id="composite-pct">—</span>%</span>
+              </div>
+              <div class="h-3 bg-white rounded-full border border-teal-200 overflow-hidden mt-1">
+                <div id="composite-bar" class="h-full bg-teal-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <p id="next-level" class="text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
+          <div class="bg-white rounded-xl border border-teal-100 p-3">
+            <span class="font-bold text-slate-900">MCQ contribution:</span>
+            <span id="mcq-contrib">—</span> of 66.7 points
+            <span class="text-slate-400">(<span id="mcq-pct">—</span>% correct)</span>
+          </div>
+          <div class="bg-white rounded-xl border border-teal-100 p-3">
+            <span class="font-bold text-slate-900">FRQ contribution:</span>
+            <span id="frq-contrib">—</span> of 33.3 points
+            <span class="text-slate-400">(<span id="frq-pts">—</span>/14 points)</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-500 leading-relaxed">
+        This is an estimate based on typical cutoffs from past administrations. The College Board sets final cut scores each year, so a composite near a boundary could land on either side. Not affiliated with the College Board; AP® is a trademark of the College Board.
+      </p>
+    </div>
+
+    <!-- How it works -->
+    <div class="space-y-6 text-sm sm:text-base text-slate-700 leading-relaxed">
+      <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">How the AP Psychology score is calculated</h2>
+      <p>
+        The exam has two sections. <strong>Section I</strong> is 75 multiple-choice questions in 90 minutes and counts for <strong>66.7%</strong> of your score. <strong>Section II</strong> is two free-response questions in 70 minutes — the <strong>Article Analysis Question (AAQ)</strong>, where you analyze a research study, and the <strong>Evidence-Based Question (EBQ)</strong>, where you build an argument from sources. Each FRQ is scored out of 7 points, and together they count for <strong>33.3%</strong>.
+      </p>
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 font-mono text-sm sm:text-base text-slate-900 text-center">
+        Composite % = (MCQ % × 0.667) + (FRQ points ÷ 14 × 0.333)
+      </div>
+      <p>
+        A worked example: 55/75 MCQs correct is 73.3%, which contributes 48.9 composite points. FRQs of 4/7 and 4/7 are 8/14 = 57.1%, contributing 19.0 points. Total composite ≈ <strong>67.9%</strong> — typically a <strong>4</strong>, and about 2–3 more MCQs correct (or one more FRQ point) away from a 5.
+      </p>
+
+      <h3 class="text-xl font-black text-slate-900 tracking-tight pt-2">Typical score cutoffs</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm border border-slate-200 rounded-2xl overflow-hidden">
+          <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+            <tr>
+              <th class="px-4 py-3 font-bold">AP Score</th>
+              <th class="px-4 py-3 font-bold">Composite needed (approx.)</th>
+              <th class="px-4 py-3 font-bold">What it usually takes</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 bg-white">
+            <tr><td class="px-4 py-3 font-black text-teal-700">5</td><td class="px-4 py-3">~70%+</td><td class="px-4 py-3">~60/75 MCQ with mid FRQs, or fewer with strong FRQs</td></tr>
+            <tr><td class="px-4 py-3 font-black text-teal-700">4</td><td class="px-4 py-3">~60–69%</td><td class="px-4 py-3">~52/75 MCQ with mid FRQs</td></tr>
+            <tr><td class="px-4 py-3 font-black text-teal-700">3</td><td class="px-4 py-3">~50–59%</td><td class="px-4 py-3">~44/75 MCQ with mid FRQs</td></tr>
+            <tr><td class="px-4 py-3 font-black text-teal-700">2</td><td class="px-4 py-3">~40–49%</td><td class="px-4 py-3">~36/75 MCQ with mid FRQs</td></tr>
+            <tr><td class="px-4 py-3 font-black text-teal-700">1</td><td class="px-4 py-3">Below ~40%</td><td class="px-4 py-3">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-500">
+        Cutoffs are estimates based on released exams and past score distributions; the College Board adjusts them yearly. "Mid FRQs" means about 4/7 on each question.
+      </p>
+
+      <h3 class="text-xl font-black text-slate-900 tracking-tight pt-2">Estimating your FRQ points honestly</h3>
+      <p>
+        The biggest source of error in self-prediction is generous FRQ grading. On the AAQ, points come from correctly identifying the research method, variables, and ethical considerations in the study — vague answers earn nothing. On the EBQ, the "explain" points require connecting evidence to a psychological concept by name; describing the source without naming and applying the concept usually scores zero for that point. Grade practice FRQs against the official rubric, point by point, and when in doubt, don't award yourself the point.
+      </p>
+    </div>
+
+    <!-- FAQ -->
+    <div class="space-y-4">
+      <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Frequently asked questions</h2>
+      {faqs.map((f) => (
+        <details class="bg-white border border-slate-200 rounded-2xl p-5 group">
+          <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between gap-4">
+            {f.q}
+            <span class="text-teal-700 font-black group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-sm text-slate-600 leading-relaxed mt-3">{f.a}</p>
+        </details>
+      ))}
+    </div>
+
+    <!-- Cross-link -->
+    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-2">
+      <h2 class="text-lg font-black text-slate-900">Studying the concepts behind the exam?</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Our free <a href="/assessments" class="text-teal-700 font-bold hover:underline">psychology assessments</a> cover personality, emotional intelligence, and relationships — the same concept families AP Psychology draws on — with instant scoring and no account needed.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const CUTOFFS = [
+      { score: 5, min: 70 },
+      { score: 4, min: 60 },
+      { score: 3, min: 50 },
+      { score: 2, min: 40 },
+      { score: 1, min: 0 }
+    ];
+    const MCQ_WEIGHT = 200 / 3; // 66.667
+    const FRQ_WEIGHT = 100 / 3; // 33.333
+
+    const fields = [
+      { range: 'mcq-range', num: 'mcq-num', max: 75 },
+      { range: 'aaq-range', num: 'aaq-num', max: 7 },
+      { range: 'ebq-range', num: 'ebq-num', max: 7 }
+    ].map((f) => ({
+      ...f,
+      rangeEl: document.getElementById(f.range) as HTMLInputElement,
+      numEl: document.getElementById(f.num) as HTMLInputElement
+    }));
+
+    function clamp(v: number, max: number) {
+      return Math.min(max, Math.max(0, Math.round(v) || 0));
+    }
+
+    function update() {
+      const mcq = clamp(Number(fields[0].numEl.value), 75);
+      const frq = clamp(Number(fields[1].numEl.value), 7) + clamp(Number(fields[2].numEl.value), 7);
+
+      const mcqPct = (mcq / 75) * 100;
+      const mcqContrib = (mcq / 75) * MCQ_WEIGHT;
+      const frqContrib = (frq / 14) * FRQ_WEIGHT;
+      const composite = mcqContrib + frqContrib;
+
+      const predicted = CUTOFFS.find((c) => composite >= c.min)!.score;
+
+      document.getElementById('pred-score')!.textContent = String(predicted);
+      document.getElementById('composite-pct')!.textContent = composite.toFixed(1);
+      (document.getElementById('composite-bar') as HTMLElement).style.width = `${Math.min(100, composite)}%`;
+      document.getElementById('mcq-contrib')!.textContent = mcqContrib.toFixed(1);
+      document.getElementById('mcq-pct')!.textContent = mcqPct.toFixed(0);
+      document.getElementById('frq-contrib')!.textContent = frqContrib.toFixed(1);
+      document.getElementById('frq-pts')!.textContent = String(frq);
+
+      const nextEl = document.getElementById('next-level')!;
+      if (predicted === 5) {
+        const margin = composite - 70;
+        nextEl.textContent =
+          margin >= 5
+            ? `That's about ${margin.toFixed(1)} points above the typical 5 cutoff — a comfortable margin.`
+            : `That's just above the typical 5 cutoff. Cutoffs shift a little each year, so a few more MCQs correct would make it safer.`;
+      } else {
+        const target = CUTOFFS.find((c) => c.score === predicted + 1)!;
+        const gap = target.min - composite;
+        const mcqNeeded = Math.ceil(gap / (MCQ_WEIGHT / 75));
+        const frqNeeded = Math.ceil(gap / (FRQ_WEIGHT / 14));
+        const parts: string[] = [];
+        if (mcq + mcqNeeded <= 75) parts.push(`${mcqNeeded} more MCQ${mcqNeeded === 1 ? '' : 's'} correct`);
+        if (frq + frqNeeded <= 14) parts.push(`${frqNeeded} more FRQ point${frqNeeded === 1 ? '' : 's'}`);
+        nextEl.textContent = `You're about ${gap.toFixed(1)} composite points from a typical ${target.score} — roughly ${parts.join(' or ')}.`;
+      }
+    }
+
+    for (const f of fields) {
+      f.rangeEl.addEventListener('input', () => {
+        f.numEl.value = f.rangeEl.value;
+        update();
+      });
+      f.numEl.addEventListener('input', () => {
+        const v = clamp(Number(f.numEl.value), f.max);
+        f.rangeEl.value = String(v);
+        update();
+      });
+      f.numEl.addEventListener('change', () => {
+        f.numEl.value = String(clamp(Number(f.numEl.value), f.max));
+        update();
+      });
+    }
+
+    update();
+  </script>
+</PublicLayout>
