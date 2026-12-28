@@ -51,9 +51,9 @@ export const MASTER_PSYCHOLOGY_CATEGORIES = [
     seo_description: 'Discover your unique psychometric traits and behavioral tendencies with scientifically grounded personality assessments.'
   },
   {
-    id: 'cat_relationships_attachment',
+    id: 'cat_relationships',
     name: 'Relationships & Attachment',
-    slug: 'relationships-attachment',
+    slug: 'relationships',
     short_description: 'Explore relationship patterns, attachment tendencies, communication, and interpersonal dynamics.',
     description: 'Understand adult attachment styles, love languages, romantic intimacy tendencies, and boundary dynamics to foster deeper connection and emotional security.',
     icon: '❤️',
@@ -90,9 +90,9 @@ export const MASTER_PSYCHOLOGY_CATEGORIES = [
     seo_description: 'Gain behavioral insights into your workplace style, leadership potential, and collaborative strengths.'
   },
   {
-    id: 'cat_social_communication',
+    id: 'cat_communication',
     name: 'Social & Communication',
-    slug: 'social-communication',
+    slug: 'communication',
     short_description: 'Explore social confidence, communication preferences, interpersonal skills, and conflict styles.',
     description: 'Identify conflict management strategies, assertiveness levels, social conversational dynamics, and active listening capabilities.',
     icon: '💬',

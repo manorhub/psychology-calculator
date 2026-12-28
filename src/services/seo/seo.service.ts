@@ -394,6 +394,14 @@ export class SeoService extends BaseService {
     }
 
     if (this.db) {
+      // Redirect guard: never list a URL that 301s elsewhere (e.g. duplicate
+      // assessment/category slugs kept only as redirect sources).
+      const redirectRows = await executeQuery<{ old_path: string }>(
+        this.db,
+        `SELECT old_path FROM redirects WHERE is_active = 1`
+      ).catch(() => [] as { old_path: string }[]);
+      const redirectedPaths = new Set(redirectRows.map((r) => r.old_path));
+
       // 3. Published Assessments (strictly published, non-archived)
       const assessments = await executeQuery<AssessmentRow>(
         this.db,
@@ -401,6 +409,7 @@ export class SeoService extends BaseService {
       );
 
       for (const asm of assessments) {
+        if (redirectedPaths.has(`/assessments/${asm.slug}`)) continue;
         const lastmod = asm.updated_at ? new Date(asm.updated_at).toISOString() : now;
         urls.push({
           loc: `${domain}/assessments/${asm.slug}`,
@@ -427,6 +436,7 @@ export class SeoService extends BaseService {
       );
 
       for (const cat of categories) {
+        if (redirectedPaths.has(`/assessments/category/${cat.slug}`)) continue;
         const lastmod = cat.updated_at ? new Date(cat.updated_at).toISOString() : now;
         urls.push({
           loc: `${domain}/assessments/category/${cat.slug}`,
