@@ -119,6 +119,7 @@ export const hi = {
     legal: 'नीति और नियम',
     privacyPolicy: 'गोपनीयता नीति',
     termsOfService: 'सेवा की शर्तें',
+    refundPolicy: 'रिफंड नीति',
     disclaimer: 'अस्वीकरण',
     company: 'कंपनी',
     legalEthics: 'कानूनी और नैतिकता',

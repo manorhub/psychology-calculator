@@ -1,0 +1,55 @@
+---
+import PublicLayout from '@/layouts/PublicLayout.astro';
+import {
+  type SupportedLocale,
+  isValidLocale,
+  useTranslations
+} from '@/i18n';
+
+export const prerender = false;
+
+const { lang } = Astro.params;
+if (!isValidLocale(lang)) {
+  return Astro.redirect('/404');
+}
+
+const currentLocale = lang as SupportedLocale;
+const { t } = useTranslations(currentLocale);
+---
+
+<PublicLayout
+  title={`${t.footer.refundPolicy} | PsychologyCalculator.com`}
+  description="PsychologyCalculator.com refund policy for one-time AI report credit packs: 14-day refunds on unused credits and how to request a refund."
+  locale={currentLocale}
+>
+  <div class="max-w-4xl mx-auto py-12 sm:py-20 px-4 sm:px-6 lg:px-8 space-y-10">
+    <div class="space-y-3">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-teal-50 text-teal-800 text-xs font-bold rounded-full border border-teal-200">
+        <span>↩️</span> {t.footer.refundPolicy}
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
+        {t.footer.refundPolicy}
+      </h1>
+      <p class="text-xs text-slate-500 font-mono">
+        Last Updated: December 2026
+      </p>
+    </div>
+
+    <div class="prose prose-slate max-w-none space-y-6 text-sm sm:text-base text-slate-700 leading-relaxed bg-white p-6 sm:p-10 rounded-3xl border border-slate-200 shadow-2xs">
+      <h2 class="text-xl font-bold text-slate-900">1. One-Time Credit Packs</h2>
+      <p>
+        Paid features are sold as one-time credit packs for AI reports. There is no subscription and nothing renews automatically. Payments are processed by Dodo Payments, our Merchant of Record.
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900">2. 14-Day Refund on Unused Credits</h2>
+      <p>
+        If you have not used any credits from a pack, you can request a full refund within 14 days of purchase. Credits already spent on completed AI reports are non-refundable. Duplicate charges, payments where credits never arrived, and reports that failed because of an error on our side are always refunded or restored.
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900">3. How to Request a Refund</h2>
+      <p>
+        Email <a href="mailto:support@psychologycalculator.com" class="text-teal-700 font-bold hover:underline">support@psychologycalculator.com</a> with the payment ID from your receipt. Approved refunds return to your original payment method, typically within 5–10 business days. The full policy is available in English: <a href="/refund-policy" class="text-teal-700 font-bold hover:underline">Refund Policy</a>.
+      </p>
+    </div>
+  </div>
+</PublicLayout>

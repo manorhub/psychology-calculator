@@ -43,6 +43,7 @@ export const DEFAULT_DYNAMIC_CONFIG: DynamicSiteConfig = {
       links: [
         { label: 'Privacy Policy', href: '/privacy-policy' },
         { label: 'Terms of Service', href: '/terms-of-service' },
+        { label: 'Refund Policy', href: '/refund-policy' },
         { label: 'Psychological Disclaimer', href: '/disclaimer' }
       ]
     }

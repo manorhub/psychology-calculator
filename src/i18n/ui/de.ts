@@ -119,6 +119,7 @@ export const de = {
     legal: 'Rechtliches',
     privacyPolicy: 'Datenschutzerklärung',
     termsOfService: 'Nutzungsbedingungen',
+    refundPolicy: 'Rückerstattungsrichtlinie',
     disclaimer: 'Haftungsausschluss',
     company: 'Unternehmen',
     legalEthics: 'Rechtliches & Ethik',

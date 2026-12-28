@@ -119,6 +119,7 @@ export const es = {
     legal: 'Legal y Políticas',
     privacyPolicy: 'Política de Privacidad',
     termsOfService: 'Términos de Servicio',
+    refundPolicy: 'Política de reembolsos',
     disclaimer: 'Aviso Legal',
     company: 'Empresa',
     legalEthics: 'Legal y ética',

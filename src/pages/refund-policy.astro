@@ -1,0 +1,157 @@
+---
+import PublicLayout from '@/layouts/PublicLayout.astro';
+import Badge from '@/components/ui/Badge.astro';
+
+export const prerender = false;
+
+const lastUpdated = "December 28, 2026";
+---
+
+<PublicLayout
+  title="Refund Policy"
+  description="PsychologyCalculator.com refund policy for one-time AI report credit packs: 14-day refunds on unused credits, how to request a refund, and how refunds are paid via Dodo Payments."
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-12">
+    <!-- Header Section -->
+    <div class="space-y-4 border-b border-slate-200 pb-8">
+      <div class="flex items-center gap-2">
+        <Badge variant="info" size="sm">Legal Agreement</Badge>
+        <span class="text-xs text-slate-500 font-medium">Last Updated: {lastUpdated}</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
+        Refund Policy
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
+        This policy explains when a credit-pack purchase on <strong>PsychologyCalculator.com</strong> can be refunded, how to ask for a refund, and how approved refunds are paid. It works together with our <a href="/terms-of-service" class="text-teal-700 font-bold hover:underline">Terms of Service</a>.
+      </p>
+    </div>
+
+    <!-- Quick Navigation Table of Contents -->
+    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 space-y-3">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+        Table of Contents
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-teal-700 font-medium">
+        <a href="#overview" class="hover:underline">1. What You Are Buying</a>
+        <a href="#unused-credits" class="hover:underline">2. 14-Day Refund on Unused Credits</a>
+        <a href="#used-credits" class="hover:underline">3. Used Credits</a>
+        <a href="#technical-problems" class="hover:underline">4. Technical Problems & Duplicate Charges</a>
+        <a href="#how-to-request" class="hover:underline">5. How to Request a Refund</a>
+        <a href="#how-refunds-are-paid" class="hover:underline">6. How Refunds Are Paid</a>
+        <a href="#chargebacks" class="hover:underline">7. Chargebacks</a>
+        <a href="#statutory-rights" class="hover:underline">8. Your Statutory Rights</a>
+        <a href="#changes-contact" class="hover:underline">9. Changes & Contact</a>
+      </div>
+    </div>
+
+    <!-- Policy Body -->
+    <div class="prose prose-slate max-w-none space-y-10 text-sm sm:text-base text-slate-700 leading-relaxed">
+
+      <!-- 1. Overview -->
+      <section id="overview" class="space-y-3 pt-2">
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+          1. What You Are Buying
+        </h2>
+        <p>
+          Paid features on PsychologyCalculator.com are sold as <strong>one-time credit packs</strong> (for example Starter, Growth, and Pro). Credits are digital goods used to generate in-depth AI reports and PDF dossiers. There is <strong>no subscription</strong> and nothing renews automatically, so there is nothing to cancel. Credits never expire.
+        </p>
+        <p>
+          Payments are processed by <strong>Dodo Payments</strong>, our third-party Merchant of Record, which handles checkout security, currency conversion, and applicable sales tax / VAT. Taking assessments and seeing your basic result is free and never requires payment.
+        </p>
+      </section>
+
+      <!-- 2. Unused Credits -->
+      <section id="unused-credits" class="space-y-3 pt-4 border-t border-slate-200">
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+          2. 14-Day Refund on Unused Credits
+        </h2>
+        <p>
+          If you bought a credit pack and <strong>have not used any credits from it</strong>, you can request a <strong>full refund within 14 days of purchase</strong> — no reason needed. When the refund is approved, the pack's credits are removed from your account balance.
+        </p>
+      </section>
+
+      <!-- 3. Used Credits -->
+      <section id="used-credits" class="space-y-3 pt-4 border-t border-slate-200">
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+          3. Used Credits
+        </h2>
+        <p>
+          Credits that have already been spent to generate a completed AI report are <strong>non-refundable</strong>, because the report is delivered immediately and generation carries a real compute cost. If you have used part of a pack, the used portion cannot be refunded; contact us anyway if something went wrong — see the next section.
+        </p>
+      </section>
+
+      <!-- 4. Technical Problems -->
+      <section id="technical-problems" class="space-y-3 pt-4 border-t border-slate-200">
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+          4. Technical Problems & Duplicate Charges
+        </h2>
+        <p>
+          We will refund you in full, or restore your credits — whichever you prefer — if any of these happen, regardless of the 14-day window:
+        </p>
+        <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-600">
+          <li>You were <strong>charged twice</strong> for the same pack, or charged the wrong amount.</li>
+          <li>Your payment succeeded but the <strong>credits never arrived</strong> in your account.</li>
+          <li>A report you paid credits for <strong>failed to generate</strong> because of an error on our side and could not be completed.</li>
+        </ul>
+      </section>
+
+      <!-- 5. How to Request -->
+      <section id="how-to-request" class="space-y-3 pt-4 border-t border-slate-200">
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+          5. How to Request a Refund
+        </h2>
+        <p>
+          Email <a href="mailto:support@psychologycalculator.com" class="text-teal-700 font-bold hover:underline">support@psychologycalculator.com</a> from the email address on your account, and include:
+        </p>
+        <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-600">
+          <li>The <strong>payment ID</strong> from your Dodo Payments receipt (or the date and amount of the charge).</li>
+          <li>Which pack you bought, and a short note on what happened.</li>
+        </ul>
+        <p>
+          We aim to reply within <strong>2 business days</strong>. Approved refunds are submitted to Dodo Payments promptly after approval.
+        </p>
+      </section>
+
+      <!-- 6. How Refunds Are Paid -->
+      <section id="how-refunds-are-paid" class="space-y-3 pt-4 border-t border-slate-200">
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+          6. How Refunds Are Paid
+        </h2>
+        <p>
+          Refunds are returned to your <strong>original payment method</strong> through Dodo Payments. Once submitted, the money typically appears within <strong>5–10 business days</strong>, depending on your bank or card issuer. Any credits from the refunded pack are deducted from your balance when the refund is processed; if some were already spent on completed reports, only the remaining balance is deducted.
+        </p>
+      </section>
+
+      <!-- 7. Chargebacks -->
+      <section id="chargebacks" class="space-y-3 pt-4 border-t border-slate-200">
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+          7. Chargebacks
+        </h2>
+        <p>
+          If a charge looks wrong, please contact us first — most issues are resolved faster by email than through a bank dispute. Filing a chargeback for a purchase that was delivered as described may lead to the related credits being removed and the account being suspended while the dispute is reviewed.
+        </p>
+      </section>
+
+      <!-- 8. Statutory Rights -->
+      <section id="statutory-rights" class="space-y-3 pt-4 border-t border-slate-200">
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+          8. Your Statutory Rights
+        </h2>
+        <p>
+          Nothing in this policy limits consumer refund rights that cannot legally be excluded under the laws that apply to you. Where local law gives you a longer refund or withdrawal period for digital goods, that law prevails over this policy.
+        </p>
+      </section>
+
+      <!-- 9. Changes & Contact -->
+      <section id="changes-contact" class="space-y-3 pt-4 border-t border-slate-200">
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+          9. Changes & Contact
+        </h2>
+        <p>
+          We may update this policy from time to time; the version on this page, with its "Last Updated" date, is the one that applies to new purchases. Questions about a purchase or a refund: <a href="mailto:support@psychologycalculator.com" class="text-teal-700 font-bold hover:underline">support@psychologycalculator.com</a>.
+        </p>
+      </section>
+
+    </div>
+  </div>
+</PublicLayout>

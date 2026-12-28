@@ -119,6 +119,7 @@ export const en = {
     legal: 'Legal & Policies',
     privacyPolicy: 'Privacy Policy',
     termsOfService: 'Terms of Service',
+    refundPolicy: 'Refund Policy',
     disclaimer: 'Disclaimer',
     company: 'Company',
     legalEthics: 'Legal & Ethics',

@@ -119,6 +119,7 @@ export const pt = {
     legal: 'Termos e Políticas',
     privacyPolicy: 'Política de Privacidade',
     termsOfService: 'Termos de Serviço',
+    refundPolicy: 'Política de reembolso',
     disclaimer: 'Aviso Legal',
     company: 'Empresa',
     legalEthics: 'Legal e ética',
