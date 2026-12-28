@@ -11,15 +11,15 @@ const faqs = [
   },
   {
     q: 'What percentage do I need for a 5 on AP Psychology?',
-    a: 'In most years a composite of roughly 70% or higher earns a 5. Around 60–69% is typically a 4, 50–59% a 3, and 40–49% a 2. The College Board adjusts cutoffs each year based on exam difficulty, so treat these as estimates, not guarantees.'
+    a: 'In most years a composite in the low-to-mid 70s or higher earns a 5 — estimates from the 2025–2026 distributions put the cutoff around 72–75%. Around 61–71% is typically a 4, 50–60% a 3, and 38–49% a 2. The College Board adjusts cutoffs each year based on exam difficulty, so treat these as estimates, not guarantees.'
   },
   {
     q: 'How many MCQs do I need right for a 5?',
-    a: 'It depends on your FRQs. With mid-level FRQs (4/7 on each), about 59–60 correct out of 75 puts you near the 5 cutoff. With strong FRQs (6/7 each), roughly 52–53 correct can be enough. With weak FRQs (2/7 each), you would need about 67 correct. Use the calculator above with your own numbers.'
+    a: 'It depends on your FRQs. With mid-level FRQs (4/7 on each), about 59–60 correct out of 75 puts you near the 5 cutoff. With strong FRQs (6/7 each), roughly 49–50 correct can be enough. With weak FRQs (2/7 each), you would need about 70 correct. Use the calculator above with your own numbers.'
   },
   {
     q: 'I got 45/50 on a practice test with mid FRQs. Is that a 5?',
-    a: 'Almost certainly yes. 45/50 is 90% on MCQ, and mid FRQs (about 4/7 each) add roughly 19 composite points, for a total near 79% — comfortably above the usual ~70% cutoff for a 5. Just remember the real exam has 75 MCQs, so convert practice results to a percentage first.'
+    a: 'Almost certainly yes. 45/50 is 90% on MCQ, and mid FRQs (about 4/7 each) add roughly 19 composite points, for a total near 79% — comfortably above the usual low-70s cutoff for a 5. Just remember the real exam has 75 MCQs, so convert practice results to a percentage first.'
   },
   {
     q: 'Do AP Psychology cutoffs change every year?',
@@ -182,7 +182,7 @@ const appSchema = {
         Composite % = (MCQ % × 0.667) + (FRQ points ÷ 14 × 0.333)
       </div>
       <p>
-        A worked example: 55/75 MCQs correct is 73.3%, which contributes 48.9 composite points. FRQs of 4/7 and 4/7 are 8/14 = 57.1%, contributing 19.0 points. Total composite ≈ <strong>67.9%</strong> — typically a <strong>4</strong>, and about 2–3 more MCQs correct (or one more FRQ point) away from a 5.
+        A worked example: 55/75 MCQs correct is 73.3%, which contributes 48.9 composite points. FRQs of 4/7 and 4/7 are 8/14 = 57.1%, contributing 19.0 points. Total composite ≈ <strong>67.9%</strong> — typically a <strong>4</strong>, and about 5 more MCQs correct (or two more FRQ points) away from a 5.
       </p>
 
       <h3 class="text-xl font-black text-slate-900 tracking-tight pt-2">Typical score cutoffs</h3>
@@ -196,11 +196,11 @@ const appSchema = {
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 bg-white">
-            <tr><td class="px-4 py-3 font-black text-teal-700">5</td><td class="px-4 py-3">~70%+</td><td class="px-4 py-3">~60/75 MCQ with mid FRQs, or fewer with strong FRQs</td></tr>
-            <tr><td class="px-4 py-3 font-black text-teal-700">4</td><td class="px-4 py-3">~60–69%</td><td class="px-4 py-3">~52/75 MCQ with mid FRQs</td></tr>
-            <tr><td class="px-4 py-3 font-black text-teal-700">3</td><td class="px-4 py-3">~50–59%</td><td class="px-4 py-3">~44/75 MCQ with mid FRQs</td></tr>
-            <tr><td class="px-4 py-3 font-black text-teal-700">2</td><td class="px-4 py-3">~40–49%</td><td class="px-4 py-3">~36/75 MCQ with mid FRQs</td></tr>
-            <tr><td class="px-4 py-3 font-black text-teal-700">1</td><td class="px-4 py-3">Below ~40%</td><td class="px-4 py-3">—</td></tr>
+            <tr><td class="px-4 py-3 font-black text-teal-700">5</td><td class="px-4 py-3">~72%+</td><td class="px-4 py-3">~60/75 MCQ with mid FRQs, or fewer with strong FRQs</td></tr>
+            <tr><td class="px-4 py-3 font-black text-teal-700">4</td><td class="px-4 py-3">~61–71%</td><td class="px-4 py-3">~52/75 MCQ with mid FRQs</td></tr>
+            <tr><td class="px-4 py-3 font-black text-teal-700">3</td><td class="px-4 py-3">~50–60%</td><td class="px-4 py-3">~44/75 MCQ with mid FRQs</td></tr>
+            <tr><td class="px-4 py-3 font-black text-teal-700">2</td><td class="px-4 py-3">~38–49%</td><td class="px-4 py-3">~36/75 MCQ with mid FRQs</td></tr>
+            <tr><td class="px-4 py-3 font-black text-teal-700">1</td><td class="px-4 py-3">Below ~38%</td><td class="px-4 py-3">—</td></tr>
           </tbody>
         </table>
       </div>
@@ -239,10 +239,10 @@ const appSchema = {
 
   <script>
     const CUTOFFS = [
-      { score: 5, min: 70 },
-      { score: 4, min: 60 },
+      { score: 5, min: 72 },
+      { score: 4, min: 61 },
       { score: 3, min: 50 },
-      { score: 2, min: 40 },
+      { score: 2, min: 38 },
       { score: 1, min: 0 }
     ];
     const MCQ_WEIGHT = 200 / 3; // 66.667
@@ -283,7 +283,7 @@ const appSchema = {
 
       const nextEl = document.getElementById('next-level')!;
       if (predicted === 5) {
-        const margin = composite - 70;
+        const margin = composite - 72;
         nextEl.textContent =
           margin >= 5
             ? `That's about ${margin.toFixed(1)} points above the typical 5 cutoff — a comfortable margin.`
