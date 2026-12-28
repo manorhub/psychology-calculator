@@ -99,6 +99,15 @@ const activePackages = packages.length > 0 ? packages : defaultPackages;
       </p>
     </div>
 
+    <!-- Coupon Code -->
+    <div class="max-w-md mx-auto w-full">
+      <label class="block text-center">
+        <span class="text-xs font-bold text-slate-600">Have a coupon code?</span>
+        <input id="coupon-code" type="text" placeholder="Enter coupon code (optional)"
+          class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-center uppercase placeholder:normal-case" />
+      </label>
+    </div>
+
     <!-- 3 Credit Packages Grid -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
       {activePackages.map((pkg) => {
@@ -315,7 +324,11 @@ const activePackages = packages.length > 0 ? packages : defaultPackages;
         const res = await fetch('/api/v1/billing/checkout', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ packageId: pkgId, packageSlug: pkgSlug })
+          body: JSON.stringify({
+            packageId: pkgId,
+            packageSlug: pkgSlug,
+            couponCode: document.getElementById('coupon-code')?.value?.trim() || undefined
+          })
         });
         const data = await res.json();
 

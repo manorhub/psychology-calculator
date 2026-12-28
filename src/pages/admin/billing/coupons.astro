@@ -1,0 +1,176 @@
+---
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import Card from '@/components/ui/Card.astro';
+import { executeQuery } from '@/lib/db/query';
+
+export const prerender = false;
+
+const env = Astro.locals.runtime?.env;
+const db = env?.DB || null;
+
+const coupons = db
+  ? await executeQuery<any>(db, 'SELECT * FROM coupons ORDER BY created_at DESC')
+  : [];
+const settingRows = db
+  ? await executeQuery<{ key: string; value: string }>(
+      db,
+      "SELECT key, value FROM site_settings WHERE key IN ('dodo_mode','payment_provider')"
+    )
+  : [];
+const settings: Record<string, string> = {};
+for (const s of settingRows) settings[s.key] = s.value;
+const dodoMode = settings.dodo_mode === 'live' ? 'live' : 'test';
+---
+
+<AdminLayout title="Coupon Codes — Admin">
+  <div class="space-y-8 max-w-6xl">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Coupon Codes</h1>
+      <p class="text-xs sm:text-sm text-slate-500 mt-1">
+        Create discount coupons for credit packs. Each coupon is also created in Dodo Payments
+        ({dodoMode} mode) so the checkout total drops automatically. Customers enter the code on
+        the pricing page. Note: the Dodo API key needs <strong>Discounts Write</strong> permission.
+      </p>
+    </div>
+
+    <Card>
+      <h2 class="text-lg font-bold text-slate-900 mb-4">Create coupon</h2>
+      <form id="coupon-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <label class="block">
+          <span class="text-xs font-bold text-slate-600">Code</span>
+          <input id="cpn-code" required maxlength="16" placeholder="WELCOME20"
+            class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm uppercase" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-bold text-slate-600">Discount type</span>
+          <select id="cpn-type" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            <option value="percentage">Percentage (%)</option>
+            <option value="flat">Flat amount (USD $)</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="text-xs font-bold text-slate-600">Value</span>
+          <input id="cpn-value" type="number" required min="0.01" step="any" placeholder="20"
+            class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-bold text-slate-600">Max uses (blank = unlimited)</span>
+          <input id="cpn-max" type="number" min="1" step="1" placeholder="100"
+            class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-bold text-slate-600">Expires on (optional)</span>
+          <input id="cpn-expires" type="date"
+            class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </label>
+        <div class="flex items-end">
+          <button type="submit" id="cpn-submit"
+            class="w-full px-4 py-2.5 bg-slate-900 hover:bg-black text-white text-sm font-bold rounded-xl transition-all">
+            Create coupon
+          </button>
+        </div>
+      </form>
+      <p id="cpn-msg" class="text-sm mt-3 hidden"></p>
+    </Card>
+
+    <Card>
+      <h2 class="text-lg font-bold text-slate-900 mb-4">Existing coupons ({coupons.length})</h2>
+      {coupons.length === 0 ? (
+        <p class="text-sm text-slate-500">No coupons yet. Create your first one above.</p>
+      ) : (
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-xs text-slate-500 border-b">
+                <th class="py-2 pr-4">Code</th>
+                <th class="py-2 pr-4">Discount</th>
+                <th class="py-2 pr-4">Used</th>
+                <th class="py-2 pr-4">Expires</th>
+                <th class="py-2 pr-4">Mode</th>
+                <th class="py-2 pr-4">Status</th>
+                <th class="py-2">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {coupons.map((c: any) => (
+                <tr class="border-b last:border-0">
+                  <td class="py-2.5 pr-4 font-mono font-bold">{c.code}</td>
+                  <td class="py-2.5 pr-4">{c.discount_type === 'percentage' ? `${c.discount_value}% off` : `$${c.discount_value} off`}</td>
+                  <td class="py-2.5 pr-4">{c.used_count}{c.max_uses ? ` / ${c.max_uses}` : ''}</td>
+                  <td class="py-2.5 pr-4">{c.expires_at || '—'}</td>
+                  <td class="py-2.5 pr-4">{c.dodo_mode || '—'}</td>
+                  <td class="py-2.5 pr-4">{c.is_active ? '🟢 Active' : '⚪ Inactive'}</td>
+                  <td class="py-2.5 whitespace-nowrap">
+                    <button class="cpn-toggle text-xs font-bold text-indigo-700 hover:underline mr-3" data-id={c.id}>
+                      {c.is_active ? 'Deactivate' : 'Activate'}
+                    </button>
+                    <button class="cpn-delete text-xs font-bold text-red-600 hover:underline" data-id={c.id}>Delete</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </Card>
+  </div>
+</AdminLayout>
+
+<script is:inline>
+  const form = document.getElementById('coupon-form');
+  const msg = document.getElementById('cpn-msg');
+
+  function showMsg(text, ok) {
+    msg.textContent = text;
+    msg.className = 'text-sm mt-3 ' + (ok ? 'text-teal-700 font-bold' : 'text-red-600 font-bold');
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('cpn-submit');
+    btn.setAttribute('disabled', 'true');
+    btn.innerText = 'Creating...';
+    try {
+      const res = await fetch('/api/admin/billing/coupons', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'create',
+          code: document.getElementById('cpn-code').value,
+          discountType: document.getElementById('cpn-type').value,
+          discountValue: Number(document.getElementById('cpn-value').value),
+          maxUses: document.getElementById('cpn-max').value || null,
+          expiresAt: document.getElementById('cpn-expires').value || null
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        showMsg('Coupon created. Reloading...', true);
+        setTimeout(() => window.location.reload(), 800);
+      } else {
+        showMsg(data.error?.message || 'Could not create coupon.', false);
+        btn.removeAttribute('disabled');
+        btn.innerText = 'Create coupon';
+      }
+    } catch {
+      showMsg('Network error. Please try again.', false);
+      btn.removeAttribute('disabled');
+      btn.innerText = 'Create coupon';
+    }
+  });
+
+  document.querySelectorAll('.cpn-toggle, .cpn-delete').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const action = btn.classList.contains('cpn-delete') ? 'delete' : 'toggle';
+      if (action === 'delete' && !confirm('Delete this coupon?')) return;
+      const res = await fetch('/api/admin/billing/coupons', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, id: btn.getAttribute('data-id') })
+      });
+      const data = await res.json();
+      if (data.success) window.location.reload();
+      else alert(data.error?.message || 'Action failed.');
+    });
+  });
+</script>

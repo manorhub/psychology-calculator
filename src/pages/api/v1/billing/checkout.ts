@@ -52,6 +52,7 @@ export const POST: APIRoute = async ({ request, locals, url }) => {
       packageSlug?: string;
       planId?: string;
       planSlug?: string;
+      couponCode?: string;
     };
 
     const targetPkgId = body.packageId || body.planId;
@@ -88,6 +89,31 @@ export const POST: APIRoute = async ({ request, locals, url }) => {
         mode
       });
 
+      // Coupon validation (admin-created coupons; discount itself lives in Dodo)
+      let discountCode: string | undefined;
+      const rawCoupon = (body.couponCode || '').trim().toUpperCase();
+      if (rawCoupon) {
+        const couponRows = await executeQuery<any>(
+          db as any,
+          'SELECT * FROM coupons WHERE code = ? LIMIT 1',
+          [rawCoupon]
+        ).catch(() => []);
+        const coupon = couponRows[0];
+        if (!coupon || !coupon.is_active) {
+          throw new ValidationError('This coupon code is not valid.');
+        }
+        if (coupon.dodo_mode && coupon.dodo_mode !== mode) {
+          throw new ValidationError('This coupon code is not valid for the current checkout mode.');
+        }
+        if (coupon.expires_at && new Date(coupon.expires_at) < new Date()) {
+          throw new ValidationError('This coupon code has expired.');
+        }
+        if (coupon.max_uses && coupon.used_count >= coupon.max_uses) {
+          throw new ValidationError('This coupon code has reached its usage limit.');
+        }
+        discountCode = coupon.code;
+      }
+
       checkoutResult = await dodoService.createCheckout({
         productId:
           (mode === 'live' ? creditPkg.dodo_product_id_live : creditPkg.dodo_product_id_test) || '',
@@ -96,7 +122,8 @@ export const POST: APIRoute = async ({ request, locals, url }) => {
         userId: user.id,
         packageId: creditPkg.id,
         successUrl,
-        cancelUrl
+        cancelUrl,
+        discountCode
       });
     } else {
       const lsService = new LemonSqueezyService({

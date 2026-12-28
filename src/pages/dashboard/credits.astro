@@ -103,6 +103,12 @@ const reportsAvailable = creditService.calculateReportsAvailable(wallet.balance,
         <span class="text-xs text-slate-400 font-medium">Credits never expire</span>
       </div>
 
+      <label class="block max-w-sm">
+        <span class="text-xs font-bold text-slate-600">Coupon code (optional)</span>
+        <input id="coupon-code" type="text" placeholder="Enter coupon code"
+          class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm uppercase placeholder:normal-case" />
+      </label>
+
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {availablePackages.map((pkg) => {
           const reps = creditService.calculateReportsAvailable(pkg.credits, reportCost);
@@ -232,7 +238,11 @@ const reportsAvailable = creditService.calculateReportsAvailable(wallet.balance,
         const res = await fetch('/api/v1/billing/checkout', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ packageId: pkgId, packageSlug: pkgSlug })
+          body: JSON.stringify({
+            packageId: pkgId,
+            packageSlug: pkgSlug,
+            couponCode: document.getElementById('coupon-code')?.value?.trim() || undefined
+          })
         });
         const data = await res.json();
 

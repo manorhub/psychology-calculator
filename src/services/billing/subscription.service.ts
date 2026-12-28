@@ -435,6 +435,14 @@ export class SubscriptionService extends BaseService {
         'order'
       );
 
+      if (metadata.coupon_code) {
+        await executeMutation(
+          this.db,
+          'UPDATE coupons SET used_count = used_count + 1 WHERE code = ?',
+          [String(metadata.coupon_code).toUpperCase()]
+        ).catch(() => {});
+      }
+
       this.logger.info('Granted one-time credits from Dodo payment', {
         userId,
         paymentId,

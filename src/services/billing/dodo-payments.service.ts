@@ -15,6 +15,7 @@ export interface CreateDodoCheckoutOptions {
   packageId: string;
   successUrl?: string;
   cancelUrl?: string;
+  discountCode?: string;
 }
 
 /**
@@ -117,7 +118,7 @@ export class DodoPaymentsService extends BaseService {
   public async createCheckout(
     options: CreateDodoCheckoutOptions
   ): Promise<{ checkoutUrl: string; sessionId?: string }> {
-    const { productId, userEmail, userName, userId, packageId, successUrl, cancelUrl } = options;
+    const { productId, userEmail, userName, userId, packageId, successUrl, cancelUrl, discountCode } = options;
 
     if (!productId) {
       throw new ValidationError(
@@ -143,10 +144,16 @@ export class DodoPaymentsService extends BaseService {
       },
       metadata: {
         user_id: userId,
-        package_id: packageId
+        package_id: packageId,
+        ...(discountCode ? { coupon_code: discountCode } : {})
       },
       return_url: successUrl || 'https://psychologycalculator.com/dashboard/credits?status=success'
     };
+    if (discountCode) {
+      payload.discount_codes = [discountCode];
+      // Lock the code: customer cannot remove/replace it on Dodo's page.
+      payload.feature_flags = { allow_discount_code: false };
+    }
     if (cancelUrl) payload.cancel_url = cancelUrl;
 
     try {
@@ -234,6 +241,64 @@ export class DodoPaymentsService extends BaseService {
       throw new ExternalServiceError('Dodo Payments did not return a product ID');
     }
     return { productId };
+  }
+
+  /**
+   * Creates a discount code in Dodo (POST /discounts) so an admin coupon
+   * actually reduces the checkout total. Percentage amount is basis points
+   * (1500 = 15%); flat amount is USD cents via currency_options.
+   * Requires the API key to have Discounts Write permission.
+   */
+  public async createDiscount(options: {
+    code: string;
+    type: 'percentage' | 'flat';
+    value: number; // percent (e.g. 20) or USD amount (e.g. 2)
+    maxUses?: number | null;
+    expiresAt?: string | null;
+  }): Promise<{ discountId: string; code: string }> {
+    if (!this.isConfigured) {
+      throw new ValidationError('Dodo Payments API key is not configured');
+    }
+
+    const payload: Record<string, any> = {
+      code: options.code.toUpperCase(),
+      type: options.type,
+      amount:
+        options.type === 'percentage'
+          ? Math.round(options.value * 100)
+          : Math.round(options.value * 100)
+    };
+    if (options.type === 'flat') {
+      payload.currency_options = [
+        { currency: 'USD', max_amount_possible: Math.round(options.value * 100) }
+      ];
+    }
+    if (options.maxUses && options.maxUses > 0) payload.usage_limit = options.maxUses;
+    if (options.expiresAt) payload.expires_at = options.expiresAt;
+
+    const response = await fetch(`${this.baseUrl}/discounts`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${this.apiKey}`
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      this.logger.error('Dodo Payments createDiscount failed', {
+        status: response.status,
+        errorText: errorText.slice(0, 500)
+      });
+      throw new ExternalServiceError(
+        `Dodo Payments could not create coupon "${options.code}" (HTTP ${response.status}). ` +
+          'Check the API key has Discounts Write permission and the code is not already used in Dodo.'
+      );
+    }
+
+    const json = (await response.json()) as any;
+    return { discountId: json?.discount_id || '', code: json?.code || options.code.toUpperCase() };
   }
 }
 
