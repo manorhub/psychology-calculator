@@ -36,6 +36,7 @@ export const DEFAULT_DYNAMIC_CONFIG: DynamicSiteConfig = {
         { label: 'About Us', href: '/about' },
         { label: 'How It Works', href: '/#how-it-works' },
         { label: 'Contact Us', href: '/contact' },
+        { label: 'Blog', href: '/blog' },
         { label: 'AP Psychology Score Calculator', href: '/ap-psychology-score-calculator' }
       ]
     },
